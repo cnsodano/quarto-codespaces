@@ -2,102 +2,106 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/workspace.html</loc>
-    <lastmod>2026-11-30T02:34:33.282Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.803Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/tree-notes.html</loc>
-    <lastmod>2026-11-30T02:34:33.268Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.795Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/storage.html</loc>
-    <lastmod>2026-11-30T02:34:33.243Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.774Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/runtimes/r.html</loc>
-    <lastmod>2026-11-30T02:34:33.227Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.759Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/runtimes/python.html</loc>
-    <lastmod>2026-11-30T02:34:33.212Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.748Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/notes.html</loc>
-    <lastmod>2026-11-30T02:34:33.188Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.730Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/icons.html</loc>
-    <lastmod>2026-11-30T02:34:33.180Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.717Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/editor.html</loc>
-    <lastmod>2026-11-30T02:34:33.164Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.704Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/console.html</loc>
-    <lastmod>2026-11-30T02:34:33.147Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.692Z</lastmod>
   </url>
   <url>
-    <loc>https://cnsodano.github.io/quarto-codespaces/index.html</loc>
-    <lastmod>2026-11-30T02:25:13.431Z</lastmod>
-  </url>
-  <url>
-    <loc>https://cnsodano.github.io/quarto-codespaces/guide/notes.html</loc>
-    <lastmod>2026-11-30T02:17:07.029Z</lastmod>
-  </url>
-  <url>
-    <loc>https://cnsodano.github.io/quarto-codespaces/guide/files-and-setup.html</loc>
-    <lastmod>2026-11-30T02:17:07.015Z</lastmod>
-  </url>
-  <url>
-    <loc>https://cnsodano.github.io/quarto-codespaces/guide/codespaces.html</loc>
-    <lastmod>2026-11-30T02:17:07.001Z</lastmod>
-  </url>
-  <url>
-    <loc>https://cnsodano.github.io/quarto-codespaces/guide/columns.html</loc>
-    <lastmod>2026-11-30T02:17:07.008Z</lastmod>
-  </url>
-  <url>
-    <loc>https://cnsodano.github.io/quarto-codespaces/guide/install.html</loc>
-    <lastmod>2026-11-30T02:17:07.022Z</lastmod>
+    <loc>https://cnsodano.github.io/quarto-codespaces/qcs_demos/bennet.html</loc>
+    <lastmod>2026-11-30T18:48:18.585Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/guide/running.html</loc>
     <lastmod>2026-11-30T02:17:07.036Z</lastmod>
   </url>
   <url>
+    <loc>https://cnsodano.github.io/quarto-codespaces/guide/install.html</loc>
+    <lastmod>2026-11-30T02:17:07.022Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cnsodano.github.io/quarto-codespaces/guide/columns.html</loc>
+    <lastmod>2026-11-30T02:17:07.008Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cnsodano.github.io/quarto-codespaces/guide/codespaces.html</loc>
+    <lastmod>2026-11-30T02:17:07.001Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cnsodano.github.io/quarto-codespaces/guide/files-and-setup.html</loc>
+    <lastmod>2026-11-30T02:17:07.015Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cnsodano.github.io/quarto-codespaces/guide/notes.html</loc>
+    <lastmod>2026-11-30T02:17:07.029Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cnsodano.github.io/quarto-codespaces/index.html</loc>
+    <lastmod>2026-11-30T02:25:13.431Z</lastmod>
+  </url>
+  <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/columns.html</loc>
-    <lastmod>2026-11-30T02:34:33.137Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.679Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/dom.html</loc>
-    <lastmod>2026-11-30T02:34:33.155Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.695Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/footnotes.html</loc>
-    <lastmod>2026-11-30T02:34:33.171Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.713Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/index.html</loc>
-    <lastmod>2026-11-30T02:34:33.126Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.674Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/runtimes.html</loc>
-    <lastmod>2026-11-30T02:34:33.197Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.736Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/runtimes/queue.html</loc>
-    <lastmod>2026-11-30T02:34:33.220Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.752Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/splitter.html</loc>
-    <lastmod>2026-11-30T02:34:33.235Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.767Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/tour.html</loc>
-    <lastmod>2026-11-30T02:34:33.252Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.774Z</lastmod>
   </url>
   <url>
     <loc>https://cnsodano.github.io/quarto-codespaces/reference/tree.html</loc>
-    <lastmod>2026-11-30T02:34:33.261Z</lastmod>
+    <lastmod>2026-11-30T18:48:32.786Z</lastmod>
   </url>
 </urlset>

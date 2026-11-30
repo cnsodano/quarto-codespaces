@@ -1,0 +1,90 @@
+---
+format: 
+  html:
+    embed-resources: true    
+filters:
+  - quarto-codespaces   
+---
+
+:::{.codespace editor-only="true" height="50rem"}
+
+```{.text filename="setup" open="true"}
+$ R #<1>   
+
+R version 4.5.2 (2025-10-31 ucrt) -- "[Not] Part in a Rumble" #<2> #<3>
+Copyright (C) 2025 The R Foundation for Statistical Computing #<2>
+Platform: x86_64-w64-mingw32/x64 #<2>
+ #<2>
+R is free software and comes with ABSOLUTELY NO WARRANTY. #<2>
+You are welcome to redistribute it under certain conditions. #<2>
+Type 'license()' or 'licence()' for distribution details. #<2>
+ #<2>
+  Natural language support but running in an English locale #<2>
+ #<2>
+R is a collaborative project with many contributors. #<2>
+Type 'contributors()' for more information and #<2>
+'citation()' on how to cite R or R packages in publications. #<2>
+ #<2>
+Type 'demo()' for some demos, 'help()' for on-line help, or #<2>
+'help.start()' for an HTML browser interface to help. #<2>
+Type 'q()' to quit R.  #<2>
+
+
+> #<3>
+
+> install.packages("pak") #<4> 
+
+> pak::pak("cnsodano/beacr") #<5> 
+```
+
+
+
+1. []{.pinned} In your terminal (`$` represents a `bash` terminal), start an R process
+2. []{.pinned} When the R process starts, it will print this disclaimer every time. <br> Your version may be different than 4.5.2
+3. []{.pinned} The `>` shows that you're typing in an interactive R console
+4. []{.pinned} `pak` is a package that allows you to install packages that aren't on CRAN, the centralized R package distribution site
+5. []{.pinned} Install beacr!
+
+:::
+
+
+
+:::{.codespace height="40rem"}
+
+```{.r .setup}
+print("running setup")
+get_seed = \(){cat("ℹ Did not detect a seed log file. Writing one to `C:/Users/cnsodano/Documents/LocalProjects/test_qcs/beacr/seed_log.json`
+
+✖ No preregistration identifier passed, using pulse without preregistration. See the 'Preregistration' section in the Getting Started vignette for more details:
+    `vignette('beacr')`
+
+✔ Pulse successfully acquired. Details written to log at C:/Users/cnsodano/Documents/LocalProjects/test_qcs/beacr/seed_log.json
+
+[1] 56 81 19 da b6 e6 b3 ce c3 34 99 c8 79 01 75 45 26 32 f9 d3 5c df 7d 16 3a 68 e5 14 92 35 21 2e af 3c b4 56 d9 81 39 f8 61 6d 89 ba 76 78 47 b9 05 e2 ab da
+[53] e8 5e fe 4c b3 4a ff 24 97 3e 00 a4
+
+")
+return(42)}
+library = \(x){invisible()} # Just to allow dummy 'library'    
+```
+
+```{.r filename="test_for_bennet.R" runnable="false"}
+library(beacr) #<1>
+
+set.seed(get_seed())  #<2>
+
+cat("Number is:", rnorm(1)) 
+#<3>
+```
+
+```{.json filename="beacr/seed_log.json"}
+{{< include beacr/seed_log.json >}}
+```
+
+1. []{} Attach the installed `beacr` package to the R session with `library()`.<br>This allows functions from the package like `get_seed()` to be called 
+2. []{} Calls to `get_seed()` will write a record of the seed used in a file located at `<working_directory_root>/beacr/seed_log.json`
+3. []{.run} Unfortunately, `beacr` doesn't yet have a version that is compatible with the in-browser version of R that runs on a Quarto website. This output you see in the console below is a hard-coded example of what it would look like. 
+4. []{filenames="beacr/seed_log.json"} Let's look at the log that gets saved 
+5. []{filenames="beacr/seed_log.json" open="beacr/seed_log.json"} This is all the metadata needed to reproduce the seed generated the first time you ran `get_seed()` for future audits 
+
+:::

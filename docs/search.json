@@ -264,179 +264,54 @@
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Quarto Codespaces",
+    "objectID": "qcs_demos/bennet.html",
+    "href": "qcs_demos/bennet.html",
+    "title": "quarto-codespaces",
     "section": "",
-    "text": "quarto-codespaces is a Quarto extension for teaching and demoing Python and R. It turns a few lines of markdown into a fully functional code editor that looks like VS Code, right in your page:\n\n\n\n\n\n\ncodespace_demo.py\n\nprint(\"Pretty cool, huh?\")\n\n\n\n1. Oh, and you can annotate every line\n\n\n\n\n\n\nShow code as it really is written, not as an archipelago of plaintext blocks. You get a file explorer with subdirectories, a console, a ‘Run’ button, and a feature-rich editor with syntax highlighting and file tabs.\nReal Python and R, run by the reader. Readers edit any file and run it. The code runs in their browser (Pyodide for Python, webR for R), so files can import each other and output and errors look like they do on a computer, with nothing for readers to install and no server for you to run. Demonstrate proper code hygiene by splitting functions into modules that reference each other.\nGuided walkthroughs of a whole codebase. Instead of one code block at a time, take readers through a complete project step by step: each step opens the right file, highlights the lines and explains them, and can run the code. Supports 4 different code annotation styles.\nYou only write markdown. A div with code blocks in it. No JavaScript, no frontend framework, no build step.\n\nWhat’s better than showing you…by showing you? Here’s a quarto-codespaces to demonstrate how to make your own quarto-codespaces:\n\n\n\n\n\n\ncodespace.qmd\n\n\n::: {.codespace}\n\n```{.python filename=\"main.py\"}\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n```\n\n```{.python filename=\"helpers.py\"}\ndef greet(name):\n    return f\"Hello, {name}!\"\n```\n\n:::\n\n\n\nmain.py\n\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n\n\n\nhelpers.py\n\ndef greet(name):\n    return f\"Hello, {name}!\"\n\n\n\n1. Use simple quarto syntax to create codespace components\n\n\n2. Turn standard static code blocks into full-fledged, editable files by adding a filename\n\n\n3. Write Python or R code and the output will have syntax highlighting to distinguish functions, variables, and operators\n\n\n4. Every new code block within the :::{.codespace} will become a new file in your codespace’s virtual directory. Create subfolders by passing relative paths, e.g. utils/helpers.py\n\n\n5. Don’t forget to close off your codespace block!\n\n\n6. Files you specify in markdown will appear here; users can click on them to read the file.\n\n\n7. Let’s look at main.py.\n\n\n8. This is what the output for the first python file we specified would look like!\n\n\n9. The code is fully executable, too!\n\n\n10. Imports across files work as they would in any IDE\n\n\n11. greet is defined in helpers.py but imported to main.py\n\n\n12. Try changing the name and running the code to see the output yourself:\n\n\n\n\n\n\nBefore and after\nThe same short lesson twice: on top, the way tutorials are usually written, with text and one code block after another (the box scrolls on its own); a fine appraoch, but personally I find it a bit unengaging. Below it is the same tutorial as an interactive codespace with a walkthrough that guides users through the codebase. Press Start walkthrough to follow it. The round button switches to the same lesson in R, if you’re not a python person\n\n\n\n\n\n\n\nWithout Quarto Codespaces: a tutorial with code blocks\nThe same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.\n\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:\ngrades/\n├── main.py\n├── config.py\n├── analysis/\n│   ├── __init__.py\n│   ├── load.py\n│   └── summary.py\n└── data/\n    └── scores.csv\nanalysis/__init__.py is an empty file. It’s there so Python treats the analysis folder as a package, which is what lets main.py import from it.\nThe main script. Everything starts in main.py. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.\n\n\nmain.py\n\nfrom analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\n\nThe first three lines are the imports. main.py takes two functions from the analysis package and one setting from config.py, like any Python project. Then it reads the scores in data/scores.csv into a dict that maps each name to a score, and prints the average.\nReading the data. read_scores lives in analysis/load.py. It uses Python’s built-in csv module, and each row of the file becomes one entry in the dict:\n\n\nanalysis/load.py\n\nimport csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}\n\nThis is the file it reads:\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\nThe average. analysis/summary.py has one function, the mean of any list of numbers:\n\n\nanalysis/summary.py\n\ndef average(values):\n    values = list(values)\n    return sum(values) / len(values)\n\nThe pass mark. It’s kept in config.py, so there’s one place to change it:\n\n\nconfig.py\n\nPASS_MARK = 50\n\nWho passed. Back in main.py (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\nRunning it. To try this yourself, create the folders and files above on your computer, copying each block into the right file (don’t forget the empty __init__.py). Then open a terminal in the grades folder and run:\npython main.py\nYou should see:\naverage: 70.3\npassed: Ada, Grace\nNow change PASS_MARK in config.py and run it again to see the list change.\n\n\n\nWith Quarto Codespaces: a guided tour of the project\nThe same lesson as a walkthrough of the files themselves. Press Start walkthrough.\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.\n\n\n\n\n\n\nmain.py\n\nfrom analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\n\n\n\nconfig.py\n\nPASS_MARK = 50\n\n\n\nanalysis/__init__.py\n\n\n\n\n\nanalysis/load.py\n\nimport csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}\n\n\n\nanalysis/summary.py\n\ndef average(values):\n    values = list(values)\n    return sum(values) / len(values)\n\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\n\n\n\n1. This is the whole project. It’s small, but it’s split into files the way a real project would be:\n\nmain.py runs everything,\nconfig.py holds one setting,\nanalysis/ has the code that does the work,\ndata/ has the scores.\n\nYou can click any file to open it, now or later.\n\n\n2. analysis/__init__.py is empty. It’s there so Python treats the analysis folder as a package, which is what lets main.py import from it.\n\n\n3. Everything starts in main.py. Read it once from top to bottom; the next steps go through the pieces it uses.\n\n\n4. The first three lines are the imports. main.py takes two functions from the analysis package and one setting from config.py, like any Python project. Each import names a folder, a file in it, and a name in that file:\nfrom analysis.load import read_scores\n     ^        ^           ^\n     folder   load.py     the function in it\n\n\n5. Then it reads the scores in data/scores.csv into a dict that maps each name to a score, and prints the average rounded to one decimal place.\n\n\n6. read_scores lives in analysis/load.py. It uses Python’s built-in csv module: csv.DictReader gives one dict per row, keyed by the column names, and each row becomes one entry in the result. For our file that’s:\n{\"Ada\": 91, \"Grace\": 78, \"Alan\": 42}\nint(...) matters: everything read from a CSV is text, and you can’t average text.\n\n\n7. This is the file it reads. The first row holds the column names, name and score, which is why read_scores looks up row[\"name\"] and row[\"score\"].\n\n\n8. analysis/summary.py has one function, the mean of any list of numbers. scores.values() isn’t a list (it’s a view of the dict’s values), so list(values) turns it into one before len() counts it.\n\n\n9. The pass mark is kept in config.py, so there’s one place to change it.\n\n\n10. Back in main.py, the last two lines keep the names of everyone at or above the pass mark. The list comprehension does the same as this loop:\npassed = []\nfor name, s in scores.items():\n    if s &gt;= PASS_MARK:\n        passed.append(name)\n\n\n11. Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.\n\n\n12. Press Finish to unlock the code. Then change PASS_MARK to 80 and press Run: only Ada passes.\n\n\n\n\n\nThere’s nothing to install and no files to create: the whole project runs in the page.\n\n\n\n\nBefore: a tutorial with code blocks\nThe same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.\n\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:\ngrades/\n├── main.R\n├── config.R\n├── analysis/\n│   ├── load.R\n│   └── summary.R\n└── data/\n    └── scores.csv\nThe files import each other with the box package, so install it first if you don’t have it: install.packages(\"box\").\nThe main script. Everything starts in main.R. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.\n\n\nmain.R\n\nbox::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores &lt;- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\n\nThe two box::use() lines are the imports. main.R takes two functions from the files in the analysis folder and one setting from config.R, like a real R project. Then it reads the scores in data/scores.csv into a data frame and prints the average.\nReading the data. read_scores lives in analysis/load.R. It uses base R’s read.csv(), and each row of the file is one person. The #' @export line tells box which names other files may import:\n\n\nanalysis/load.R\n\n#' @export\nread_scores &lt;- function(path) {\n  utils::read.csv(path)\n}\n\nThis is the file it reads:\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\nThe average. analysis/summary.R has one function, the mean of any vector of numbers:\n\n\nanalysis/summary.R\n\n#' @export\naverage &lt;- function(x) sum(x) / length(x)\n\nThe pass mark. It’s kept in config.R, so there’s one place to change it:\n\n\nconfig.R\n\n#' @export\nPASS_MARK &lt;- 50\n\nWho passed. Back in main.R (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\nRunning it. To try this yourself, create the folders and files above on your computer, copying each block into the right file. Then open a terminal in the grades folder and run:\nRscript main.R\nYou should see:\naverage: 70.3\npassed: Ada, Grace\nNow change PASS_MARK in config.R and run it again to see the list change.\n\n\n\nWith quarto-codespaces: a guided tour of the project\nThe same lesson as a walkthrough of the files themselves. Press Start walkthrough.\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.\n\n\n\n\n\n\nmain.R\n\nbox::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores &lt;- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\n\n\n\nconfig.R\n\n#' @export\nPASS_MARK &lt;- 50\n\n\n\nanalysis/load.R\n\n#' @export\nread_scores &lt;- function(path) {\n  utils::read.csv(path)\n}\n\n\n\nanalysis/summary.R\n\n#' @export\naverage &lt;- function(x) sum(x) / length(x)\n\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\n\n\n\n1. This is the whole project. It’s small, but it’s split into files the way a real project would be:\n\nmain.R runs everything,\nconfig.R holds one setting,\nanalysis/ has the code that does the work,\ndata/ has the scores.\n\nThe files import each other with the box package, which is already installed here. You can click any file to open it, now or later.\n\n\n2. Everything starts in main.R. Read it once from top to bottom; the next steps go through the pieces it uses.\n\n\n3. The two box::use() lines are the imports. main.R takes two functions from the files in the analysis folder and one setting from config.R, like a real R project. Each import is a path to a file (without .R), then the names to take from it in brackets:\nbox::use(./analysis/load[read_scores])\n         ^               ^\n         the file        the function in it\n         analysis/load.R\n\n\n4. Then it reads the scores in data/scores.csv into a data frame and prints the average of the score column, rounded to one decimal place.\n\n\n5. read_scores lives in analysis/load.R. It uses base R’s read.csv(), and each row of the file is one person:\n   name score\n1   Ada    91\n2 Grace    78\n3  Alan    42\nThe #' @export line tells box which names other files may import.\n\n\n6. This is the file it reads. The first row holds the column names, which become the data frame’s columns: scores$name and scores$score.\n\n\n7. analysis/summary.R has one function, the mean of any vector of numbers. It’s the same as R’s own mean(), written out so you can see what it does.\n\n\n8. The pass mark is kept in config.R, so there’s one place to change it.\n\n\n9. Back in main.R, the last two lines keep the names of everyone at or above the pass mark. The comparison gives one TRUE or FALSE per person, and the brackets keep the names where it’s TRUE:\nscores$score &gt;= PASS_MARK   # TRUE  TRUE  FALSE\nscores$name[...]            # \"Ada\" \"Grace\"\n\n\n10. Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.\n\n\n11. Press Finish to unlock the code. Then change PASS_MARK to 80 and press Run: only Ada passes.\n\n\n\n\n\nThere’s nothing to install and no files to create: the whole project runs in the page.\n\n\n\n\nSee it in R\nBack to Python\n\n\nIf you want to get started using codespaces in your quarto websites, or if you want to learn about the many different ways you can customize layouts and walkthroughs, check out the guide. It lists every option in one place.",
-    "crumbs": [
-      "Home",
-      "Quarto Codespaces"
-    ]
+    "text": "setup\n\n$ R\n\nR version 4.5.2 (2025-10-31 ucrt) -- \"[Not] Part in a Rumble\"\nCopyright (C) 2025 The R Foundation for Statistical Computing\nPlatform: x86_64-w64-mingw32/x64\n\nR is free software and comes with ABSOLUTELY NO WARRANTY.\nYou are welcome to redistribute it under certain conditions.\nType 'license()' or 'licence()' for distribution details.\n\n  Natural language support but running in an English locale\n\nR is a collaborative project with many contributors.\nType 'contributors()' for more information and\n'citation()' on how to cite R or R packages in publications.\n\nType 'demo()' for some demos, 'help()' for on-line help, or\n'help.start()' for an HTML browser interface to help.\nType 'q()' to quit R.\n\n\n&gt;\n\n&gt; install.packages(\"pak\")\n\n&gt; pak::pak(\"cnsodano/beacr\")\n\n\n\n1. In your terminal ($ represents a bash terminal), start an R process\n\n\n2. When the R process starts, it will print this disclaimer every time.  Your version may be different than 4.5.2\n\n\n3. The &gt; shows that you’re typing in an interactive R console\n\n\n4. pak is a package that allows you to install packages that aren’t on CRAN, the centralized R package distribution site\n\n\n5. Install beacr!\n\n\n\n\n\n\n\n\n\n\n\ntest_for_bennet.R\n\nlibrary(beacr)\n\nset.seed(get_seed())\n\ncat(\"Number is:\", rnorm(1)) \n\n\n\nbeacr/seed_log.json\n\n{\n  \"beacon\": \"NISTBeacon\",\n  \"time_of_generation\": 1796060177000,\n  \"pulse\": {\n    \"uri\": \"https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2044989\",\n    \"version\": \"2.0\",\n    \"cipherSuite\": 0,\n    \"period\": 60000,\n    \"certificateId\": \"5b6386e6ac8a993bac8d99d6549deda44af82f2fa4a0e9c0025b6474ab0cbfcab67bfff264fda41aac003b0c9ee7fb77d2938dc0f286fb73cc8fa79864ec0c18\",\n    \"chainIndex\": 2,\n    \"pulseIndex\": 2044989,\n    \"timeStamp\": \"2026-11-26T18:08:00.000Z\",\n    \"localRandomValue\": \"D5EBE37F894AF0EB50B9C14840FC7E358DA3A693A1F38EFA3382FFBF0AF8643054B005519CC69D7FBCA82C2D2187DC62602275804AEE1685BE401D5FBBE801F1\",\n    \"external\": {\n      \"sourceId\": \"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\n      \"statusCode\": 0,\n      \"value\": \"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"\n    },\n    \"listValues\": [\n      {\n        \"uri\": \"https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2044988\",\n        \"type\": \"previous\",\n        \"value\": \"CD0C9976E857D7AD547F9C04A2E2E61D2198355FF0B61212E513B3A2F64ED054865712DC1317F183542C4487B24DF2BF32CCCECE3CEA388BC4EF6F3D0195F5EF\"\n      },\n      {\n        \"uri\": \"https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2044981\",\n        \"type\": \"hour\",\n        \"value\": \"928601BC7DD2EECF1603C56D27F0B1071E5DECF114B58B6618189191CF8C16490425A1188163DBCB40E8804E0626418D1EFAC8BB765E8AABA396E3852E2DBC1C\"\n      },\n      {\n        \"uri\": \"https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2043905\",\n        \"type\": \"day\",\n        \"value\": \"4FA982E3F5A60B34A584DF89386C3406BE86C0C9E6CF52DACAFBBB6F9E8EE52766B40264AE0CE110918A4857DC513358526DE8A3640A19695796CC7B44BB5AE6\"\n      },\n      {\n        \"uri\": \"https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2007938\",\n        \"type\": \"month\",\n        \"value\": \"48981CD0EA0B5060B99DA54108E1672B00F56CBD54AF66B7F5C7536A2829D94D7EB1A632F6D52EE1B2C02253058AFF76ECD08358F965C97AC6E2BC6C42ECE925\"\n      },\n      {\n        \"uri\": \"https://beacon.nist.gov/beacon/2.0/chain/2/pulse/1595005\",\n        \"type\": \"year\",\n        \"value\": \"A5FD82C3D2D3BD40D828416E16786CB12040BE747E0558CB834430D356760749B4DE671A660D6A4F16BBEBF1219A4376C14030F3D6A15CF26884B3244675159C\"\n      }\n    ],\n    \"precommitmentValue\": \"67DF1A87F7CBF29E408FFF70634E7D92AA39C2804AA3D156078C0F47967A1208476CD51ABF6DB16CFBE24715DF22A3C1F8254CC7A6082D5E847E5AEC5A6CC5D4\",\n    \"statusCode\": 0,\n    \"signatureValue\": \"98F4996340D832C590EC481B175AE8F248E59DED8CFAA194C90886FB535D8288BE3E319F4E060E078E4C33B78F5750F8C3B1DED60ECE6B94495456C5512A87609A18097B98CDF4FE35CCEAD56D7C80D18AEE3B1CC1FB4EC779D9D6EA78C7972C2BD6B61FC96011B6BA87123A59D41BA0B9E147469C4C348663C9AFCE89DE965240F06D64B653F03D5A791C6A0BC3B526B22D39064B95A8564A80EBED0EC304794C01811AB0D5987896D8FC788A4F8D6E448FCFD8732ADD50B484EECCEAD378D00FFC68DBF967A4C59CE14B5649BC2085E8C0ABDEE6D90E5A15488212B1BA32271CD42D06BE6DBFB7242D2D7F67D92B95E39095D8A305712377175A56F14D300B8485A423F75C3B8249B96083D2D2DF55CE11E0C70A995E4D995A532FEAAAD08928708F0C6F1E0ED9524F40C9364FC523FA772DBD0A7AEDDB2EFCB7DC85EB6CAF29E12A0B7D598D3DC9ECA7931FC24D555809621FF72FAD1DCDBE8A93F80AD3AB519B01EE984D5F6EAA15D90771B4AEF1AAD27B7B0D92EE25C56A663422B982F2023B393503577655B49166905DB95053FEE29896BAC16B63FE5083A2BD9BE7068AE66B69E4D26EB26385386A3EFF1E93959158F7548683DA7E4B19E4BCBEB50D076D8ABB05CE26AA3578D6AA6E4B813168F436D0EA7E7214EE5514D4C85F07F78EC8AF8C31E71FF69546E2D70B9366E47FE405014366C653AD875166F0685B5C\",\n    \"outputValue\": \"3AE9EF37D96DBBA5F968A160E329A91E81E54D2B261FD61E4301563AF93E11050B1E77FFE49B19B8F0338D19D02C2FE324BE00AD5B0052508217395D1E27A919\"\n  },\n  \"preregistration_source\": \"OSF\",\n  \"preregistration_identifier\": null,\n  \"preregistration_hash\": \"\",\n  \"output_without_preregistration\": \"568119DAB6E6B3CEC33499C8790175452632F9D35CDF7D163A68E5149235212EAF3CB456D98139F8616D89BA767847B905E2ABDAE85EFE4CB34AFF24973E00A4\",\n  \"output_with_preregistration\": \"568119DAB6E6B3CEC33499C8790175452632F9D35CDF7D163A68E5149235212EAF3CB456D98139F8616D89BA767847B905E2ABDAE85EFE4CB34AFF24973E00A4\"\n}\n\n\n\n1. Attach the installed beacr package to the R session with library().This allows functions from the package like get_seed() to be called\n\n\n2. Calls to get_seed() will write a record of the seed used in a file located at &lt;working_directory_root&gt;/beacr/seed_log.json\n\n\n3. Unfortunately, beacr doesn’t yet have a version that is compatible with the in-browser version of R that runs on a Quarto website. This output you see in the console below is a hard-coded example of what it would look like.\n\n\n4. Let’s look at the log that gets saved\n\n\n5. This is all the metadata needed to reproduce the seed generated the first time you ran get_seed() for future audits"
   },
   {
-    "objectID": "guide/notes.html",
-    "href": "guide/notes.html",
-    "title": "Notes and walkthroughs",
+    "objectID": "guide/running.html",
+    "href": "guide/running.html",
+    "title": "Running code",
     "section": "",
-    "text": "Put a # &lt;n&gt; marker at the end of a code line, and write note n as item n of a numbered list inside the codespace div. It’s the same idea as Quarto’s code annotations.",
+    "text": "Run (or Ctrl/Cmd+Enter in the editor) runs the open file, using the current contents of every file. The working directory is the codespace’s top folder, as if you ran Rscript main.R or python main.py there.\nEach run first prints the command it’s equivalent to: $ Rscript main.R, $ python utils/err.py, or $ python -m utils.rel.\nwebR (about 20 MB) and Pyodide (about 10 MB) download on the first run of that language, and the browser caches them after that.\nR output appears when the run finishes; Python output appears as it’s printed. R plots are drawn in the console. Errors show the message and the file:line places in the reader’s files.",
     "crumbs": [
       "Home",
-      "Notes and walkthroughs"
+      "Running code"
     ]
   },
   {
-    "objectID": "guide/notes.html#markers-and-notes",
-    "href": "guide/notes.html#markers-and-notes",
-    "title": "Notes and walkthroughs",
-    "section": "Markers and notes",
-    "text": "Markers and notes\n\nMarkers: # &lt;n&gt; (also // &lt;n&gt; and -- &lt;n&gt;) at the end of a line. Several lines with the same number form one step, and they don’t have to be next to each other. One line can have several markers (x = 1  # &lt;2&gt; # &lt;5&gt;), so a later step can come back to it. Numbers count across the whole codespace, so steps can move between files. Markers are removed from the code readers see and run.\nNotes are numbered list items anywhere in the div. A note can use any Quarto markdown: links, code, bold, math.\nLists can’t skip numbers. Pandoc keeps only a list’s first number, so 1. 2. 4. is read as 1, 2, 3. The render stops with a message naming the problem if a marker has no note, a note has no marker, or two notes share a number.",
+    "objectID": "guide/running.html#run-file-or-run-as-module-python",
+    "href": "guide/running.html#run-file-or-run-as-module-python",
+    "title": "Running code",
+    "section": "Run file or run as module (Python)",
+    "text": "Run file or run as module (Python)\nThe ▾ next to Run offers Run file (python path/to/file.py) and Run as module (python -m path.to.file). Picking one runs it and makes it that file’s default. As a module, relative imports (from . import x) work; as a file they fail, like real Python.\n\n\n\n\n\n\nmain.py\n\nfrom pkg import tools\nprint(tools.double(21))\n\n\n\npkg/__init__.py\n\n\n\n\n\npkg/tools.py\n\ndef double(x):\n    return 2 * x\n\n\n\npkg/rel.py\n\n# Fails as \"python pkg/rel.py\"; works as \"python -m pkg.rel\" (▾ next to Run).\nfrom . import tools\nprint(tools.double(2))",
     "crumbs": [
       "Home",
-      "Notes and walkthroughs"
+      "Running code"
     ]
   },
   {
-    "objectID": "guide/notes.html#options",
-    "href": "guide/notes.html#options",
-    "title": "Notes and walkthroughs",
-    "section": "Options",
-    "text": "Options\nOptions go in an empty span at the start of a note:\n\n\n\n\n\n\n\noption\nmeaning\n\n\n\n\n[]{.popover}\n(default) a popover next to the lines, with the rest of the page dimmed.\n\n\n[]{.inline}\nDrawn like an end-of-line comment. For short notes. The render fails if that line already has a comment.\n\n\n[]{.footnote}\nA numbered badge in the gutter, with the note in a list under the codespace. Hover the badge to preview it, click to jump to it.\n\n\n[]{.pinned}\nAlways shown, from page load, and not part of the walkthrough. Its × collapses it to a gutter badge.\n\n\n[]{.run} / []{.run file=\"x.R\"}\nA walkthrough step that runs the open file (or file) and highlights the console.\n\n\n[]{.console}\nA walkthrough step that highlights the console.\n\n\n[]{.explorer}\nA note on the whole file explorer. As a step, it opens and highlights it.\n\n\n[]{filenames=\"a.py,utils/b.py\"}\nA note on those files’ rows in the explorer.\n\n\nopen=\"a.py\"\nWith .explorer / filenames: the step also opens that file, and the highlight covers the explorer and the editor.\n\n\ntitle=\"…\"\nA heading for popover notes.\n\n\n\nCombine them: []{.pinned .inline}. Change the default style for a whole codespace with notes=\"inline\" on the div.\nConsole and explorer notes have no code line, so .inline on them fails the render (an inherited notes=\"inline\" draws them as popovers instead). Explorer notes can be pinned: the card sits under the file’s row in the explorer.",
+    "objectID": "guide/running.html#separate-codespaces",
+    "href": "guide/running.html#separate-codespaces",
+    "title": "Running code",
+    "section": "Separate codespaces",
+    "text": "Separate codespaces\nSeveral codespaces on one page share one R and one Python interpreter (to keep memory and downloads down). Runs wait for each other, and each codespace is kept apart:\n\n\n\n\n\n\n\n\n\nR (webR)\nPython (Pyodide)\n\n\n\n\nFiles\nits own folder /codespaces/&lt;id&gt;/, rewritten before each run\nsame\n\n\nVariables\na new environment for each run (or the codespace’s own saved one, with session=\"persistent\")\na new globals dict for each run (or the codespace’s own)\n\n\nImports\nbox’s module cache is cleared before each run\nmodules loaded from /codespaces/ are forgotten before and after each run\n\n\nLeaks\nafter each run, anything added to the global environment is removed, packages attached with library() are detached, and options() and the working directory are restored\nsys.path and the working directory are restored\n\n\n\nNot separated: changes made inside a loaded package or module, such as replacing a function in a standard-library module. Tutorial code shouldn’t do that.",
     "crumbs": [
       "Home",
-      "Notes and walkthroughs"
+      "Running code"
     ]
   },
   {
-    "objectID": "guide/notes.html#the-walkthrough",
-    "href": "guide/notes.html#the-walkthrough",
-    "title": "Notes and walkthroughs",
-    "section": "The walkthrough",
-    "text": "The walkthrough\nIf any note isn’t pinned, those notes form a walkthrough, in number order:\n\nThe codespace starts locked: files are read-only and Run is disabled. A bar above the editor offers Start walkthrough and Skip.\nNext / Back are on the bar and in the popover; ← / → also work. Each step opens the right file, scrolls to the lines and highlights them.\nAfter the last step, everything unlocks. Skip unlocks too and remembers the step, so Resume can go back to it. A finished walkthrough offers Replay. If the reader has edited the files, Resume and Replay ask first, because the edits are reset.",
+    "objectID": "guide/running.html#limits",
+    "href": "guide/running.html#limits",
+    "title": "Running code",
+    "section": "Limits",
+    "text": "Limits\n\nThe page is static (GitHub Pages can’t send the headers webR needs for interrupting), so a running R loop can’t be stopped except by reloading the page, and readline() / browser() aren’t available.\nCode can call web APIs only if they allow browser requests (CORS). In R, use jsonlite::fromJSON(url); httr and curl don’t work in the browser. In Python, requests works.",
     "crumbs": [
       "Home",
-      "Notes and walkthroughs"
-    ]
-  },
-  {
-    "objectID": "guide/notes.html#pinned-notes-only",
-    "href": "guide/notes.html#pinned-notes-only",
-    "title": "Notes and walkthroughs",
-    "section": "Pinned notes only",
-    "text": "Pinned notes only\nPinned notes stay on screen and don’t make a walkthrough:\n\n\n\n\n\n\nconfig.py\n\nBASE = \"https://example.org/api\"\nTIMEOUT = 30\nRETRIES = 3\n\n\n\n1. Where every request goes.\n\n\n2. Seconds to wait.\n\n\n3. How many times to retry.",
-    "crumbs": [
-      "Home",
-      "Notes and walkthroughs"
-    ]
-  },
-  {
-    "objectID": "guide/files-and-setup.html",
-    "href": "guide/files-and-setup.html",
-    "title": "Files and setup code",
-    "section": "",
-    "text": "For bigger examples, keep real files in a folder next to the page, so you can also run them on your computer (Rscript main.R, python main.py):\n::: {.codespace #r-persist src=\"codespaces/r-persist/\"}\n:::\nAn optional codespace.yml in that folder sets per-file options, and any codespace attribute:\nopen: main.R\nreadonly: [README.md, inputs/example.json]\nhidden: [data/cache.json]\nsetup: [setup.R]          # hidden setup code (below); not shown as a file\nsession: persistent       # div attributes win over these\nThe codespace below is the folder codespaces/r-persist/ with that codespace.yml. It’s persistent, so each run counts up:\n\n\n\n\n\n\nREADME.md\n\n# Notes\n\nThis file is read-only.\n\n\n\ninputs/example.json\n\n{\"status\": \"ok\"}\n\n\n\nmain.R\n\nif (!exists(\"n\")) n &lt;- 0\nn &lt;- n + 1\ncat(\"run\", n, \"\\n\")\nx &lt;- jsonlite::read_json(\"inputs/example.json\")\ncat(\"status:\", x$status, \"| greeting:\", GREETING, \"\\n\")\n\n\n\n\nCode blocks inside the div are added to the folder’s files, and replace a file with the same path. Files and folders starting with ., and __pycache__, are skipped.",
-    "crumbs": [
-      "Home",
-      "Files and setup code"
-    ]
-  },
-  {
-    "objectID": "guide/files-and-setup.html#files-from-a-folder",
-    "href": "guide/files-and-setup.html#files-from-a-folder",
-    "title": "Files and setup code",
-    "section": "",
-    "text": "For bigger examples, keep real files in a folder next to the page, so you can also run them on your computer (Rscript main.R, python main.py):\n::: {.codespace #r-persist src=\"codespaces/r-persist/\"}\n:::\nAn optional codespace.yml in that folder sets per-file options, and any codespace attribute:\nopen: main.R\nreadonly: [README.md, inputs/example.json]\nhidden: [data/cache.json]\nsetup: [setup.R]          # hidden setup code (below); not shown as a file\nsession: persistent       # div attributes win over these\nThe codespace below is the folder codespaces/r-persist/ with that codespace.yml. It’s persistent, so each run counts up:\n\n\n\n\n\n\nREADME.md\n\n# Notes\n\nThis file is read-only.\n\n\n\ninputs/example.json\n\n{\"status\": \"ok\"}\n\n\n\nmain.R\n\nif (!exists(\"n\")) n &lt;- 0\nn &lt;- n + 1\ncat(\"run\", n, \"\\n\")\nx &lt;- jsonlite::read_json(\"inputs/example.json\")\ncat(\"status:\", x$status, \"| greeting:\", GREETING, \"\\n\")\n\n\n\n\nCode blocks inside the div are added to the folder’s files, and replace a file with the same path. Files and folders starting with ., and __pycache__, are skipped.",
-    "crumbs": [
-      "Home",
-      "Files and setup code"
-    ]
-  },
-  {
-    "objectID": "guide/files-and-setup.html#hidden-setup-code",
-    "href": "guide/files-and-setup.html#hidden-setup-code",
-    "title": "Files and setup code",
-    "section": "Hidden setup code",
-    "text": "Hidden setup code\nA code block with the .setup class and a language class ({.r .setup} or {.python .setup}) runs before the reader’s file, in the same environment, with its output hidden. It never appears in the explorer, the editor or the console. If it fails, the console says “Error in hidden setup code: …”. Use it to set a value like an email address for an API, load data, or define helpers you don’t want to explain yet.\n```{.python .setup}\nGREETING = \"set by hidden setup code\"\n```\n\n\n\n\n\n\nmain.py\n\nprint(GREETING)\n\n\n\n\n\nYou can have several setup blocks; they run in order. R setup blocks only run before R files, and Python setup blocks before Python files.\nWith session=\"fresh\" (the default), setup runs before every run. With session=\"persistent\" it runs once, and again after Reset environment.\nSetup variables reach the file being run, not modules it imports. A box module has its own environment, and a Python module only sees its own globals, as on a computer. To use a setup value in a helper, pass it as an argument.\n\nThe Python folder below has a hidden data file (hidden: hidden_data.txt) that the code reads, and a package folder:\n\n\n\n\n\n\nmain.py\n\nfrom pkg.tools import double\n\nn = globals().get(\"n\", 0) + 1\nprint(\"run\", n, \"double:\", double(n))\nprint(open(\"hidden_data.txt\").read().strip())\n\n\n\npkg/tools.py\n\ndef double(x):\n    return 2 * x",
-    "crumbs": [
-      "Home",
-      "Files and setup code"
-    ]
-  },
-  {
-    "objectID": "guide/codespaces.html",
-    "href": "guide/codespaces.html",
-    "title": "Codespaces",
-    "section": "",
-    "text": "A codespace is a div with the quarto-codespaces class. Each code block inside it with a filename= is a file. Folders in the paths appear as folders in the explorer.",
-    "crumbs": [
-      "Home",
-      "Codespaces"
-    ]
-  },
-  {
-    "objectID": "guide/codespaces.html#file-attributes",
-    "href": "guide/codespaces.html#file-attributes",
-    "title": "Codespaces",
-    "section": "File attributes",
-    "text": "File attributes\nSet these on each code block.\n\n\n\n\n\n\n\nattribute\nmeaning\n\n\n\n\nfilename=\"utils/x.R\"\nrequired. Path inside the codespace; folders appear in the tree.\n\n\nreadonly=\"true\"\nThe reader can’t edit this file (🔒 in the tree and tab). It can still be run and imported.\n\n\nhidden=\"true\"\nWritten to the codespace’s files (importable, readable) but not shown in the tree.\n\n\nopen=\"true\"\nThis file’s tab is open when the page loads.",
-    "crumbs": [
-      "Home",
-      "Codespaces"
-    ]
-  },
-  {
-    "objectID": "guide/codespaces.html#codespace-attributes",
-    "href": "guide/codespaces.html#codespace-attributes",
-    "title": "Codespaces",
-    "section": "Codespace attributes",
-    "text": "Codespace attributes\nSet these on the div.\n\n\n\nattribute\ndefault\nmeaning\n\n\n\n\n#id\nauto\nUnique per page. Used to keep reader edits and as the codespace’s folder name.\n\n\nreadonly\nfalse\ntrue locks every file. Run still works.\n\n\nrunnable\ntrue\nfalse makes it display-only: no Run button and no console.\n\n\nsession\nfresh\nfresh: each run starts from a clean environment. persistent: variables survive between runs of this codespace (shows a “Reset environment” button).\n\n\nheight\n28rem\nInitial height. Readers can drag the bottom edge.\n\n\nconsole\nopen\nopen, collapsed (only its title bar shows) or none.\n\n\ntree\nauto\nauto hides the explorer when there’s only one visible file. Also show, hide (no explorer; every file opens as a tab) and collapsed (starts closed).\n\n\neditor-only\nfalse\ntrue shows only the editor: no explorer, console or tab bar. The reader sees the open file and can edit it, but can’t run it.\n\n\nopen\nfirst file\nThe file to open first.\n\n\npersist\ntrue\nKeep reader edits and panel sizes across reloads. When you change the page’s files, saved edits are discarded.\n\n\nr-packages\n–\nExtra R packages, e.g. r-packages=\"dplyr, ggplot2\". box and jsonlite are always there.\n\n\npython-packages\n–\nExtra Python packages, e.g. python-packages=\"crossrefapi\". Packages Pyodide ships (requests, numpy, pandas, …) are found from import lines automatically.\n\n\nsrc\n–\nLoad files from a folder next to the page (Files and setup).\n\n\nwide\nfalse\nStart at the page width instead of the text column. Every codespace has a ⤢ button that switches between the two.\n\n\nnotes\npopover\nDefault style for notes.\n\n\n\nEvery panel can be resized by dragging its edge, or from the keyboard (focus the edge, then use the arrow keys). Double-click an edge, or press Enter on it, to collapse or restore that panel.",
-    "crumbs": [
-      "Home",
-      "Codespaces"
-    ]
-  },
-  {
-    "objectID": "guide/codespaces.html#layouts",
-    "href": "guide/codespaces.html#layouts",
-    "title": "Codespaces",
-    "section": "Layouts",
-    "text": "Layouts\n\n\n\n\n\n\n\nyou want\nwrite\n\n\n\n\nthe full editor\n(defaults)\n\n\njust an editor at first, with explorer and console a click away\ntree=\"collapsed\" console=\"collapsed\"\n\n\nan editor with tabs and a Run button, nothing else\ntree=\"hide\" console=\"none\"\n\n\nonly the editor, no buttons at all\neditor-only=\"true\"\n\n\n\ntree=\"collapsed\" console=\"collapsed\":\n\n\n\n\n\n\nmain.py\n\nprint(\"the explorer and the console are a click away\")\n\n\n\nother.py\n\nprint(\"another file\")\n\n\n\n\neditor-only=\"true\":\n\n\n\n\n\n\nmain.py\n\ntotal = sum(range(10))\nprint(total)\n\n\n\n\nTabs can be closed only when a closed file can be opened again: the codespace has an explorer and more than one file.",
-    "crumbs": [
-      "Home",
-      "Codespaces"
-    ]
-  },
-  {
-    "objectID": "guide/columns.html",
-    "href": "guide/columns.html",
-    "title": "Side by side",
-    "section": "",
-    "text": "Put a codespace and some text in a .qcs-columns div. The codespace goes in one column and everything else in the other. With sticky=\"true\" the codespace stays in view while the text scrolls past it.",
-    "crumbs": [
-      "Home",
-      "Side by side"
-    ]
-  },
-  {
-    "objectID": "guide/columns.html#text-above-the-codespace",
-    "href": "guide/columns.html#text-above-the-codespace",
-    "title": "Side by side",
-    "section": "Text above the codespace",
-    "text": "Text above the codespace\nBy default only the codespace goes in its column. To put a heading or intro text above it, wrap them together in a .qcs-editor-column div. The intro scrolls away; the codespace sticks.\n:::: {.qcs-columns editor=\"right\"}\n\n::: {.qcs-editor-column}\n#### Try it yourself\n\nEdit the list and press **Run**.\n\n::: {.codespace #side-intro}\n...\n:::\n:::\n\nText here scrolls past the codespace...\n\n::::",
-    "crumbs": [
-      "Home",
-      "Side by side"
-    ]
-  },
-  {
-    "objectID": "guide/columns.html#widening-a-single-codespace",
-    "href": "guide/columns.html#widening-a-single-codespace",
-    "title": "Side by side",
-    "section": "Widening a single codespace",
-    "text": "Widening a single codespace\nOutside .qcs-columns, every codespace has the same ⤢ button: it widens the codespace from the text column to the page width. Start wide with wide=\"true\" on the div. While a widened codespace is on screen, the “On this page” table of contents fades out so the two don’t overlap.",
-    "crumbs": [
-      "Home",
-      "Side by side"
+      "Running code"
     ]
   },
   {
@@ -495,47 +370,179 @@
     ]
   },
   {
-    "objectID": "guide/running.html",
-    "href": "guide/running.html",
-    "title": "Running code",
+    "objectID": "guide/columns.html",
+    "href": "guide/columns.html",
+    "title": "Side by side",
     "section": "",
-    "text": "Run (or Ctrl/Cmd+Enter in the editor) runs the open file, using the current contents of every file. The working directory is the codespace’s top folder, as if you ran Rscript main.R or python main.py there.\nEach run first prints the command it’s equivalent to: $ Rscript main.R, $ python utils/err.py, or $ python -m utils.rel.\nwebR (about 20 MB) and Pyodide (about 10 MB) download on the first run of that language, and the browser caches them after that.\nR output appears when the run finishes; Python output appears as it’s printed. R plots are drawn in the console. Errors show the message and the file:line places in the reader’s files.",
+    "text": "Put a codespace and some text in a .qcs-columns div. The codespace goes in one column and everything else in the other. With sticky=\"true\" the codespace stays in view while the text scrolls past it.",
     "crumbs": [
       "Home",
-      "Running code"
+      "Side by side"
     ]
   },
   {
-    "objectID": "guide/running.html#run-file-or-run-as-module-python",
-    "href": "guide/running.html#run-file-or-run-as-module-python",
-    "title": "Running code",
-    "section": "Run file or run as module (Python)",
-    "text": "Run file or run as module (Python)\nThe ▾ next to Run offers Run file (python path/to/file.py) and Run as module (python -m path.to.file). Picking one runs it and makes it that file’s default. As a module, relative imports (from . import x) work; as a file they fail, like real Python.\n\n\n\n\n\n\nmain.py\n\nfrom pkg import tools\nprint(tools.double(21))\n\n\n\npkg/__init__.py\n\n\n\n\n\npkg/tools.py\n\ndef double(x):\n    return 2 * x\n\n\n\npkg/rel.py\n\n# Fails as \"python pkg/rel.py\"; works as \"python -m pkg.rel\" (▾ next to Run).\nfrom . import tools\nprint(tools.double(2))",
+    "objectID": "guide/columns.html#text-above-the-codespace",
+    "href": "guide/columns.html#text-above-the-codespace",
+    "title": "Side by side",
+    "section": "Text above the codespace",
+    "text": "Text above the codespace\nBy default only the codespace goes in its column. To put a heading or intro text above it, wrap them together in a .qcs-editor-column div. The intro scrolls away; the codespace sticks.\n:::: {.qcs-columns editor=\"right\"}\n\n::: {.qcs-editor-column}\n#### Try it yourself\n\nEdit the list and press **Run**.\n\n::: {.codespace #side-intro}\n...\n:::\n:::\n\nText here scrolls past the codespace...\n\n::::",
     "crumbs": [
       "Home",
-      "Running code"
+      "Side by side"
     ]
   },
   {
-    "objectID": "guide/running.html#separate-codespaces",
-    "href": "guide/running.html#separate-codespaces",
-    "title": "Running code",
-    "section": "Separate codespaces",
-    "text": "Separate codespaces\nSeveral codespaces on one page share one R and one Python interpreter (to keep memory and downloads down). Runs wait for each other, and each codespace is kept apart:\n\n\n\n\n\n\n\n\n\nR (webR)\nPython (Pyodide)\n\n\n\n\nFiles\nits own folder /codespaces/&lt;id&gt;/, rewritten before each run\nsame\n\n\nVariables\na new environment for each run (or the codespace’s own saved one, with session=\"persistent\")\na new globals dict for each run (or the codespace’s own)\n\n\nImports\nbox’s module cache is cleared before each run\nmodules loaded from /codespaces/ are forgotten before and after each run\n\n\nLeaks\nafter each run, anything added to the global environment is removed, packages attached with library() are detached, and options() and the working directory are restored\nsys.path and the working directory are restored\n\n\n\nNot separated: changes made inside a loaded package or module, such as replacing a function in a standard-library module. Tutorial code shouldn’t do that.",
+    "objectID": "guide/columns.html#widening-a-single-codespace",
+    "href": "guide/columns.html#widening-a-single-codespace",
+    "title": "Side by side",
+    "section": "Widening a single codespace",
+    "text": "Widening a single codespace\nOutside .qcs-columns, every codespace has the same ⤢ button: it widens the codespace from the text column to the page width. Start wide with wide=\"true\" on the div. While a widened codespace is on screen, the “On this page” table of contents fades out so the two don’t overlap.",
     "crumbs": [
       "Home",
-      "Running code"
+      "Side by side"
     ]
   },
   {
-    "objectID": "guide/running.html#limits",
-    "href": "guide/running.html#limits",
-    "title": "Running code",
-    "section": "Limits",
-    "text": "Limits\n\nThe page is static (GitHub Pages can’t send the headers webR needs for interrupting), so a running R loop can’t be stopped except by reloading the page, and readline() / browser() aren’t available.\nCode can call web APIs only if they allow browser requests (CORS). In R, use jsonlite::fromJSON(url); httr and curl don’t work in the browser. In Python, requests works.",
+    "objectID": "guide/codespaces.html",
+    "href": "guide/codespaces.html",
+    "title": "Codespaces",
+    "section": "",
+    "text": "A codespace is a div with the quarto-codespaces class. Each code block inside it with a filename= is a file. Folders in the paths appear as folders in the explorer.",
     "crumbs": [
       "Home",
-      "Running code"
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html#file-attributes",
+    "href": "guide/codespaces.html#file-attributes",
+    "title": "Codespaces",
+    "section": "File attributes",
+    "text": "File attributes\nSet these on each code block.\n\n\n\n\n\n\n\nattribute\nmeaning\n\n\n\n\nfilename=\"utils/x.R\"\nrequired. Path inside the codespace; folders appear in the tree.\n\n\nreadonly=\"true\"\nThe reader can’t edit this file (🔒 in the tree and tab). It can still be run and imported.\n\n\nhidden=\"true\"\nWritten to the codespace’s files (importable, readable) but not shown in the tree.\n\n\nopen=\"true\"\nThis file’s tab is open when the page loads.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html#codespace-attributes",
+    "href": "guide/codespaces.html#codespace-attributes",
+    "title": "Codespaces",
+    "section": "Codespace attributes",
+    "text": "Codespace attributes\nSet these on the div.\n\n\n\nattribute\ndefault\nmeaning\n\n\n\n\n#id\nauto\nUnique per page. Used to keep reader edits and as the codespace’s folder name.\n\n\nreadonly\nfalse\ntrue locks every file. Run still works.\n\n\nrunnable\ntrue\nfalse makes it display-only: no Run button and no console.\n\n\nsession\nfresh\nfresh: each run starts from a clean environment. persistent: variables survive between runs of this codespace (shows a “Reset environment” button).\n\n\nheight\n28rem\nInitial height. Readers can drag the bottom edge.\n\n\nconsole\nopen\nopen, collapsed (only its title bar shows) or none.\n\n\ntree\nauto\nauto hides the explorer when there’s only one visible file. Also show, hide (no explorer; every file opens as a tab) and collapsed (starts closed).\n\n\neditor-only\nfalse\ntrue shows only the editor: no explorer, console or tab bar. The reader sees the open file and can edit it, but can’t run it.\n\n\nopen\nfirst file\nThe file to open first.\n\n\npersist\ntrue\nKeep reader edits and panel sizes across reloads. When you change the page’s files, saved edits are discarded.\n\n\nr-packages\n–\nExtra R packages, e.g. r-packages=\"dplyr, ggplot2\". box and jsonlite are always there.\n\n\npython-packages\n–\nExtra Python packages, e.g. python-packages=\"crossrefapi\". Packages Pyodide ships (requests, numpy, pandas, …) are found from import lines automatically.\n\n\nsrc\n–\nLoad files from a folder next to the page (Files and setup).\n\n\nwide\nfalse\nStart at the page width instead of the text column. Every codespace has a ⤢ button that switches between the two.\n\n\nnotes\npopover\nDefault style for notes.\n\n\n\nEvery panel can be resized by dragging its edge, or from the keyboard (focus the edge, then use the arrow keys). Double-click an edge, or press Enter on it, to collapse or restore that panel.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html#layouts",
+    "href": "guide/codespaces.html#layouts",
+    "title": "Codespaces",
+    "section": "Layouts",
+    "text": "Layouts\n\n\n\n\n\n\n\nyou want\nwrite\n\n\n\n\nthe full editor\n(defaults)\n\n\njust an editor at first, with explorer and console a click away\ntree=\"collapsed\" console=\"collapsed\"\n\n\nan editor with tabs and a Run button, nothing else\ntree=\"hide\" console=\"none\"\n\n\nonly the editor, no buttons at all\neditor-only=\"true\"\n\n\n\ntree=\"collapsed\" console=\"collapsed\":\n\n\n\n\n\n\nmain.py\n\nprint(\"the explorer and the console are a click away\")\n\n\n\nother.py\n\nprint(\"another file\")\n\n\n\n\neditor-only=\"true\":\n\n\n\n\n\n\nmain.py\n\ntotal = sum(range(10))\nprint(total)\n\n\n\n\nTabs can be closed only when a closed file can be opened again: the codespace has an explorer and more than one file.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/files-and-setup.html",
+    "href": "guide/files-and-setup.html",
+    "title": "Files and setup code",
+    "section": "",
+    "text": "For bigger examples, keep real files in a folder next to the page, so you can also run them on your computer (Rscript main.R, python main.py):\n::: {.codespace #r-persist src=\"codespaces/r-persist/\"}\n:::\nAn optional codespace.yml in that folder sets per-file options, and any codespace attribute:\nopen: main.R\nreadonly: [README.md, inputs/example.json]\nhidden: [data/cache.json]\nsetup: [setup.R]          # hidden setup code (below); not shown as a file\nsession: persistent       # div attributes win over these\nThe codespace below is the folder codespaces/r-persist/ with that codespace.yml. It’s persistent, so each run counts up:\n\n\n\n\n\n\nREADME.md\n\n# Notes\n\nThis file is read-only.\n\n\n\ninputs/example.json\n\n{\"status\": \"ok\"}\n\n\n\nmain.R\n\nif (!exists(\"n\")) n &lt;- 0\nn &lt;- n + 1\ncat(\"run\", n, \"\\n\")\nx &lt;- jsonlite::read_json(\"inputs/example.json\")\ncat(\"status:\", x$status, \"| greeting:\", GREETING, \"\\n\")\n\n\n\n\nCode blocks inside the div are added to the folder’s files, and replace a file with the same path. Files and folders starting with ., and __pycache__, are skipped.",
+    "crumbs": [
+      "Home",
+      "Files and setup code"
+    ]
+  },
+  {
+    "objectID": "guide/files-and-setup.html#files-from-a-folder",
+    "href": "guide/files-and-setup.html#files-from-a-folder",
+    "title": "Files and setup code",
+    "section": "",
+    "text": "For bigger examples, keep real files in a folder next to the page, so you can also run them on your computer (Rscript main.R, python main.py):\n::: {.codespace #r-persist src=\"codespaces/r-persist/\"}\n:::\nAn optional codespace.yml in that folder sets per-file options, and any codespace attribute:\nopen: main.R\nreadonly: [README.md, inputs/example.json]\nhidden: [data/cache.json]\nsetup: [setup.R]          # hidden setup code (below); not shown as a file\nsession: persistent       # div attributes win over these\nThe codespace below is the folder codespaces/r-persist/ with that codespace.yml. It’s persistent, so each run counts up:\n\n\n\n\n\n\nREADME.md\n\n# Notes\n\nThis file is read-only.\n\n\n\ninputs/example.json\n\n{\"status\": \"ok\"}\n\n\n\nmain.R\n\nif (!exists(\"n\")) n &lt;- 0\nn &lt;- n + 1\ncat(\"run\", n, \"\\n\")\nx &lt;- jsonlite::read_json(\"inputs/example.json\")\ncat(\"status:\", x$status, \"| greeting:\", GREETING, \"\\n\")\n\n\n\n\nCode blocks inside the div are added to the folder’s files, and replace a file with the same path. Files and folders starting with ., and __pycache__, are skipped.",
+    "crumbs": [
+      "Home",
+      "Files and setup code"
+    ]
+  },
+  {
+    "objectID": "guide/files-and-setup.html#hidden-setup-code",
+    "href": "guide/files-and-setup.html#hidden-setup-code",
+    "title": "Files and setup code",
+    "section": "Hidden setup code",
+    "text": "Hidden setup code\nA code block with the .setup class and a language class ({.r .setup} or {.python .setup}) runs before the reader’s file, in the same environment, with its output hidden. It never appears in the explorer, the editor or the console. If it fails, the console says “Error in hidden setup code: …”. Use it to set a value like an email address for an API, load data, or define helpers you don’t want to explain yet.\n```{.python .setup}\nGREETING = \"set by hidden setup code\"\n```\n\n\n\n\n\n\nmain.py\n\nprint(GREETING)\n\n\n\n\n\nYou can have several setup blocks; they run in order. R setup blocks only run before R files, and Python setup blocks before Python files.\nWith session=\"fresh\" (the default), setup runs before every run. With session=\"persistent\" it runs once, and again after Reset environment.\nSetup variables reach the file being run, not modules it imports. A box module has its own environment, and a Python module only sees its own globals, as on a computer. To use a setup value in a helper, pass it as an argument.\n\nThe Python folder below has a hidden data file (hidden: hidden_data.txt) that the code reads, and a package folder:\n\n\n\n\n\n\nmain.py\n\nfrom pkg.tools import double\n\nn = globals().get(\"n\", 0) + 1\nprint(\"run\", n, \"double:\", double(n))\nprint(open(\"hidden_data.txt\").read().strip())\n\n\n\npkg/tools.py\n\ndef double(x):\n    return 2 * x",
+    "crumbs": [
+      "Home",
+      "Files and setup code"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html",
+    "href": "guide/notes.html",
+    "title": "Notes and walkthroughs",
+    "section": "",
+    "text": "Put a # &lt;n&gt; marker at the end of a code line, and write note n as item n of a numbered list inside the codespace div. It’s the same idea as Quarto’s code annotations.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#markers-and-notes",
+    "href": "guide/notes.html#markers-and-notes",
+    "title": "Notes and walkthroughs",
+    "section": "Markers and notes",
+    "text": "Markers and notes\n\nMarkers: # &lt;n&gt; (also // &lt;n&gt; and -- &lt;n&gt;) at the end of a line. Several lines with the same number form one step, and they don’t have to be next to each other. One line can have several markers (x = 1  # &lt;2&gt; # &lt;5&gt;), so a later step can come back to it. Numbers count across the whole codespace, so steps can move between files. Markers are removed from the code readers see and run.\nNotes are numbered list items anywhere in the div. A note can use any Quarto markdown: links, code, bold, math.\nLists can’t skip numbers. Pandoc keeps only a list’s first number, so 1. 2. 4. is read as 1, 2, 3. The render stops with a message naming the problem if a marker has no note, a note has no marker, or two notes share a number.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#options",
+    "href": "guide/notes.html#options",
+    "title": "Notes and walkthroughs",
+    "section": "Options",
+    "text": "Options\nOptions go in an empty span at the start of a note:\n\n\n\n\n\n\n\noption\nmeaning\n\n\n\n\n[]{.popover}\n(default) a popover next to the lines, with the rest of the page dimmed.\n\n\n[]{.inline}\nDrawn like an end-of-line comment. For short notes. The render fails if that line already has a comment.\n\n\n[]{.footnote}\nA numbered badge in the gutter, with the note in a list under the codespace. Hover the badge to preview it, click to jump to it.\n\n\n[]{.pinned}\nAlways shown, from page load, and not part of the walkthrough. Its × collapses it to a gutter badge.\n\n\n[]{.run} / []{.run file=\"x.R\"}\nA walkthrough step that runs the open file (or file) and highlights the console.\n\n\n[]{.console}\nA walkthrough step that highlights the console.\n\n\n[]{.explorer}\nA note on the whole file explorer. As a step, it opens and highlights it.\n\n\n[]{filenames=\"a.py,utils/b.py\"}\nA note on those files’ rows in the explorer.\n\n\nopen=\"a.py\"\nWith .explorer / filenames: the step also opens that file, and the highlight covers the explorer and the editor.\n\n\ntitle=\"…\"\nA heading for popover notes.\n\n\n\nCombine them: []{.pinned .inline}. Change the default style for a whole codespace with notes=\"inline\" on the div.\nConsole and explorer notes have no code line, so .inline on them fails the render (an inherited notes=\"inline\" draws them as popovers instead). Explorer notes can be pinned: the card sits under the file’s row in the explorer.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#the-walkthrough",
+    "href": "guide/notes.html#the-walkthrough",
+    "title": "Notes and walkthroughs",
+    "section": "The walkthrough",
+    "text": "The walkthrough\nIf any note isn’t pinned, those notes form a walkthrough, in number order:\n\nThe codespace starts locked: files are read-only and Run is disabled. A bar above the editor offers Start walkthrough and Skip.\nNext / Back are on the bar and in the popover; ← / → also work. Each step opens the right file, scrolls to the lines and highlights them.\nAfter the last step, everything unlocks. Skip unlocks too and remembers the step, so Resume can go back to it. A finished walkthrough offers Replay. If the reader has edited the files, Resume and Replay ask first, because the edits are reset.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#pinned-notes-only",
+    "href": "guide/notes.html#pinned-notes-only",
+    "title": "Notes and walkthroughs",
+    "section": "Pinned notes only",
+    "text": "Pinned notes only\nPinned notes stay on screen and don’t make a walkthrough:\n\n\n\n\n\n\nconfig.py\n\nBASE = \"https://example.org/api\"\nTIMEOUT = 30\nRETRIES = 3\n\n\n\n1. Where every request goes.\n\n\n2. Seconds to wait.\n\n\n3. How many times to retry.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Quarto Codespaces",
+    "section": "",
+    "text": "quarto-codespaces is a Quarto extension for teaching and demoing Python and R. It turns a few lines of markdown into a fully functional code editor that looks like VS Code, right in your page:\n\n\n\n\n\n\ncodespace_demo.py\n\nprint(\"Pretty cool, huh?\")\n\n\n\n1. Oh, and you can annotate every line\n\n\n\n\n\n\nShow code as it really is written, not as an archipelago of plaintext blocks. You get a file explorer with subdirectories, a console, a ‘Run’ button, and a feature-rich editor with syntax highlighting and file tabs.\nReal Python and R, run by the reader. Readers edit any file and run it. The code runs in their browser (Pyodide for Python, webR for R), so files can import each other and output and errors look like they do on a computer, with nothing for readers to install and no server for you to run. Demonstrate proper code hygiene by splitting functions into modules that reference each other.\nGuided walkthroughs of a whole codebase. Instead of one code block at a time, take readers through a complete project step by step: each step opens the right file, highlights the lines and explains them, and can run the code. Supports 4 different code annotation styles.\nYou only write markdown. A div with code blocks in it. No JavaScript, no frontend framework, no build step.\n\nWhat’s better than showing you…by showing you? Here’s a quarto-codespaces to demonstrate how to make your own quarto-codespaces:\n\n\n\n\n\n\ncodespace.qmd\n\n\n::: {.codespace}\n\n```{.python filename=\"main.py\"}\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n```\n\n```{.python filename=\"helpers.py\"}\ndef greet(name):\n    return f\"Hello, {name}!\"\n```\n\n:::\n\n\n\nmain.py\n\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n\n\n\nhelpers.py\n\ndef greet(name):\n    return f\"Hello, {name}!\"\n\n\n\n1. Use simple quarto syntax to create codespace components\n\n\n2. Turn standard static code blocks into full-fledged, editable files by adding a filename\n\n\n3. Write Python or R code and the output will have syntax highlighting to distinguish functions, variables, and operators\n\n\n4. Every new code block within the :::{.codespace} will become a new file in your codespace’s virtual directory. Create subfolders by passing relative paths, e.g. utils/helpers.py\n\n\n5. Don’t forget to close off your codespace block!\n\n\n6. Files you specify in markdown will appear here; users can click on them to read the file.\n\n\n7. Let’s look at main.py.\n\n\n8. This is what the output for the first python file we specified would look like!\n\n\n9. The code is fully executable, too!\n\n\n10. Imports across files work as they would in any IDE\n\n\n11. greet is defined in helpers.py but imported to main.py\n\n\n12. Try changing the name and running the code to see the output yourself:\n\n\n\n\n\n\nBefore and after\nThe same short lesson twice: on top, the way tutorials are usually written, with text and one code block after another (the box scrolls on its own); a fine appraoch, but personally I find it a bit unengaging. Below it is the same tutorial as an interactive codespace with a walkthrough that guides users through the codebase. Press Start walkthrough to follow it. The round button switches to the same lesson in R, if you’re not a python person\n\n\n\n\n\n\n\nWithout Quarto Codespaces: a tutorial with code blocks\nThe same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.\n\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:\ngrades/\n├── main.py\n├── config.py\n├── analysis/\n│   ├── __init__.py\n│   ├── load.py\n│   └── summary.py\n└── data/\n    └── scores.csv\nanalysis/__init__.py is an empty file. It’s there so Python treats the analysis folder as a package, which is what lets main.py import from it.\nThe main script. Everything starts in main.py. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.\n\n\nmain.py\n\nfrom analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\n\nThe first three lines are the imports. main.py takes two functions from the analysis package and one setting from config.py, like any Python project. Then it reads the scores in data/scores.csv into a dict that maps each name to a score, and prints the average.\nReading the data. read_scores lives in analysis/load.py. It uses Python’s built-in csv module, and each row of the file becomes one entry in the dict:\n\n\nanalysis/load.py\n\nimport csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}\n\nThis is the file it reads:\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\nThe average. analysis/summary.py has one function, the mean of any list of numbers:\n\n\nanalysis/summary.py\n\ndef average(values):\n    values = list(values)\n    return sum(values) / len(values)\n\nThe pass mark. It’s kept in config.py, so there’s one place to change it:\n\n\nconfig.py\n\nPASS_MARK = 50\n\nWho passed. Back in main.py (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\nRunning it. To try this yourself, create the folders and files above on your computer, copying each block into the right file (don’t forget the empty __init__.py). Then open a terminal in the grades folder and run:\npython main.py\nYou should see:\naverage: 70.3\npassed: Ada, Grace\nNow change PASS_MARK in config.py and run it again to see the list change.\n\n\n\nWith Quarto Codespaces: a guided tour of the project\nThe same lesson as a walkthrough of the files themselves. Press Start walkthrough.\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.\n\n\n\n\n\n\nmain.py\n\nfrom analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\n\n\n\nconfig.py\n\nPASS_MARK = 50\n\n\n\nanalysis/__init__.py\n\n\n\n\n\nanalysis/load.py\n\nimport csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}\n\n\n\nanalysis/summary.py\n\ndef average(values):\n    values = list(values)\n    return sum(values) / len(values)\n\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\n\n\n\n1. This is the whole project. It’s small, but it’s split into files the way a real project would be:\n\nmain.py runs everything,\nconfig.py holds one setting,\nanalysis/ has the code that does the work,\ndata/ has the scores.\n\nYou can click any file to open it, now or later.\n\n\n2. analysis/__init__.py is empty. It’s there so Python treats the analysis folder as a package, which is what lets main.py import from it.\n\n\n3. Everything starts in main.py. Read it once from top to bottom; the next steps go through the pieces it uses.\n\n\n4. The first three lines are the imports. main.py takes two functions from the analysis package and one setting from config.py, like any Python project. Each import names a folder, a file in it, and a name in that file:\nfrom analysis.load import read_scores\n     ^        ^           ^\n     folder   load.py     the function in it\n\n\n5. Then it reads the scores in data/scores.csv into a dict that maps each name to a score, and prints the average rounded to one decimal place.\n\n\n6. read_scores lives in analysis/load.py. It uses Python’s built-in csv module: csv.DictReader gives one dict per row, keyed by the column names, and each row becomes one entry in the result. For our file that’s:\n{\"Ada\": 91, \"Grace\": 78, \"Alan\": 42}\nint(...) matters: everything read from a CSV is text, and you can’t average text.\n\n\n7. This is the file it reads. The first row holds the column names, name and score, which is why read_scores looks up row[\"name\"] and row[\"score\"].\n\n\n8. analysis/summary.py has one function, the mean of any list of numbers. scores.values() isn’t a list (it’s a view of the dict’s values), so list(values) turns it into one before len() counts it.\n\n\n9. The pass mark is kept in config.py, so there’s one place to change it.\n\n\n10. Back in main.py, the last two lines keep the names of everyone at or above the pass mark. The list comprehension does the same as this loop:\npassed = []\nfor name, s in scores.items():\n    if s &gt;= PASS_MARK:\n        passed.append(name)\n\n\n11. Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.\n\n\n12. Press Finish to unlock the code. Then change PASS_MARK to 80 and press Run: only Ada passes.\n\n\n\n\n\nThere’s nothing to install and no files to create: the whole project runs in the page.\n\n\n\n\nBefore: a tutorial with code blocks\nThe same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.\n\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:\ngrades/\n├── main.R\n├── config.R\n├── analysis/\n│   ├── load.R\n│   └── summary.R\n└── data/\n    └── scores.csv\nThe files import each other with the box package, so install it first if you don’t have it: install.packages(\"box\").\nThe main script. Everything starts in main.R. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.\n\n\nmain.R\n\nbox::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores &lt;- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\n\nThe two box::use() lines are the imports. main.R takes two functions from the files in the analysis folder and one setting from config.R, like a real R project. Then it reads the scores in data/scores.csv into a data frame and prints the average.\nReading the data. read_scores lives in analysis/load.R. It uses base R’s read.csv(), and each row of the file is one person. The #' @export line tells box which names other files may import:\n\n\nanalysis/load.R\n\n#' @export\nread_scores &lt;- function(path) {\n  utils::read.csv(path)\n}\n\nThis is the file it reads:\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\nThe average. analysis/summary.R has one function, the mean of any vector of numbers:\n\n\nanalysis/summary.R\n\n#' @export\naverage &lt;- function(x) sum(x) / length(x)\n\nThe pass mark. It’s kept in config.R, so there’s one place to change it:\n\n\nconfig.R\n\n#' @export\nPASS_MARK &lt;- 50\n\nWho passed. Back in main.R (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\nRunning it. To try this yourself, create the folders and files above on your computer, copying each block into the right file. Then open a terminal in the grades folder and run:\nRscript main.R\nYou should see:\naverage: 70.3\npassed: Ada, Grace\nNow change PASS_MARK in config.R and run it again to see the list change.\n\n\n\nWith quarto-codespaces: a guided tour of the project\nThe same lesson as a walkthrough of the files themselves. Press Start walkthrough.\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.\n\n\n\n\n\n\nmain.R\n\nbox::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores &lt;- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\n\n\n\nconfig.R\n\n#' @export\nPASS_MARK &lt;- 50\n\n\n\nanalysis/load.R\n\n#' @export\nread_scores &lt;- function(path) {\n  utils::read.csv(path)\n}\n\n\n\nanalysis/summary.R\n\n#' @export\naverage &lt;- function(x) sum(x) / length(x)\n\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\n\n\n\n1. This is the whole project. It’s small, but it’s split into files the way a real project would be:\n\nmain.R runs everything,\nconfig.R holds one setting,\nanalysis/ has the code that does the work,\ndata/ has the scores.\n\nThe files import each other with the box package, which is already installed here. You can click any file to open it, now or later.\n\n\n2. Everything starts in main.R. Read it once from top to bottom; the next steps go through the pieces it uses.\n\n\n3. The two box::use() lines are the imports. main.R takes two functions from the files in the analysis folder and one setting from config.R, like a real R project. Each import is a path to a file (without .R), then the names to take from it in brackets:\nbox::use(./analysis/load[read_scores])\n         ^               ^\n         the file        the function in it\n         analysis/load.R\n\n\n4. Then it reads the scores in data/scores.csv into a data frame and prints the average of the score column, rounded to one decimal place.\n\n\n5. read_scores lives in analysis/load.R. It uses base R’s read.csv(), and each row of the file is one person:\n   name score\n1   Ada    91\n2 Grace    78\n3  Alan    42\nThe #' @export line tells box which names other files may import.\n\n\n6. This is the file it reads. The first row holds the column names, which become the data frame’s columns: scores$name and scores$score.\n\n\n7. analysis/summary.R has one function, the mean of any vector of numbers. It’s the same as R’s own mean(), written out so you can see what it does.\n\n\n8. The pass mark is kept in config.R, so there’s one place to change it.\n\n\n9. Back in main.R, the last two lines keep the names of everyone at or above the pass mark. The comparison gives one TRUE or FALSE per person, and the brackets keep the names where it’s TRUE:\nscores$score &gt;= PASS_MARK   # TRUE  TRUE  FALSE\nscores$name[...]            # \"Ada\" \"Grace\"\n\n\n10. Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.\n\n\n11. Press Finish to unlock the code. Then change PASS_MARK to 80 and press Run: only Ada passes.\n\n\n\n\n\nThere’s nothing to install and no files to create: the whole project runs in the page.\n\n\n\n\nSee it in R\nBack to Python\n\n\nIf you want to get started using codespaces in your quarto websites, or if you want to learn about the many different ways you can customize layouts and walkthroughs, check out the guide. It lists every option in one place.",
+    "crumbs": [
+      "Home",
+      "Quarto Codespaces"
     ]
   },
   {

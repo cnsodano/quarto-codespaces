@@ -1,0 +1,38 @@
+namespace: beacr || Log signal type: INFO 
+[2026-11-30 12:36:16]: || .inform || strictness:0 || <message/rlang_message>
+Message:
+ℹ Did not detect a seed log file. Writing one to `C:/Users/cnsodano/Documents/LocalProjects/test_qcs/beacr/seed_log.json`
+Calling rlang::inform...
+
+
+namespace: beacr || Log signal type: DEBUG 
+[2026-11-30 12:36:17]: || .debug ||  strictness:0 || <message/beacr.debug>
+Message:
+Object `D5EBE37F894AF0EB50B9C14840FC7E358DA3A693A1F38EFA3382FFBF0AF8643054B005519CC69D7FBCA82C2D2187DC62602275804AEE1685BE401D5FBBE801F1` is not a raw byte object. Attempting to automatically convert...
+Calling rlang::inform...
+
+
+namespace: beacr || Log signal type: ERROR 
+[2026-11-30 12:36:17]: || .error || strictness:0 || <error/beacr.PreregistrationNotFoundError>
+Error:
+! During check for preregistration:
+  preregistration_identifier was NULL
+  preregistration_source was OSF
+Calling rlang::abort...
+
+
+namespace: beacr || Log signal type: ERROR 
+[2026-11-30 12:36:17]: || .nonstopping_fail ||  strictness:0 || <message/beacr.nonstopping_fail>
+Message:
+✖ No preregistration identifier passed, using pulse without preregistration. See the 'Preregistration' section in the Getting Started vignette for more details:
+  `vignette('beacr')`
+Calling rlang::inform...
+
+
+namespace: beacr || Log signal type: INFO 
+[2026-11-30 12:36:17]: || .success ||  strictness:0 || <message/beacr.success>
+Message:
+✔ Pulse successfully acquired. Details written to log at C:/Users/cnsodano/Documents/LocalProjects/test_qcs/beacr/seed_log.json
+Calling rlang::inform...
+
+
