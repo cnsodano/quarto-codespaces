@@ -1,0 +1,115 @@
+---
+title: "Codespaces"
+---
+
+A codespace is a div with the `quarto-codespaces` class. Each code block inside it with a
+`filename=` is a file. Folders in the paths appear as folders in the explorer.
+
+````markdown
+::: {.codespace #greetings}
+
+```{.python filename="main.py" open="true"}
+from utils.helpers import greet
+print(greet("reader"))
+```
+
+```{.python filename="utils/helpers.py" readonly="true"}
+def greet(name):
+    return f"Hello, {name}"
+```
+
+```{.python filename="utils/__init__.py"}
+```
+
+:::
+````
+
+::: {.codespace #greetings}
+
+```{.python filename="main.py" open="true"}
+from utils.helpers import greet
+print(greet("reader"))
+```
+
+```{.python filename="utils/helpers.py" readonly="true"}
+def greet(name):
+    return f"Hello, {name}"
+```
+
+```{.python filename="utils/__init__.py"}
+```
+
+:::
+
+## File attributes
+
+Set these on each code block.
+
+| attribute | meaning |
+|---|---|
+| `filename="utils/x.R"` | **required**. Path inside the codespace; folders appear in the tree. |
+| `readonly="true"` | The reader can't edit this file (🔒 in the tree and tab). It can still be run and imported. |
+| `hidden="true"` | Written to the codespace's files (importable, readable) but not shown in the tree. |
+| `open="true"` | This file's tab is open when the page loads. |
+
+## Codespace attributes
+
+Set these on the div.
+
+| attribute | default | meaning |
+|---|---|---|
+| `#id` | auto | Unique per page. Used to keep reader edits and as the codespace's folder name. |
+| `readonly` | `false` | `true` locks every file. Run still works. |
+| `runnable` | `true` | `false` makes it display-only: no Run button and no console. |
+| `session` | `fresh` | `fresh`: each run starts from a clean environment. `persistent`: variables survive between runs of *this* codespace (shows a "Reset environment" button). |
+| `height` | `28rem` | Initial height. Readers can drag the bottom edge. |
+| `console` | `open` | `open`, `collapsed` (only its title bar shows) or `none`. |
+| `tree` | `auto` | `auto` hides the explorer when there's only one visible file. Also `show`, `hide` (no explorer; every file opens as a tab) and `collapsed` (starts closed). |
+| `editor-only` | `false` | `true` shows only the editor: no explorer, console or tab bar. The reader sees the `open` file and can edit it, but can't run it. |
+| `open` | first file | The file to open first. |
+| `persist` | `true` | Keep reader edits and panel sizes across reloads. When you change the page's files, saved edits are discarded. |
+| `r-packages` | – | Extra R packages, e.g. `r-packages="dplyr, ggplot2"`. `box` and `jsonlite` are always there. |
+| `python-packages` | – | Extra Python packages, e.g. `python-packages="crossrefapi"`. Packages Pyodide ships (`requests`, `numpy`, `pandas`, …) are found from `import` lines automatically. |
+| `src` | – | Load files from a folder next to the page ([Files and setup](files-and-setup.qmd)). |
+| `wide` | `false` | Start at the page width instead of the text column. Every codespace has a ⤢ button that switches between the two. |
+| `notes` | `popover` | Default style for [notes](notes.qmd). |
+
+Every panel can be resized by dragging its edge, or from the keyboard (focus the edge, then
+use the arrow keys). Double-click an edge, or press Enter on it, to collapse or restore that panel.
+
+## Layouts
+
+| you want | write |
+|---|---|
+| the full editor | (defaults) |
+| just an editor at first, with explorer and console a click away | `tree="collapsed" console="collapsed"` |
+| an editor with tabs and a Run button, nothing else | `tree="hide" console="none"` |
+| only the editor, no buttons at all | `editor-only="true"` |
+
+`tree="collapsed" console="collapsed"`:
+
+::: {.codespace #layout-collapsed tree="collapsed" console="collapsed"}
+
+```{.python filename="main.py"}
+print("the explorer and the console are a click away")
+```
+
+```{.python filename="other.py"}
+print("another file")
+```
+
+:::
+
+`editor-only="true"`:
+
+::: {.codespace #layout-editor-only editor-only="true" height="8rem"}
+
+```{.python filename="main.py"}
+total = sum(range(10))
+print(total)
+```
+
+:::
+
+Tabs can be closed only when a closed file can be opened again: the codespace has an explorer
+and more than one file.

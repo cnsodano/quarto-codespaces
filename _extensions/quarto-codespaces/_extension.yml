@@ -1,0 +1,10 @@
+title: Quarto Codespaces
+author: Christian N Sodano
+version: 0.1.1
+quarto-required: ">=1.4.0"
+contributes:
+  filters:
+    # pre-ast: run before Quarto rewrites code blocks with filename= into
+    # wrapper Divs / custom nodes, so the filter sees the blocks as written.
+    - path: quarto-codespaces.lua
+      at: pre-ast

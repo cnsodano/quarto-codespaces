@@ -1,0 +1,125 @@
+---
+title: "Notes and walkthroughs"
+---
+
+Put a `# <n>` marker at the end of a code line, and write note *n* as item *n* of a numbered
+list inside the codespace div. It's the same idea as Quarto's code annotations.
+
+````markdown
+::: {.codespace #tour}
+
+```{.python filename="main.py" open="true"}
+from helpers import greet                # <1>
+
+names = ["Ada", "Grace"]
+for name in names:                       # <3>
+    print(greet(name))                   # <3>
+```
+
+1. []{title="Imports"} `greet` comes from **helpers.py**, the other file.
+
+```{.python filename="helpers.py" readonly="true"}
+def greet(name):                         # <2>
+    return f"Hello, {name}!"             # <6>
+```
+
+2. []{.inline} defined here, used in main.py
+3. []{.footnote} Loop over the names and print a greeting for each.
+4. []{.run file="main.py" title="Run it"} Press **Next** once you've seen the output.
+5. []{.console} Each name got its own line.
+6. []{.pinned .inline} an f-string fills in the name
+
+:::
+````
+
+::: {.codespace #tour}
+
+```{.python filename="main.py" open="true"}
+from helpers import greet                # <1>
+
+names = ["Ada", "Grace"]
+for name in names:                       # <3>
+    print(greet(name))                   # <3>
+```
+
+1. []{title="Imports"} `greet` comes from **helpers.py**, the other file.
+
+```{.python filename="helpers.py" readonly="true"}
+def greet(name):                         # <2>
+    return f"Hello, {name}!"             # <6>
+```
+
+2. []{.inline} defined here, used in main.py
+3. []{.footnote} Loop over the names and print a greeting for each.
+4. []{.run file="main.py" title="Run it"} Press **Next** once you've seen the output.
+5. []{.console} Each name got its own line.
+6. []{.pinned .inline} an f-string fills in the name
+
+:::
+
+## Markers and notes
+
+- **Markers:** `# <n>` (also `// <n>` and `-- <n>`) at the end of a line. Several lines with
+  the same number form one step, and they don't have to be next to each other. One line can
+  have several markers (`x = 1  # <2> # <5>`), so a later step can come back to it. Numbers count
+  across the whole codespace, so steps can move between files. Markers are removed from the
+  code readers see and run.
+- **Notes** are numbered list items anywhere in the div. A note can use any Quarto markdown:
+  links, `code`, bold, math.
+- **Lists can't skip numbers.** Pandoc keeps only a list's *first* number, so `1. 2. 4.` is
+  read as 1, 2, **3**. The render stops with a message naming the problem if a marker has no
+  note, a note has no marker, or two notes share a number.
+
+## Options
+
+Options go in an empty span at the start of a note:
+
+| option | meaning |
+|---|---|
+| `[]{.popover}` | (default) a popover next to the lines, with the rest of the page dimmed. |
+| `[]{.inline}` | Drawn like an end-of-line comment. For short notes. The render fails if that line already has a comment. |
+| `[]{.footnote}` | A numbered badge in the gutter, with the note in a list under the codespace. Hover the badge to preview it, click to jump to it. |
+| `[]{.pinned}` | Always shown, from page load, and not part of the walkthrough. Its × collapses it to a gutter badge. |
+| `[]{.run}` / `[]{.run file="x.R"}` | A walkthrough step that runs the open file (or `file`) and highlights the console. |
+| `[]{.console}` | A walkthrough step that highlights the console. |
+| `[]{.explorer}` | A note on the whole file explorer. As a step, it opens and highlights it. |
+| `[]{filenames="a.py,utils/b.py"}` | A note on those files' rows in the explorer. |
+| `open="a.py"` | With `.explorer` / `filenames`: the step also opens that file, and the highlight covers the explorer and the editor. |
+| `title="…"` | A heading for popover notes. |
+
+Combine them: `[]{.pinned .inline}`. Change the default style for a whole codespace with
+`notes="inline"` on the div.
+
+Console and explorer notes have no code line, so `.inline` on them fails the render (an
+inherited `notes="inline"` draws them as popovers instead). Explorer notes can be pinned: the
+card sits under the file's row in the explorer.
+
+## The walkthrough
+
+If any note isn't pinned, those notes form a walkthrough, in number order:
+
+- The codespace starts **locked**: files are read-only and Run is disabled. A bar above the
+  editor offers **Start walkthrough** and **Skip**.
+- **Next** / **Back** are on the bar and in the popover; ← / → also work. Each step opens the
+  right file, scrolls to the lines and highlights them.
+- After the last step, everything unlocks. **Skip** unlocks too and remembers the step, so
+  **Resume** can go back to it. A finished walkthrough offers **Replay**. If the reader has
+  edited the files, Resume and Replay ask first, because the edits are reset.
+
+## Pinned notes only
+
+Pinned notes stay on screen and don't make a walkthrough:
+
+::: {.codespace #pins readonly="true" runnable="false"}
+
+```{.python filename="config.py"}
+BASE = "https://example.org/api"        # <1>
+TIMEOUT = 30                            # <2>
+RETRIES = 3                             # <3>
+```
+
+1. []{.pinned} Where every request goes.
+2. []{.pinned} Seconds to wait.
+3. []{.pinned .footnote} How many times to retry.
+
+:::

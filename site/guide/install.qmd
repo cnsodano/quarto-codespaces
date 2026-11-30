@@ -1,0 +1,63 @@
+---
+title: "Installing"
+---
+
+## Add the extension
+
+In your Quarto project's folder, run:
+
+```bash
+quarto add cnsodano/quarto-codespaces
+```
+
+This copies the extension into `_extensions/quarto-codespaces/`. Commit that folder with your
+project. It holds everything the extension needs: the filter and the built JavaScript and CSS.
+There's nothing to build. Pin a version by adding a tag: `quarto add cnsodano/quarto-codespaces@v0.1.1`. Update later with
+`quarto update cnsodano/quarto-codespaces`.
+
+The extension needs Quarto 1.4 or later.
+
+## Turn it on
+
+Add the filter to `_quarto.yml` (for the whole site) or to one page's YAML header:
+
+```yaml
+filters:
+  - quarto-codespaces
+```
+
+Pages without a `.codespace` div are unaffected, and the extension's JavaScript and CSS
+are only added to pages that have one.
+
+## Your first codespace
+
+````markdown
+::: {.codespace}
+
+```{.python filename="main.py"}
+print("Hello from the browser")
+```
+
+:::
+````
+
+::: {.codespace #install-first}
+
+```{.python filename="main.py"}
+print("Hello from the browser")
+```
+
+:::
+
+::: {.callout-important}
+## `{.python}`, not `{python}`
+Use the form with a dot: `{.r}`, `{.python}`. Without the dot, `{r}` / `{python}` is an
+*executable* knitr or Jupyter cell, which runs when the page is rendered. A block with no
+language at all (`{filename="Makefile"}`) also trips Quarto, which reads `filename` as a
+language. Give such files a class, e.g. `{.text filename="Makefile"}`.
+:::
+
+## Formats other than HTML
+
+In PDF, Word and other formats, and for readers without JavaScript, each codespace is shown
+as its files in ordinary code blocks with the file name above them.

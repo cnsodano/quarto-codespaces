@@ -1,0 +1,27 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "lib/*.js",
+    "lib/runtimes/*.js"
+  ],
+  "plugin": [
+    "typedoc-plugin-markdown"
+  ],
+  "out": "site/reference",
+  "readme": "none",
+  "excludePrivate": true,
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "entryFileName": "index.md",
+  "fileExtension": ".md",
+  "outputFileStrategy": "modules",
+  "disableSources": true,
+  "excludeExternals": true,
+  "name": "Reference",
+  "parametersFormat": "table",
+  "interfacePropertiesFormat": "table",
+  "classPropertiesFormat": "table",
+  "typeDeclarationFormat": "table",
+  "propertyMembersFormat": "table",
+  "enumMembersFormat": "table"
+}

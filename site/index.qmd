@@ -1,0 +1,43 @@
+---
+title: "Quarto Codespaces" 
+subtitle: "Teach and demo Python and R with a VS Code-style editor on your Quarto pages. Readers get to edit and run real code in their browser, and you only have to write markdown to make it happen."
+toc-depth: 3
+css: compare.css
+---
+    
+`quarto-codespaces` is a Quarto extension for **teaching and demoing Python and R**. It turns a few lines of markdown into a fully functional code editor that looks like VS Code, right in your page:
+
+:::{.codespace height=15rem}
+
+```{.python filename="codespace_demo.py"}
+print("Pretty cool, huh?") # <1>
+```
+
+1. []{.pinned} Oh, and you can annotate every line
+
+:::
+
+
+- **Show code as it really is written**, not as an archipelago of plaintext blocks. You get a file explorer with subdirectories, a console, a 'Run' button, and a feature-rich editor with syntax highlighting and file tabs.
+
+- **Real Python and R, run by the reader.** Readers edit any file and run it. The code runs in their browser ([Pyodide](https://pyodide.org/) for Python, [webR](https://docs.r-wasm.org/webr/) for R), so files can import each other and output and errors look like they do on a computer, with nothing for readers to install and no server for you to run. Demonstrate proper code hygiene by splitting functions into modules that reference each other.
+
+- **Guided walkthroughs of a whole codebase.** Instead of one code block at a time, take readers through a complete project step by step: each step opens the right file, highlights the lines and explains them, and can run the code. Supports 4 different code annotation styles.
+
+- **You only write markdown.** A div with code blocks in it. No JavaScript, no frontend framework, no build step.
+
+What's better than showing you...by showing you? Here's a quarto-codespaces to demonstrate how to make your own quarto-codespaces:
+
+{{< include demos/hero_walkthrough.md >}}
+
+### Before and after
+
+The same short lesson twice: on top, the way tutorials are usually written, with text
+and one code block after another (the box scrolls on its own); a fine appraoch, but personally I find it a bit unengaging. Below it is the same tutorial as
+an interactive codespace with a walkthrough that guides users through the codebase. Press **Start walkthrough** to
+follow it. **The round button switches to the same lesson in R, if you're not a python person**
+
+{{< include demos/compare.md >}}
+
+
+If you want to get started using codespaces in your quarto websites, or if you want to learn about the many different ways you can customize layouts and walkthroughs, check out the [guide](guide/install.qmd). It lists every option in one place. 

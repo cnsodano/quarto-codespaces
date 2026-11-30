@@ -1,0 +1,66 @@
+---
+title: "Running code"
+---
+
+- **Run** (or Ctrl/Cmd+Enter in the editor) runs the open file, using the current contents of
+  *every* file. The working directory is the codespace's top folder, as if you ran
+  `Rscript main.R` or `python main.py` there.
+- Each run first prints the command it's equivalent to: `$ Rscript main.R`,
+  `$ python utils/err.py`, or `$ python -m utils.rel`.
+- webR (about 20 MB) and Pyodide (about 10 MB) download on the first run of that language, and
+  the browser caches them after that.
+- R output appears when the run finishes; Python output appears as it's printed. R plots are
+  drawn in the console. Errors show the message and the `file:line` places in the reader's files.
+
+## Run file or run as module (Python)
+
+The ▾ next to Run offers **Run file** (`python path/to/file.py`) and **Run as module**
+(`python -m path.to.file`). Picking one runs it and makes it that file's default. As a module,
+relative imports (`from . import x`) work; as a file they fail, like real Python.
+
+::: {.codespace #run-modes}
+
+```{.python filename="main.py"}
+from pkg import tools
+print(tools.double(21))
+```
+
+```{.python filename="pkg/__init__.py"}
+```
+
+```{.python filename="pkg/tools.py"}
+def double(x):
+    return 2 * x
+```
+
+```{.python filename="pkg/rel.py"}
+# Fails as "python pkg/rel.py"; works as "python -m pkg.rel" (▾ next to Run).
+from . import tools
+print(tools.double(2))
+```
+
+:::
+
+## Separate codespaces
+
+Several codespaces on one page share one R and one Python interpreter (to keep memory and
+downloads down). Runs wait for each other, and each codespace is kept apart:
+
+| | R (webR) | Python (Pyodide) |
+|---|---|---|
+| Files | its own folder `/codespaces/<id>/`, rewritten before each run | same |
+| Variables | a new environment for each run (or the codespace's own saved one, with `session="persistent"`) | a new globals dict for each run (or the codespace's own) |
+| Imports | box's module cache is cleared before each run | modules loaded from `/codespaces/` are forgotten before and after each run |
+| Leaks | after each run, anything added to the global environment is removed, packages attached with `library()` are detached, and `options()` and the working directory are restored | `sys.path` and the working directory are restored |
+
+Not separated: changes made *inside* a loaded package or module, such as replacing a function
+in a standard-library module. Tutorial code shouldn't do that.
+
+## Limits
+
+- The page is static (GitHub Pages can't send the headers webR needs for interrupting), so a
+  running R loop **can't be stopped** except by reloading the page, and `readline()` /
+  `browser()` aren't available.
+- Code can call web APIs only if they allow browser requests (CORS). In R, use
+  `jsonlite::fromJSON(url)`; `httr` and `curl` don't work in the browser. In Python,
+  `requests` works.

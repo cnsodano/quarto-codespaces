@@ -1,0 +1,6 @@
+node_modules/
+# test renders (tests/render.sh, tests/render-quarto.sh)
+tests/out/
+open_questions.md
+ARCHITECTURE.md
+.claude

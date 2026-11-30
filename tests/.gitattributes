@@ -1,0 +1,3 @@
+# Kept with CRLF line endings on purpose: tests that src files written on
+# Windows load correctly (see read_file in quarto-codespaces.lua).
+codespaces/r-persist/setup.R -text

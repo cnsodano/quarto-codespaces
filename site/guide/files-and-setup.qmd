@@ -1,0 +1,73 @@
+---
+title: "Files and setup code"
+---
+
+## Files from a folder
+
+For bigger examples, keep real files in a folder next to the page, so you can also run them
+on your computer (`Rscript main.R`, `python main.py`):
+
+```markdown
+::: {.codespace #r-persist src="codespaces/r-persist/"}
+:::
+```
+
+An optional `codespace.yml` in that folder sets per-file options, and any codespace attribute:
+
+```yaml
+open: main.R
+readonly: [README.md, inputs/example.json]
+hidden: [data/cache.json]
+setup: [setup.R]          # hidden setup code (below); not shown as a file
+session: persistent       # div attributes win over these
+```
+
+The codespace below is the folder `codespaces/r-persist/` with that `codespace.yml`. It's
+persistent, so each run counts up:
+
+::: {.codespace #r-persist src="../codespaces/r-persist/" session="persistent"}
+:::
+
+Code blocks inside the div are added to the folder's files, and replace a file with the same
+path. Files and folders starting with `.`, and `__pycache__`, are skipped.
+
+## Hidden setup code
+
+A code block with the `.setup` class and a language class (`{.r .setup}` or
+`{.python .setup}`) runs **before the reader's file, in the same environment, with its output
+hidden**. It never appears in the explorer, the editor or the console. If it fails, the console
+says "Error in hidden setup code: …". Use it to set a value like an email address for an API,
+load data, or define helpers you don't want to explain yet.
+
+````markdown
+```{.python .setup}
+GREETING = "set by hidden setup code"
+```
+````
+
+::: {.codespace #setup-demo}
+
+```{.python filename="main.py"}
+print(GREETING)
+```
+
+```{.python .setup}
+GREETING = "set by hidden setup code"
+print("this line never shows")
+```
+
+:::
+
+- You can have several setup blocks; they run in order. R setup blocks only run before R
+  files, and Python setup blocks before Python files.
+- With `session="fresh"` (the default), setup runs before every run. With
+  `session="persistent"` it runs once, and again after **Reset environment**.
+- Setup variables reach the file being **run**, not modules it imports. A box module has its
+  own environment, and a Python module only sees its own globals, as on a computer. To use a
+  setup value in a helper, pass it as an argument.
+
+The Python folder below has a hidden data file (`hidden: hidden_data.txt`) that the code reads,
+and a package folder:
+
+::: {.codespace #py-src src="../codespaces/py-src/" session="persistent"}
+:::

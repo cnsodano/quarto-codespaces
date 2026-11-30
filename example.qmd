@@ -1,0 +1,24 @@
+---
+title: "quarto-codespaces example"
+filters:
+  - quarto-codespaces
+---
+
+A minimal page using the extension (Quarto's convention for an extension
+repository; the CI installs the extension into a fresh project and renders
+this page).
+
+::: {.codespace #example}
+
+```{.python filename="main.py" open="true"}
+from helpers import greet
+
+print(greet("reader"))
+```
+
+```{.python filename="helpers.py"}
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+:::

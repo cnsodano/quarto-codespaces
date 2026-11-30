@@ -1,0 +1,7 @@
+# built by scripts/build-docs.sh (the published copy of _site/ is ../docs/)
+/_site/
+/_extensions/
+/reference/
+/.quarto/
+
+**/*.quarto_ipynb

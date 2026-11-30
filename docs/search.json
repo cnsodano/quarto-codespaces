@@ -1,0 +1,748 @@
+[
+  {
+    "objectID": "reference/workspace.html",
+    "href": "reference/workspace.html",
+    "title": "workspace",
+    "section": "",
+    "text": "The &lt;quarto-codespace&gt; custom element: a small VS Code-like editor with a file explorer, tabs, a console and a Run button. This file builds it and connects the parts that live in the other files: editor.js (CodeMirror), tree.js (explorer), console.js (output), splitter.js (draggable panel edges), notes.js / tour.js / footnotes.js (notes and walkthroughs), columns.js (side-by-side layout and widening), runtimes/ (running R and Python in the browser), storage.js (saving).\nThe Quarto filter (_extensions/quarto-codespaces/quarto-codespaces.lua) writes the element into the page, with its settings as JSON in a child &lt;script type=\"application/json\" class=\"qcs-config\"&gt;, shaped like:\n{\n  \"id\": \"first-call\",                // required, unique per page\n  \"readonly\": false,                 // lock every file\n  \"runnable\": true,                  // false = no Run button / console\n  \"height\": \"28rem\",                 // any CSS length\n  \"console\": \"open\" | \"collapsed\" | \"none\",\n  \"tree\": \"auto\" | \"show\" | \"hide\" | \"collapsed\", // auto hides it for a single file\n  \"editorOnly\": false,               // just the editor: no tree, tab bar or console (not runnable)\n  \"persist\": true,                   // keep reader edits in localStorage\n  \"session\": \"fresh\" | \"persistent\", // fresh environment per run, or one per workspace\n  \"packages\": { \"r\": [], \"python\": [] },\n  \"open\": \"main.R\",\n  \"files\": [{ \"path\": \"main.R\", \"content\": \"...\", \"readonly\": false, \"hidden\": false }],\n  \"setup\": [{ \"lang\": \"r\", \"code\": \"...\" }],  // hidden code run before user code\n  \"notes\": [{ \"n\": 1, \"style\": \"popover\"|\"inline\"|\"footnote\", \"pinned\": false,\n              \"kind\": \"lines\"|\"run\"|\"console\"|\"explorer\", \"path\": \"main.R\", \"lines\": [2, 6],\n              \"title\": \"...\", \"file\": \"main.R\",\n              \"files\": [\"utils/a.py\"], \"open\": \"main.py\" }]  // explorer notes; files [] = the whole pane\n}\nThe element also holds the filter’s fallback (the files as plain code blocks, for readers without JavaScript). The CSS hides it once the component has started (the qcs-ready class). Note bodies are rendered by Quarto into that fallback (.qcs-notes &gt; .qcs-note[data-qcs-note=n]) and copied from there into popovers, inline notes and footnotes.\n\n\n\n\n\n\n\nHTMLElement\n\n\n\n\n\n\n\nnew QuartoCodespace(): QuartoCodespace\n\n\n\nQuartoCodespace\n\n\n\nHTMLElement.constructor\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n active\nany\n\n\n bottomSash\nany\n\n\n cfg\nany\n\n\n console\nOutputConsole | undefined\n\n\n consolePane\nany\n\n\n defaultsHash\nstring | undefined\n\n\n emptyEl\nany\n\n\n files\nMap&lt;any, any&gt; | undefined\n\n\n filesBtn\nany\n\n\n footnotes\nFootnotes | undefined\n\n\n freeHeight\nany\n\n\n hasTree\nboolean | undefined\n\n\n locked\nany\n\n\n multiFile\nboolean | undefined\n\n\n notesByPath\nMap&lt;any, any&gt; | undefined\n\n\n noteSource\nElement | null | undefined\n\n\n resetFilesBtn\nany\n\n\n roBadge\nany\n\n\n root\nany\n\n\n runBtn\nany\n\n\n runMenu\nany\n\n\n runModes\nany\n\n\n runMoreBtn\nany\n\n\n running\nboolean | undefined\n\n\n sashes\n{ console: { refresh: () =&gt; void; toggle: () =&gt; void; }; height: { refresh: () =&gt; void; toggle: () =&gt; void; }; tree: { refresh: () =&gt; void; toggle: () =&gt; void; }; } | undefined\n\n\n saveNow\n(() =&gt; void) | undefined\n\n\n saveSoon\n((…args) =&gt; void) | undefined\n\n\n size\n{ consoleH: any; height: any; treeW: any; } | undefined\n\n\n storageKey\nstring | undefined\n\n\n tabs\nany\n\n\n tabsEl\nany\n\n\n tour\nTour | undefined\n\n\n tree\nFileTree | undefined\n\n\n treeNotes\nTreeNotes | undefined\n\n\n view\nEditorView | undefined\n\n\n wsId\nstring | undefined\n\n\n\n\n\n\n\n\n\n\n\nget fileList(): any[]\n\nAll files, as an array (this.files is a Map).\n\n\n\nany[]\n\n\n\n\n\n\n\nget tabsClosable(): boolean | undefined\n\nCan tabs be closed? Only if a closed file can be opened again: there’s an explorer and more than one file. Otherwise closing a tab would leave the reader with nothing to open until they reload the page.\n\n\n\nboolean | undefined\n\n\n\n\n\n\n\n\nclose(path): void\n\nClose the tab of path, and open the tab next to it if it was the open one.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nconnectedCallback(): void\n\n\n\nvoid\n\n\n\n\n\nfitHeight(px): void\n\nFix the workspace’s height to px (the sticky side-by-side layout), or pass null to go back to the reader’s own height. While fixed, the bottom resize handle is hidden; the console’s handle still works.\n\n\n\n\n\nParameter\nType\n\n\n\n\npx\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nhasEdits(): boolean\n\nHave any files been edited?\n\n\nboolean\n\n\n\n\n\nnoteInline(n): any\n\nNote n as inline content: a single paragraph’s content (links, code keep working), or else its plain text.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nany\n\n\n\n\n\nnoteNode(n): any\n\nA fresh copy of note n’s rendered body, without its number.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nany\n\n\n\n\n\nopen(path): void\n\nOpen (or switch to) a file in the editor.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nresetEnvironment(): Promise&lt;void&gt;\n\nForget this workspace’s variables in every language it uses (the “Reset environment” button of session=“persistent” workspaces).\n\n\nPromise&lt;void&gt;\n\n\n\n\n\nresetFiles(__namedParameters?): void\n\nPut every edited file back to the author’s text (after asking, unless confirm is false) and forget the saved edits.\n\n\n\n\n\nParameter\nType\n\n\n\n\n__namedParameters?\n{ confirm?: boolean; }\n\n\n__namedParameters.confirm?\nboolean\n\n\n\n\n\n\nvoid\n\n\n\n\n\nrun(path?, mode?, __namedParameters?): Promise&lt;void&gt;\n\nRun the active file (or path) with the current contents of every file. mode (“file” | “module”, Python only) defaults to the file’s chosen mode. force lets the walkthrough’s run steps run while files are locked. async: it returns a promise, and await waits for the run to finish.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath?\nany\n\n\nmode?\nany\n\n\n__namedParameters?\n{ force?: boolean; }\n\n\n__namedParameters.force?\nboolean\n\n\n\n\n\n\nPromise&lt;void&gt;\n\n\n\n\n\nrunModeFor(path): \"module\" | \"file\"\n\nThe run mode for a file: “module” only for Python files that support it.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\n\"module\" | \"file\"\n\n\n\n\n\nsetLocked(locked): void\n\nLock (walkthrough running) or unlock every file and the Run button. Unlocking restores each file’s own read-only setting.\n\n\n\n\n\nParameter\nType\n\n\n\n\nlocked\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nshowConsole(): void\n\nOpen the console if it’s collapsed (runs and walkthrough console steps).\n\n\nvoid\n\n\n\n\n\nshowFiles(): void\n\nShow the explorer if it’s hidden (walkthrough explorer steps), without moving the keyboard focus into it.\n\n\nvoid\n\n\n\n\n\ntoggleFiles(force): void\n\nShow or hide the explorer: a drawer on narrow workspaces, the side panel otherwise. force: true shows, false hides, omitted toggles.\n\n\n\n\n\nParameter\nType\n\n\n\n\nforce\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\n\n\n\n\n\ndefineQuartoCodespace(): void\n\nRegister &lt;quarto-codespace&gt; with the browser (once).\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "workspace"
+    ]
+  },
+  {
+    "objectID": "reference/workspace.html#classes",
+    "href": "reference/workspace.html#classes",
+    "title": "workspace",
+    "section": "",
+    "text": "HTMLElement\n\n\n\n\n\n\n\nnew QuartoCodespace(): QuartoCodespace\n\n\n\nQuartoCodespace\n\n\n\nHTMLElement.constructor\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n active\nany\n\n\n bottomSash\nany\n\n\n cfg\nany\n\n\n console\nOutputConsole | undefined\n\n\n consolePane\nany\n\n\n defaultsHash\nstring | undefined\n\n\n emptyEl\nany\n\n\n files\nMap&lt;any, any&gt; | undefined\n\n\n filesBtn\nany\n\n\n footnotes\nFootnotes | undefined\n\n\n freeHeight\nany\n\n\n hasTree\nboolean | undefined\n\n\n locked\nany\n\n\n multiFile\nboolean | undefined\n\n\n notesByPath\nMap&lt;any, any&gt; | undefined\n\n\n noteSource\nElement | null | undefined\n\n\n resetFilesBtn\nany\n\n\n roBadge\nany\n\n\n root\nany\n\n\n runBtn\nany\n\n\n runMenu\nany\n\n\n runModes\nany\n\n\n runMoreBtn\nany\n\n\n running\nboolean | undefined\n\n\n sashes\n{ console: { refresh: () =&gt; void; toggle: () =&gt; void; }; height: { refresh: () =&gt; void; toggle: () =&gt; void; }; tree: { refresh: () =&gt; void; toggle: () =&gt; void; }; } | undefined\n\n\n saveNow\n(() =&gt; void) | undefined\n\n\n saveSoon\n((…args) =&gt; void) | undefined\n\n\n size\n{ consoleH: any; height: any; treeW: any; } | undefined\n\n\n storageKey\nstring | undefined\n\n\n tabs\nany\n\n\n tabsEl\nany\n\n\n tour\nTour | undefined\n\n\n tree\nFileTree | undefined\n\n\n treeNotes\nTreeNotes | undefined\n\n\n view\nEditorView | undefined\n\n\n wsId\nstring | undefined\n\n\n\n\n\n\n\n\n\n\n\nget fileList(): any[]\n\nAll files, as an array (this.files is a Map).\n\n\n\nany[]\n\n\n\n\n\n\n\nget tabsClosable(): boolean | undefined\n\nCan tabs be closed? Only if a closed file can be opened again: there’s an explorer and more than one file. Otherwise closing a tab would leave the reader with nothing to open until they reload the page.\n\n\n\nboolean | undefined\n\n\n\n\n\n\n\n\nclose(path): void\n\nClose the tab of path, and open the tab next to it if it was the open one.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nconnectedCallback(): void\n\n\n\nvoid\n\n\n\n\n\nfitHeight(px): void\n\nFix the workspace’s height to px (the sticky side-by-side layout), or pass null to go back to the reader’s own height. While fixed, the bottom resize handle is hidden; the console’s handle still works.\n\n\n\n\n\nParameter\nType\n\n\n\n\npx\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nhasEdits(): boolean\n\nHave any files been edited?\n\n\nboolean\n\n\n\n\n\nnoteInline(n): any\n\nNote n as inline content: a single paragraph’s content (links, code keep working), or else its plain text.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nany\n\n\n\n\n\nnoteNode(n): any\n\nA fresh copy of note n’s rendered body, without its number.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nany\n\n\n\n\n\nopen(path): void\n\nOpen (or switch to) a file in the editor.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nresetEnvironment(): Promise&lt;void&gt;\n\nForget this workspace’s variables in every language it uses (the “Reset environment” button of session=“persistent” workspaces).\n\n\nPromise&lt;void&gt;\n\n\n\n\n\nresetFiles(__namedParameters?): void\n\nPut every edited file back to the author’s text (after asking, unless confirm is false) and forget the saved edits.\n\n\n\n\n\nParameter\nType\n\n\n\n\n__namedParameters?\n{ confirm?: boolean; }\n\n\n__namedParameters.confirm?\nboolean\n\n\n\n\n\n\nvoid\n\n\n\n\n\nrun(path?, mode?, __namedParameters?): Promise&lt;void&gt;\n\nRun the active file (or path) with the current contents of every file. mode (“file” | “module”, Python only) defaults to the file’s chosen mode. force lets the walkthrough’s run steps run while files are locked. async: it returns a promise, and await waits for the run to finish.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath?\nany\n\n\nmode?\nany\n\n\n__namedParameters?\n{ force?: boolean; }\n\n\n__namedParameters.force?\nboolean\n\n\n\n\n\n\nPromise&lt;void&gt;\n\n\n\n\n\nrunModeFor(path): \"module\" | \"file\"\n\nThe run mode for a file: “module” only for Python files that support it.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\n\"module\" | \"file\"\n\n\n\n\n\nsetLocked(locked): void\n\nLock (walkthrough running) or unlock every file and the Run button. Unlocking restores each file’s own read-only setting.\n\n\n\n\n\nParameter\nType\n\n\n\n\nlocked\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nshowConsole(): void\n\nOpen the console if it’s collapsed (runs and walkthrough console steps).\n\n\nvoid\n\n\n\n\n\nshowFiles(): void\n\nShow the explorer if it’s hidden (walkthrough explorer steps), without moving the keyboard focus into it.\n\n\nvoid\n\n\n\n\n\ntoggleFiles(force): void\n\nShow or hide the explorer: a drawer on narrow workspaces, the side panel otherwise. force: true shows, false hides, omitted toggles.\n\n\n\n\n\nParameter\nType\n\n\n\n\nforce\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "workspace"
+    ]
+  },
+  {
+    "objectID": "reference/workspace.html#functions",
+    "href": "reference/workspace.html#functions",
+    "title": "workspace",
+    "section": "",
+    "text": "defineQuartoCodespace(): void\n\nRegister &lt;quarto-codespace&gt; with the browser (once).\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "workspace"
+    ]
+  },
+  {
+    "objectID": "reference/tree-notes.html",
+    "href": "reference/tree-notes.html",
+    "title": "tree-notes",
+    "section": "",
+    "text": "Notes on the file explorer: []{.explorer} (the whole pane) and []{filenames=\"a.py,utils/b.py\"} (those files’ rows). The editor’s notes (notes.js) are drawn by CodeMirror. The tree is plain DOM, so these are redrawn from scratch whenever something changes. They reuse the editor’s look: - row tints like highlighted lines (qcs-step-row, qcs-pinned-row); - pinned popovers: the same card, as a list item under the note’s last row (at the end of the tree for the whole pane), with the × that collapses it to a badge; - badges (footnotes, collapsed cards) at the end of the note’s first row, or on the Explorer title bar for the whole pane. Inline notes can’t target the explorer (the filter stops the render).\n\n\n\n\nOne workspace’s explorer notes.\n\n\n\n\n\nnew TreeNotes(ws, notes): TreeNotes\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nws\nQuartoCodespace\nthe workspace\n\n\nnotes\nobject[]\nits explorer notes\n\n\n\n\n\n\nTreeNotes\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n collapsed\nSet&lt;any&gt;\n\n\n notes\nobject[]\n\n\n step\nany\n\n\n title\nany\n\n\n ul\nany\n\n\n ws\nQuartoCodespace\n\n\n\n\n\n\n\n\n\ndraw(): void\n\nRedraw the tints, cards and badges.\n\n\nvoid\n\n\n\n\n\nflash(n): void\n\nBriefly flash note n’s rows (after “back to the explorer” from a footnote).\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nrows(n): any[]\n\nThe rows (.qcs-tree-row) of note n’s files, top to bottom.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nany[]\n\n\n\n\n\nsetStep(n): void\n\nShow walkthrough step n (null clears it): open the folders of its files and scroll the rows into view.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nstage(n): { height: number; left: number; top: number; width: any; } | null\n\nWhere note n’s rows are, as a box in the coordinates of the tree’s scrolling element (for the walkthrough popover to point at).\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\n{ height: number; left: number; top: number; width: any; } | null",
+    "crumbs": [
+      "Modules",
+      "tree-notes"
+    ]
+  },
+  {
+    "objectID": "reference/tree-notes.html#classes",
+    "href": "reference/tree-notes.html#classes",
+    "title": "tree-notes",
+    "section": "",
+    "text": "One workspace’s explorer notes.\n\n\n\n\n\nnew TreeNotes(ws, notes): TreeNotes\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nws\nQuartoCodespace\nthe workspace\n\n\nnotes\nobject[]\nits explorer notes\n\n\n\n\n\n\nTreeNotes\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n collapsed\nSet&lt;any&gt;\n\n\n notes\nobject[]\n\n\n step\nany\n\n\n title\nany\n\n\n ul\nany\n\n\n ws\nQuartoCodespace\n\n\n\n\n\n\n\n\n\ndraw(): void\n\nRedraw the tints, cards and badges.\n\n\nvoid\n\n\n\n\n\nflash(n): void\n\nBriefly flash note n’s rows (after “back to the explorer” from a footnote).\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nrows(n): any[]\n\nThe rows (.qcs-tree-row) of note n’s files, top to bottom.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nany[]\n\n\n\n\n\nsetStep(n): void\n\nShow walkthrough step n (null clears it): open the folders of its files and scroll the rows into view.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nstage(n): { height: number; left: number; top: number; width: any; } | null\n\nWhere note n’s rows are, as a box in the coordinates of the tree’s scrolling element (for the walkthrough popover to point at).\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\n{ height: number; left: number; top: number; width: any; } | null",
+    "crumbs": [
+      "Modules",
+      "tree-notes"
+    ]
+  },
+  {
+    "objectID": "reference/storage.html",
+    "href": "reference/storage.html",
+    "title": "storage",
+    "section": "",
+    "text": "Saving and loading a workspace’s state (reader edits, panel sizes, open tabs) in the browser’s localStorage, so it survives a page reload.\nlocalStorage can be unavailable (private windows, blocked site data) or full. Then every access throws an error. The component must keep working without it, so every access goes through safe().\n\n\n\n\n\nclearState(key): any\n\nDelete the saved value for key.\n\n\n\n\n\nParameter\nType\n\n\n\n\nkey\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nhashString(str): string\n\nA short fingerprint of a string (the FNV-1a 32-bit hash, as hex text). Used to notice when the author changed a page’s files: saved edits then belong to old code and are dropped.\n\n\n\n\n\nParameter\nType\n\n\n\n\nstr\nany\n\n\n\n\n\n\nstring\n\n\n\n\n\n\nloadState(key): any\n\nThe saved value for key (parsed from JSON), or null if there is none.\n\n\n\n\n\nParameter\nType\n\n\n\n\nkey\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nsaveState(key, value): any\n\nSave value under key (as JSON). If storage fails, edits just won’t persist.\n\n\n\n\n\nParameter\nType\n\n\n\n\nkey\nany\n\n\nvalue\nany\n\n\n\n\n\n\nany",
+    "crumbs": [
+      "Modules",
+      "storage"
+    ]
+  },
+  {
+    "objectID": "reference/storage.html#functions",
+    "href": "reference/storage.html#functions",
+    "title": "storage",
+    "section": "",
+    "text": "clearState(key): any\n\nDelete the saved value for key.\n\n\n\n\n\nParameter\nType\n\n\n\n\nkey\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nhashString(str): string\n\nA short fingerprint of a string (the FNV-1a 32-bit hash, as hex text). Used to notice when the author changed a page’s files: saved edits then belong to old code and are dropped.\n\n\n\n\n\nParameter\nType\n\n\n\n\nstr\nany\n\n\n\n\n\n\nstring\n\n\n\n\n\n\nloadState(key): any\n\nThe saved value for key (parsed from JSON), or null if there is none.\n\n\n\n\n\nParameter\nType\n\n\n\n\nkey\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nsaveState(key, value): any\n\nSave value under key (as JSON). If storage fails, edits just won’t persist.\n\n\n\n\n\nParameter\nType\n\n\n\n\nkey\nany\n\n\nvalue\nany\n\n\n\n\n\n\nany",
+    "crumbs": [
+      "Modules",
+      "storage"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/r.html",
+    "href": "reference/runtimes/r.html",
+    "title": "runtimes/r",
+    "section": "",
+    "text": "The R runtime: webR (R compiled to WebAssembly, so it runs in the browser), shared by every workspace on the page. It’s downloaded from the CDN on the first R run.\nThe R code in RUNNER (below) is loaded into webR once. It does the actual work of a run; the JavaScript here passes the files to it and forwards the output to the console. Unlike Python’s, R’s output arrives all at once when the run ends.\nIsolation model (see README “Isolation”): * each workspace’s files live in their own directory, /codespaces/&lt;id&gt;/ * every run evaluates in a fresh environment whose parent is the global environment (or, with session=“persistent”, the workspace’s own saved environment) – never another workspace’s * after every run, anything the code put in the global environment (e.g. with &lt;&lt;- or assign(…, envir = globalenv())) is removed, and any packages it attached with library() are detached again; persistent workspaces re-attach their own packages before their next run * box’s module cache is purged before each run, so box::use(./helpers) always loads this workspace’s helpers.R, with the latest edits * options() and the working directory are restored after each run * runs are serialised through a queue so they can’t interleave\n\n\n\n\n\nconst WEBR_VERSION: \"0.6.0\" = \"0.6.0\"\n\n\n\n\n\n\n\n\ngetRRuntime(): any\n\nThe page’s one RRuntime (created on first use).\n\n\nany",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/r"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/r.html#variables",
+    "href": "reference/runtimes/r.html#variables",
+    "title": "runtimes/r",
+    "section": "",
+    "text": "const WEBR_VERSION: \"0.6.0\" = \"0.6.0\"",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/r"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/r.html#functions",
+    "href": "reference/runtimes/r.html#functions",
+    "title": "runtimes/r",
+    "section": "",
+    "text": "getRRuntime(): any\n\nThe page’s one RRuntime (created on first use).\n\n\nany",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/r"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/python.html",
+    "href": "reference/runtimes/python.html",
+    "title": "runtimes/python",
+    "section": "",
+    "text": "The Python runtime: Pyodide (Python compiled to WebAssembly, so it runs in the browser), shared by every workspace on the page. It’s downloaded from the CDN on the first Python run.\nThe Python code in RUNNER (below) is loaded into Pyodide once. It does the actual work of a run; the JavaScript here passes the files to it and forwards the output to the console.\nIsolation model (see README “Isolation”): * each workspace’s files live in their own directory, /codespaces/&lt;id&gt;/ * every run gets a fresh globals dict (or, with session=“persistent”, the workspace’s own saved dict) – never another workspace’s * modules imported from /codespaces/** are purged from sys.modules before and after every run, so import helpers always loads this workspace’s helpers.py, with the latest edits * sys.path and the working directory are set for the run and restored after * runs are serialised through a queue so they can’t interleave\n\n\n\n\n\nconst PYODIDE_VERSION: \"0.29.5\" = \"0.29.5\"\n\n\n\n\n\n\n\n\ngetPythonRuntime(): any\n\nThe page’s one PythonRuntime (created on first use).\n\n\nany",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/python"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/python.html#variables",
+    "href": "reference/runtimes/python.html#variables",
+    "title": "runtimes/python",
+    "section": "",
+    "text": "const PYODIDE_VERSION: \"0.29.5\" = \"0.29.5\"",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/python"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/python.html#functions",
+    "href": "reference/runtimes/python.html#functions",
+    "title": "runtimes/python",
+    "section": "",
+    "text": "getPythonRuntime(): any\n\nThe page’s one PythonRuntime (created on first use).\n\n\nany",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/python"
+    ]
+  },
+  {
+    "objectID": "reference/notes.html",
+    "href": "reference/notes.html",
+    "title": "notes",
+    "section": "",
+    "text": "Line notes inside a file’s editor: line highlights, inline “comment” notes, pinned popover cards and numbered badges in the gutter (the strip with the line numbers). Each file with notes gets one extension from notesExtension().\nEverything here uses CodeMirror’s own building blocks: - a StateField holds which notes are shown. It’s part of the editor state, so a pinned note on an editable file moves with its line when the reader edits above it. StateEffects are the messages that change it; - Decoration.line adds a CSS class to a line (the highlights), and Decoration.widget inserts our own DOM into the text (inline notes); - pinned popovers are block widgets: a card drawn between two lines, under the line it explains. It takes up its own space, so cards on adjacent lines stack instead of covering each other or the code. (Floating tooltips were tried first: CodeMirror moves colliding ones apart, but that pushes them over other lines or outside the editor.); - gutter() draws the numbered badges. The step-by-step walkthrough popover (driver.js) lives in tour.js. It uses stepStage below to find where the highlighted lines are.\n\n\n\n\n\nconst noteFieldFacet: Facet&lt;any, any&gt;\n\n\n\n\n\n\nconst setCollapsed: StateEffectType&lt;null&gt;\n\nCollapse (true) or reopen (false) a pinned popover note: {n, collapsed}.\n\n\n\n\n\nconst setFlash: StateEffectType&lt;null&gt;\n\nBriefly flash a note’s lines (after “back to line” from a footnote): n, or null.\n\n\n\n\n\nconst setStep: StateEffectType&lt;null&gt;\n\nShow a walkthrough step: dispatch setStep.of(n), or setStep.of(null) to clear.\n\n\n\n\n\n\n\nnotePositions(view, n): any\n\nThe positions (line starts) of note n in the open file, or null.\n\n\n\n\n\nParameter\nType\n\n\n\n\nview\nany\n\n\nn\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nnotesExtension(o): (Extension | StateField&lt;{ flash: null; items: object[]; step: null; }&gt;)[]\n\nThe CodeMirror extension that shows one file’s notes.\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\no\n{ lang: string; notes: object[]; onBadge: (n, ev) =&gt; void; onBadgeHover: (n, el) =&gt; void; render: (n) =&gt; Node; renderInline: (n) =&gt; Node; }\n-\n\n\no.lang\nstring\nthe file’s language\n\n\no.notes\nobject[]\nnotes in this file\n\n\no.onBadge\n(n, ev) =&gt; void\na footnote badge was clicked\n\n\no.onBadgeHover\n(n, el) =&gt; void\nattach a hover preview to a badge\n\n\no.render\n(n) =&gt; Node\nfresh DOM for note n’s body\n\n\no.renderInline\n(n) =&gt; Node\nnote n as inline content\n\n\n\n\n\n\n(Extension | StateField&lt;{ flash: null; items: object[]; step: null; }&gt;)[]\n\n\n\n\n\n\nstepStage(view, n): { height: number; left: any; top: any; width: number; } | null\n\nWhere the lines of note n are, as a box in the coordinates of the editor’s scrolling element (for the walkthrough popover to point at). Null if the note isn’t in the open file.\n\n\n\n\n\nParameter\nType\n\n\n\n\nview\nany\n\n\nn\nany\n\n\n\n\n\n\n{ height: number; left: any; top: any; width: number; } | null",
+    "crumbs": [
+      "Modules",
+      "notes"
+    ]
+  },
+  {
+    "objectID": "reference/notes.html#variables",
+    "href": "reference/notes.html#variables",
+    "title": "notes",
+    "section": "",
+    "text": "const noteFieldFacet: Facet&lt;any, any&gt;\n\n\n\n\n\n\nconst setCollapsed: StateEffectType&lt;null&gt;\n\nCollapse (true) or reopen (false) a pinned popover note: {n, collapsed}.\n\n\n\n\n\nconst setFlash: StateEffectType&lt;null&gt;\n\nBriefly flash a note’s lines (after “back to line” from a footnote): n, or null.\n\n\n\n\n\nconst setStep: StateEffectType&lt;null&gt;\n\nShow a walkthrough step: dispatch setStep.of(n), or setStep.of(null) to clear.",
+    "crumbs": [
+      "Modules",
+      "notes"
+    ]
+  },
+  {
+    "objectID": "reference/notes.html#functions",
+    "href": "reference/notes.html#functions",
+    "title": "notes",
+    "section": "",
+    "text": "notePositions(view, n): any\n\nThe positions (line starts) of note n in the open file, or null.\n\n\n\n\n\nParameter\nType\n\n\n\n\nview\nany\n\n\nn\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nnotesExtension(o): (Extension | StateField&lt;{ flash: null; items: object[]; step: null; }&gt;)[]\n\nThe CodeMirror extension that shows one file’s notes.\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\no\n{ lang: string; notes: object[]; onBadge: (n, ev) =&gt; void; onBadgeHover: (n, el) =&gt; void; render: (n) =&gt; Node; renderInline: (n) =&gt; Node; }\n-\n\n\no.lang\nstring\nthe file’s language\n\n\no.notes\nobject[]\nnotes in this file\n\n\no.onBadge\n(n, ev) =&gt; void\na footnote badge was clicked\n\n\no.onBadgeHover\n(n, el) =&gt; void\nattach a hover preview to a badge\n\n\no.render\n(n) =&gt; Node\nfresh DOM for note n’s body\n\n\no.renderInline\n(n) =&gt; Node\nnote n as inline content\n\n\n\n\n\n\n(Extension | StateField&lt;{ flash: null; items: object[]; step: null; }&gt;)[]\n\n\n\n\n\n\nstepStage(view, n): { height: number; left: any; top: any; width: number; } | null\n\nWhere the lines of note n are, as a box in the coordinates of the editor’s scrolling element (for the walkthrough popover to point at). Null if the note isn’t in the open file.\n\n\n\n\n\nParameter\nType\n\n\n\n\nview\nany\n\n\nn\nany\n\n\n\n\n\n\n{ height: number; left: any; top: any; width: number; } | null",
+    "crumbs": [
+      "Modules",
+      "notes"
+    ]
+  },
+  {
+    "objectID": "reference/icons.html",
+    "href": "reference/icons.html",
+    "title": "icons",
+    "section": "",
+    "text": "Small inline SVG icons, and the badge shown before each file name in the explorer and the tabs. The icons are HTML strings, inserted with innerHTML. They use currentColor, so they take the colour of the text around them.\n\n\n\n\n\nconst icons: object\n\n\n\n\n\n\nName\nType\n\n\n\n\n chevron\nstring\n\n\n chevronDown\nstring\n\n\n clear\nstring\n\n\n close\nstring\n\n\n expand\nstring\n\n\n files\nstring\n\n\n folder\nstring\n\n\n lock\nstring\n\n\n play\nstring\n\n\n reset\nstring\n\n\n restart\nstring\n\n\n shrink\nstring\n\n\n\n\n\n\n\n\n\n\n\nfileBadge(path, lang): string\n\nThe badge HTML for the file at path in language lang.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\nlang\nany\n\n\n\n\n\n\nstring",
+    "crumbs": [
+      "Modules",
+      "icons"
+    ]
+  },
+  {
+    "objectID": "reference/icons.html#variables",
+    "href": "reference/icons.html#variables",
+    "title": "icons",
+    "section": "",
+    "text": "const icons: object\n\n\n\n\n\n\nName\nType\n\n\n\n\n chevron\nstring\n\n\n chevronDown\nstring\n\n\n clear\nstring\n\n\n close\nstring\n\n\n expand\nstring\n\n\n files\nstring\n\n\n folder\nstring\n\n\n lock\nstring\n\n\n play\nstring\n\n\n reset\nstring\n\n\n restart\nstring\n\n\n shrink\nstring",
+    "crumbs": [
+      "Modules",
+      "icons"
+    ]
+  },
+  {
+    "objectID": "reference/icons.html#functions",
+    "href": "reference/icons.html#functions",
+    "title": "icons",
+    "section": "",
+    "text": "fileBadge(path, lang): string\n\nThe badge HTML for the file at path in language lang.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\nlang\nany\n\n\n\n\n\n\nstring",
+    "crumbs": [
+      "Modules",
+      "icons"
+    ]
+  },
+  {
+    "objectID": "reference/editor.html",
+    "href": "reference/editor.html",
+    "title": "editor",
+    "section": "",
+    "text": "The code editor, built on CodeMirror 6 (https://codemirror.net).\nCodeMirror separates the view (the editor on screen) from the state (a document plus its undo history, selection and settings). Each workspace has one view, and each file has its own state. Switching tabs swaps the state shown in the view, so every file keeps its own undo history and cursor. Features are added to a state as “extensions” (see createFileState).\n\n\n\n\n\nconst lockCompartment: Compartment\n\n\n\n\n\n\nconst RUNNABLE: Set&lt;string&gt;\n\n\n\n\n\n\n\n\ncreateFileState(o): EditorState\n\nA new editor state for one file.\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\no\n{ doc: string; extra?: any; lang: string; onChange: (text) =&gt; void; onRun: () =&gt; void; readonly: boolean; }\ndoc: the file’s text; extra: more extensions (the file’s notes); onChange: called with the new text after every edit; onRun: called on Ctrl/Cmd+Enter.\n\n\no.doc\nstring\n-\n\n\no.extra?\nany\n-\n\n\no.lang\nstring\n-\n\n\no.onChange\n(text) =&gt; void\n-\n\n\no.onRun\n() =&gt; void\n-\n\n\no.readonly\nboolean\n-\n\n\n\n\n\n\nEditorState\n\n\n\n\n\n\ncreateView(parent): EditorView\n\nThe workspace’s editor view, inside parent, starting with an empty document.\n\n\n\n\n\nParameter\nType\n\n\n\n\nparent\nany\n\n\n\n\n\n\nEditorView\n\n\n\n\n\n\nlangFromPath(path): any\n\nThe language of a file, from its extension (“main.R” -&gt; “r”). Unknown: “text”.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nlockExtensions(readonly): Extension[]\n\nThe extensions that make a file read-only (true) or editable (false).\n\n\n\n\n\nParameter\nType\n\n\n\n\nreadonly\nany\n\n\n\n\n\n\nExtension[]",
+    "crumbs": [
+      "Modules",
+      "editor"
+    ]
+  },
+  {
+    "objectID": "reference/editor.html#variables",
+    "href": "reference/editor.html#variables",
+    "title": "editor",
+    "section": "",
+    "text": "const lockCompartment: Compartment\n\n\n\n\n\n\nconst RUNNABLE: Set&lt;string&gt;",
+    "crumbs": [
+      "Modules",
+      "editor"
+    ]
+  },
+  {
+    "objectID": "reference/editor.html#functions",
+    "href": "reference/editor.html#functions",
+    "title": "editor",
+    "section": "",
+    "text": "createFileState(o): EditorState\n\nA new editor state for one file.\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\no\n{ doc: string; extra?: any; lang: string; onChange: (text) =&gt; void; onRun: () =&gt; void; readonly: boolean; }\ndoc: the file’s text; extra: more extensions (the file’s notes); onChange: called with the new text after every edit; onRun: called on Ctrl/Cmd+Enter.\n\n\no.doc\nstring\n-\n\n\no.extra?\nany\n-\n\n\no.lang\nstring\n-\n\n\no.onChange\n(text) =&gt; void\n-\n\n\no.onRun\n() =&gt; void\n-\n\n\no.readonly\nboolean\n-\n\n\n\n\n\n\nEditorState\n\n\n\n\n\n\ncreateView(parent): EditorView\n\nThe workspace’s editor view, inside parent, starting with an empty document.\n\n\n\n\n\nParameter\nType\n\n\n\n\nparent\nany\n\n\n\n\n\n\nEditorView\n\n\n\n\n\n\nlangFromPath(path): any\n\nThe language of a file, from its extension (“main.R” -&gt; “r”). Unknown: “text”.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\nlockExtensions(readonly): Extension[]\n\nThe extensions that make a file read-only (true) or editable (false).\n\n\n\n\n\nParameter\nType\n\n\n\n\nreadonly\nany\n\n\n\n\n\n\nExtension[]",
+    "crumbs": [
+      "Modules",
+      "editor"
+    ]
+  },
+  {
+    "objectID": "reference/console.html",
+    "href": "reference/console.html",
+    "title": "console",
+    "section": "",
+    "text": "The console pane’s output area.\nA run writes its output in chunks, each tagged with a stream name: “stdout”, “stderr”, “error”, “info” or “cmd” (the $ python main.py line). Each chunk goes in a &lt;span class=\"qcs-out qcs-out-&lt;stream&gt;\"&gt; so the CSS can colour it. Consecutive chunks from the same stream are merged into one span. R plots arrive as images and are drawn on a &lt;canvas&gt;.\n\n\n\n\nThe output area of one workspace’s console.\n\n\n\n\n\nnew OutputConsole(outEl, statusEl): OutputConsole\n\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\noutEl\nHTMLElement\nthe scrolling output box (.qcs-console-out)\n\n\nstatusEl\nHTMLElement\nthe short status text in the console’s title bar\n\n\n\n\n\n\nOutputConsole\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n last\nany\n\n\n out\nHTMLElement\n\n\n statusEl\nHTMLElement\n\n\n\n\n\n\n\n\n\nclear(): void\n\nRemove all output.\n\n\nvoid\n\n\n\n\n\nensureNewline(): void\n\nStart a new line if the console doesn’t already end with one.\n\n\nvoid\n\n\n\n\n\nimage(bitmap): void\n\nShow an image (an R plot, given as an ImageBitmap) by drawing it on a canvas.\n\n\n\n\n\nParameter\nType\n\n\n\n\nbitmap\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nstatus(text): void\n\nSet the status text in the title bar (“Running…”, “Finished in 1.2s”).\n\n\n\n\n\nParameter\nType\n\n\n\n\ntext\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nwrite(stream, text): void\n\nAdd text to the console as part of stream (see the top of this file).\n\n\n\n\n\nParameter\nType\n\n\n\n\nstream\nany\n\n\ntext\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "console"
+    ]
+  },
+  {
+    "objectID": "reference/console.html#classes",
+    "href": "reference/console.html#classes",
+    "title": "console",
+    "section": "",
+    "text": "The output area of one workspace’s console.\n\n\n\n\n\nnew OutputConsole(outEl, statusEl): OutputConsole\n\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\noutEl\nHTMLElement\nthe scrolling output box (.qcs-console-out)\n\n\nstatusEl\nHTMLElement\nthe short status text in the console’s title bar\n\n\n\n\n\n\nOutputConsole\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n last\nany\n\n\n out\nHTMLElement\n\n\n statusEl\nHTMLElement\n\n\n\n\n\n\n\n\n\nclear(): void\n\nRemove all output.\n\n\nvoid\n\n\n\n\n\nensureNewline(): void\n\nStart a new line if the console doesn’t already end with one.\n\n\nvoid\n\n\n\n\n\nimage(bitmap): void\n\nShow an image (an R plot, given as an ImageBitmap) by drawing it on a canvas.\n\n\n\n\n\nParameter\nType\n\n\n\n\nbitmap\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nstatus(text): void\n\nSet the status text in the title bar (“Running…”, “Finished in 1.2s”).\n\n\n\n\n\nParameter\nType\n\n\n\n\ntext\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nwrite(stream, text): void\n\nAdd text to the console as part of stream (see the top of this file).\n\n\n\n\n\nParameter\nType\n\n\n\n\nstream\nany\n\n\ntext\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "console"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Quarto Codespaces",
+    "section": "",
+    "text": "quarto-codespaces is a Quarto extension for teaching and demoing Python and R. It turns a few lines of markdown into a fully functional code editor that looks like VS Code, right in your page:\n\n\n\n\n\n\ncodespace_demo.py\n\nprint(\"Pretty cool, huh?\")\n\n\n\n1. Oh, and you can annotate every line\n\n\n\n\n\n\nShow code as it really is written, not as an archipelago of plaintext blocks. You get a file explorer with subdirectories, a console, a ‘Run’ button, and a feature-rich editor with syntax highlighting and file tabs.\nReal Python and R, run by the reader. Readers edit any file and run it. The code runs in their browser (Pyodide for Python, webR for R), so files can import each other and output and errors look like they do on a computer, with nothing for readers to install and no server for you to run. Demonstrate proper code hygiene by splitting functions into modules that reference each other.\nGuided walkthroughs of a whole codebase. Instead of one code block at a time, take readers through a complete project step by step: each step opens the right file, highlights the lines and explains them, and can run the code. Supports 4 different code annotation styles.\nYou only write markdown. A div with code blocks in it. No JavaScript, no frontend framework, no build step.\n\nWhat’s better than showing you…by showing you? Here’s a quarto-codespaces to demonstrate how to make your own quarto-codespaces:\n\n\n\n\n\n\ncodespace.qmd\n\n\n::: {.codespace}\n\n```{.python filename=\"main.py\"}\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n```\n\n```{.python filename=\"helpers.py\"}\ndef greet(name):\n    return f\"Hello, {name}!\"\n```\n\n:::\n\n\n\nmain.py\n\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n\n\n\nhelpers.py\n\ndef greet(name):\n    return f\"Hello, {name}!\"\n\n\n\n1. Use simple quarto syntax to create codespace components\n\n\n2. Turn standard static code blocks into full-fledged, editable files by adding a filename\n\n\n3. Write Python or R code and the output will have syntax highlighting to distinguish functions, variables, and operators\n\n\n4. Every new code block within the :::{.codespace} will become a new file in your codespace’s virtual directory. Create subfolders by passing relative paths, e.g. utils/helpers.py\n\n\n5. Don’t forget to close off your codespace block!\n\n\n6. Files you specify in markdown will appear here; users can click on them to read the file.\n\n\n7. Let’s look at main.py.\n\n\n8. This is what the output for the first python file we specified would look like!\n\n\n9. The code is fully executable, too!\n\n\n10. Imports across files work as they would in any IDE\n\n\n11. greet is defined in helpers.py but imported to main.py\n\n\n12. Try changing the name and running the code to see the output yourself:\n\n\n\n\n\n\nBefore and after\nThe same short lesson twice: on top, the way tutorials are usually written, with text and one code block after another (the box scrolls on its own); a fine appraoch, but personally I find it a bit unengaging. Below it is the same tutorial as an interactive codespace with a walkthrough that guides users through the codebase. Press Start walkthrough to follow it. The round button switches to the same lesson in R, if you’re not a python person\n\n\n\n\n\n\n\nWithout Quarto Codespaces: a tutorial with code blocks\nThe same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.\n\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:\ngrades/\n├── main.py\n├── config.py\n├── analysis/\n│   ├── __init__.py\n│   ├── load.py\n│   └── summary.py\n└── data/\n    └── scores.csv\nanalysis/__init__.py is an empty file. It’s there so Python treats the analysis folder as a package, which is what lets main.py import from it.\nThe main script. Everything starts in main.py. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.\n\n\nmain.py\n\nfrom analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\n\nThe first three lines are the imports. main.py takes two functions from the analysis package and one setting from config.py, like any Python project. Then it reads the scores in data/scores.csv into a dict that maps each name to a score, and prints the average.\nReading the data. read_scores lives in analysis/load.py. It uses Python’s built-in csv module, and each row of the file becomes one entry in the dict:\n\n\nanalysis/load.py\n\nimport csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}\n\nThis is the file it reads:\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\nThe average. analysis/summary.py has one function, the mean of any list of numbers:\n\n\nanalysis/summary.py\n\ndef average(values):\n    values = list(values)\n    return sum(values) / len(values)\n\nThe pass mark. It’s kept in config.py, so there’s one place to change it:\n\n\nconfig.py\n\nPASS_MARK = 50\n\nWho passed. Back in main.py (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\nRunning it. To try this yourself, create the folders and files above on your computer, copying each block into the right file (don’t forget the empty __init__.py). Then open a terminal in the grades folder and run:\npython main.py\nYou should see:\naverage: 70.3\npassed: Ada, Grace\nNow change PASS_MARK in config.py and run it again to see the list change.\n\n\n\nWith Quarto Codespaces: a guided tour of the project\nThe same lesson as a walkthrough of the files themselves. Press Start walkthrough.\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.\n\n\n\n\n\n\nmain.py\n\nfrom analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s &gt;= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))\n\n\n\nconfig.py\n\nPASS_MARK = 50\n\n\n\nanalysis/__init__.py\n\n\n\n\n\nanalysis/load.py\n\nimport csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}\n\n\n\nanalysis/summary.py\n\ndef average(values):\n    values = list(values)\n    return sum(values) / len(values)\n\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\n\n\n\n1. This is the whole project. It’s small, but it’s split into files the way a real project would be:\n\nmain.py runs everything,\nconfig.py holds one setting,\nanalysis/ has the code that does the work,\ndata/ has the scores.\n\nYou can click any file to open it, now or later.\n\n\n2. analysis/__init__.py is empty. It’s there so Python treats the analysis folder as a package, which is what lets main.py import from it.\n\n\n3. Everything starts in main.py. Read it once from top to bottom; the next steps go through the pieces it uses.\n\n\n4. The first three lines are the imports. main.py takes two functions from the analysis package and one setting from config.py, like any Python project. Each import names a folder, a file in it, and a name in that file:\nfrom analysis.load import read_scores\n     ^        ^           ^\n     folder   load.py     the function in it\n\n\n5. Then it reads the scores in data/scores.csv into a dict that maps each name to a score, and prints the average rounded to one decimal place.\n\n\n6. read_scores lives in analysis/load.py. It uses Python’s built-in csv module: csv.DictReader gives one dict per row, keyed by the column names, and each row becomes one entry in the result. For our file that’s:\n{\"Ada\": 91, \"Grace\": 78, \"Alan\": 42}\nint(...) matters: everything read from a CSV is text, and you can’t average text.\n\n\n7. This is the file it reads. The first row holds the column names, name and score, which is why read_scores looks up row[\"name\"] and row[\"score\"].\n\n\n8. analysis/summary.py has one function, the mean of any list of numbers. scores.values() isn’t a list (it’s a view of the dict’s values), so list(values) turns it into one before len() counts it.\n\n\n9. The pass mark is kept in config.py, so there’s one place to change it.\n\n\n10. Back in main.py, the last two lines keep the names of everyone at or above the pass mark. The list comprehension does the same as this loop:\npassed = []\nfor name, s in scores.items():\n    if s &gt;= PASS_MARK:\n        passed.append(name)\n\n\n11. Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.\n\n\n12. Press Finish to unlock the code. Then change PASS_MARK to 80 and press Run: only Ada passes.\n\n\n\n\n\nThere’s nothing to install and no files to create: the whole project runs in the page.\n\n\n\n\nBefore: a tutorial with code blocks\nThe same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.\n\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:\ngrades/\n├── main.R\n├── config.R\n├── analysis/\n│   ├── load.R\n│   └── summary.R\n└── data/\n    └── scores.csv\nThe files import each other with the box package, so install it first if you don’t have it: install.packages(\"box\").\nThe main script. Everything starts in main.R. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.\n\n\nmain.R\n\nbox::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores &lt;- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\n\nThe two box::use() lines are the imports. main.R takes two functions from the files in the analysis folder and one setting from config.R, like a real R project. Then it reads the scores in data/scores.csv into a data frame and prints the average.\nReading the data. read_scores lives in analysis/load.R. It uses base R’s read.csv(), and each row of the file is one person. The #' @export line tells box which names other files may import:\n\n\nanalysis/load.R\n\n#' @export\nread_scores &lt;- function(path) {\n  utils::read.csv(path)\n}\n\nThis is the file it reads:\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\nThe average. analysis/summary.R has one function, the mean of any vector of numbers:\n\n\nanalysis/summary.R\n\n#' @export\naverage &lt;- function(x) sum(x) / length(x)\n\nThe pass mark. It’s kept in config.R, so there’s one place to change it:\n\n\nconfig.R\n\n#' @export\nPASS_MARK &lt;- 50\n\nWho passed. Back in main.R (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\nRunning it. To try this yourself, create the folders and files above on your computer, copying each block into the right file. Then open a terminal in the grades folder and run:\nRscript main.R\nYou should see:\naverage: 70.3\npassed: Ada, Grace\nNow change PASS_MARK in config.R and run it again to see the list change.\n\n\n\nWith quarto-codespaces: a guided tour of the project\nThe same lesson as a walkthrough of the files themselves. Press Start walkthrough.\nIn this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.\n\n\n\n\n\n\nmain.R\n\nbox::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores &lt;- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed &lt;- scores$name[scores$score &gt;= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")\n\n\n\nconfig.R\n\n#' @export\nPASS_MARK &lt;- 50\n\n\n\nanalysis/load.R\n\n#' @export\nread_scores &lt;- function(path) {\n  utils::read.csv(path)\n}\n\n\n\nanalysis/summary.R\n\n#' @export\naverage &lt;- function(x) sum(x) / length(x)\n\n\n\ndata/scores.csv\n\nname,score\nAda,91\nGrace,78\nAlan,42\n\n\n\n\n1. This is the whole project. It’s small, but it’s split into files the way a real project would be:\n\nmain.R runs everything,\nconfig.R holds one setting,\nanalysis/ has the code that does the work,\ndata/ has the scores.\n\nThe files import each other with the box package, which is already installed here. You can click any file to open it, now or later.\n\n\n2. Everything starts in main.R. Read it once from top to bottom; the next steps go through the pieces it uses.\n\n\n3. The two box::use() lines are the imports. main.R takes two functions from the files in the analysis folder and one setting from config.R, like a real R project. Each import is a path to a file (without .R), then the names to take from it in brackets:\nbox::use(./analysis/load[read_scores])\n         ^               ^\n         the file        the function in it\n         analysis/load.R\n\n\n4. Then it reads the scores in data/scores.csv into a data frame and prints the average of the score column, rounded to one decimal place.\n\n\n5. read_scores lives in analysis/load.R. It uses base R’s read.csv(), and each row of the file is one person:\n   name score\n1   Ada    91\n2 Grace    78\n3  Alan    42\nThe #' @export line tells box which names other files may import.\n\n\n6. This is the file it reads. The first row holds the column names, which become the data frame’s columns: scores$name and scores$score.\n\n\n7. analysis/summary.R has one function, the mean of any vector of numbers. It’s the same as R’s own mean(), written out so you can see what it does.\n\n\n8. The pass mark is kept in config.R, so there’s one place to change it.\n\n\n9. Back in main.R, the last two lines keep the names of everyone at or above the pass mark. The comparison gives one TRUE or FALSE per person, and the brackets keep the names where it’s TRUE:\nscores$score &gt;= PASS_MARK   # TRUE  TRUE  FALSE\nscores$name[...]            # \"Ada\" \"Grace\"\n\n\n10. Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.\n\n\n11. Press Finish to unlock the code. Then change PASS_MARK to 80 and press Run: only Ada passes.\n\n\n\n\n\nThere’s nothing to install and no files to create: the whole project runs in the page.\n\n\n\n\nSee it in R\nBack to Python\n\n\nIf you want to get started using codespaces in your quarto websites, or if you want to learn about the many different ways you can customize layouts and walkthroughs, check out the guide. It lists every option in one place.",
+    "crumbs": [
+      "Home",
+      "Quarto Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html",
+    "href": "guide/notes.html",
+    "title": "Notes and walkthroughs",
+    "section": "",
+    "text": "Put a # &lt;n&gt; marker at the end of a code line, and write note n as item n of a numbered list inside the codespace div. It’s the same idea as Quarto’s code annotations.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#markers-and-notes",
+    "href": "guide/notes.html#markers-and-notes",
+    "title": "Notes and walkthroughs",
+    "section": "Markers and notes",
+    "text": "Markers and notes\n\nMarkers: # &lt;n&gt; (also // &lt;n&gt; and -- &lt;n&gt;) at the end of a line. Several lines with the same number form one step, and they don’t have to be next to each other. One line can have several markers (x = 1  # &lt;2&gt; # &lt;5&gt;), so a later step can come back to it. Numbers count across the whole codespace, so steps can move between files. Markers are removed from the code readers see and run.\nNotes are numbered list items anywhere in the div. A note can use any Quarto markdown: links, code, bold, math.\nLists can’t skip numbers. Pandoc keeps only a list’s first number, so 1. 2. 4. is read as 1, 2, 3. The render stops with a message naming the problem if a marker has no note, a note has no marker, or two notes share a number.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#options",
+    "href": "guide/notes.html#options",
+    "title": "Notes and walkthroughs",
+    "section": "Options",
+    "text": "Options\nOptions go in an empty span at the start of a note:\n\n\n\n\n\n\n\noption\nmeaning\n\n\n\n\n[]{.popover}\n(default) a popover next to the lines, with the rest of the page dimmed.\n\n\n[]{.inline}\nDrawn like an end-of-line comment. For short notes. The render fails if that line already has a comment.\n\n\n[]{.footnote}\nA numbered badge in the gutter, with the note in a list under the codespace. Hover the badge to preview it, click to jump to it.\n\n\n[]{.pinned}\nAlways shown, from page load, and not part of the walkthrough. Its × collapses it to a gutter badge.\n\n\n[]{.run} / []{.run file=\"x.R\"}\nA walkthrough step that runs the open file (or file) and highlights the console.\n\n\n[]{.console}\nA walkthrough step that highlights the console.\n\n\n[]{.explorer}\nA note on the whole file explorer. As a step, it opens and highlights it.\n\n\n[]{filenames=\"a.py,utils/b.py\"}\nA note on those files’ rows in the explorer.\n\n\nopen=\"a.py\"\nWith .explorer / filenames: the step also opens that file, and the highlight covers the explorer and the editor.\n\n\ntitle=\"…\"\nA heading for popover notes.\n\n\n\nCombine them: []{.pinned .inline}. Change the default style for a whole codespace with notes=\"inline\" on the div.\nConsole and explorer notes have no code line, so .inline on them fails the render (an inherited notes=\"inline\" draws them as popovers instead). Explorer notes can be pinned: the card sits under the file’s row in the explorer.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#the-walkthrough",
+    "href": "guide/notes.html#the-walkthrough",
+    "title": "Notes and walkthroughs",
+    "section": "The walkthrough",
+    "text": "The walkthrough\nIf any note isn’t pinned, those notes form a walkthrough, in number order:\n\nThe codespace starts locked: files are read-only and Run is disabled. A bar above the editor offers Start walkthrough and Skip.\nNext / Back are on the bar and in the popover; ← / → also work. Each step opens the right file, scrolls to the lines and highlights them.\nAfter the last step, everything unlocks. Skip unlocks too and remembers the step, so Resume can go back to it. A finished walkthrough offers Replay. If the reader has edited the files, Resume and Replay ask first, because the edits are reset.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/notes.html#pinned-notes-only",
+    "href": "guide/notes.html#pinned-notes-only",
+    "title": "Notes and walkthroughs",
+    "section": "Pinned notes only",
+    "text": "Pinned notes only\nPinned notes stay on screen and don’t make a walkthrough:\n\n\n\n\n\n\nconfig.py\n\nBASE = \"https://example.org/api\"\nTIMEOUT = 30\nRETRIES = 3\n\n\n\n1. Where every request goes.\n\n\n2. Seconds to wait.\n\n\n3. How many times to retry.",
+    "crumbs": [
+      "Home",
+      "Notes and walkthroughs"
+    ]
+  },
+  {
+    "objectID": "guide/files-and-setup.html",
+    "href": "guide/files-and-setup.html",
+    "title": "Files and setup code",
+    "section": "",
+    "text": "For bigger examples, keep real files in a folder next to the page, so you can also run them on your computer (Rscript main.R, python main.py):\n::: {.codespace #r-persist src=\"codespaces/r-persist/\"}\n:::\nAn optional codespace.yml in that folder sets per-file options, and any codespace attribute:\nopen: main.R\nreadonly: [README.md, inputs/example.json]\nhidden: [data/cache.json]\nsetup: [setup.R]          # hidden setup code (below); not shown as a file\nsession: persistent       # div attributes win over these\nThe codespace below is the folder codespaces/r-persist/ with that codespace.yml. It’s persistent, so each run counts up:\n\n\n\n\n\n\nREADME.md\n\n# Notes\n\nThis file is read-only.\n\n\n\ninputs/example.json\n\n{\"status\": \"ok\"}\n\n\n\nmain.R\n\nif (!exists(\"n\")) n &lt;- 0\nn &lt;- n + 1\ncat(\"run\", n, \"\\n\")\nx &lt;- jsonlite::read_json(\"inputs/example.json\")\ncat(\"status:\", x$status, \"| greeting:\", GREETING, \"\\n\")\n\n\n\n\nCode blocks inside the div are added to the folder’s files, and replace a file with the same path. Files and folders starting with ., and __pycache__, are skipped.",
+    "crumbs": [
+      "Home",
+      "Files and setup code"
+    ]
+  },
+  {
+    "objectID": "guide/files-and-setup.html#files-from-a-folder",
+    "href": "guide/files-and-setup.html#files-from-a-folder",
+    "title": "Files and setup code",
+    "section": "",
+    "text": "For bigger examples, keep real files in a folder next to the page, so you can also run them on your computer (Rscript main.R, python main.py):\n::: {.codespace #r-persist src=\"codespaces/r-persist/\"}\n:::\nAn optional codespace.yml in that folder sets per-file options, and any codespace attribute:\nopen: main.R\nreadonly: [README.md, inputs/example.json]\nhidden: [data/cache.json]\nsetup: [setup.R]          # hidden setup code (below); not shown as a file\nsession: persistent       # div attributes win over these\nThe codespace below is the folder codespaces/r-persist/ with that codespace.yml. It’s persistent, so each run counts up:\n\n\n\n\n\n\nREADME.md\n\n# Notes\n\nThis file is read-only.\n\n\n\ninputs/example.json\n\n{\"status\": \"ok\"}\n\n\n\nmain.R\n\nif (!exists(\"n\")) n &lt;- 0\nn &lt;- n + 1\ncat(\"run\", n, \"\\n\")\nx &lt;- jsonlite::read_json(\"inputs/example.json\")\ncat(\"status:\", x$status, \"| greeting:\", GREETING, \"\\n\")\n\n\n\n\nCode blocks inside the div are added to the folder’s files, and replace a file with the same path. Files and folders starting with ., and __pycache__, are skipped.",
+    "crumbs": [
+      "Home",
+      "Files and setup code"
+    ]
+  },
+  {
+    "objectID": "guide/files-and-setup.html#hidden-setup-code",
+    "href": "guide/files-and-setup.html#hidden-setup-code",
+    "title": "Files and setup code",
+    "section": "Hidden setup code",
+    "text": "Hidden setup code\nA code block with the .setup class and a language class ({.r .setup} or {.python .setup}) runs before the reader’s file, in the same environment, with its output hidden. It never appears in the explorer, the editor or the console. If it fails, the console says “Error in hidden setup code: …”. Use it to set a value like an email address for an API, load data, or define helpers you don’t want to explain yet.\n```{.python .setup}\nGREETING = \"set by hidden setup code\"\n```\n\n\n\n\n\n\nmain.py\n\nprint(GREETING)\n\n\n\n\n\nYou can have several setup blocks; they run in order. R setup blocks only run before R files, and Python setup blocks before Python files.\nWith session=\"fresh\" (the default), setup runs before every run. With session=\"persistent\" it runs once, and again after Reset environment.\nSetup variables reach the file being run, not modules it imports. A box module has its own environment, and a Python module only sees its own globals, as on a computer. To use a setup value in a helper, pass it as an argument.\n\nThe Python folder below has a hidden data file (hidden: hidden_data.txt) that the code reads, and a package folder:\n\n\n\n\n\n\nmain.py\n\nfrom pkg.tools import double\n\nn = globals().get(\"n\", 0) + 1\nprint(\"run\", n, \"double:\", double(n))\nprint(open(\"hidden_data.txt\").read().strip())\n\n\n\npkg/tools.py\n\ndef double(x):\n    return 2 * x",
+    "crumbs": [
+      "Home",
+      "Files and setup code"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html",
+    "href": "guide/codespaces.html",
+    "title": "Codespaces",
+    "section": "",
+    "text": "A codespace is a div with the quarto-codespaces class. Each code block inside it with a filename= is a file. Folders in the paths appear as folders in the explorer.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html#file-attributes",
+    "href": "guide/codespaces.html#file-attributes",
+    "title": "Codespaces",
+    "section": "File attributes",
+    "text": "File attributes\nSet these on each code block.\n\n\n\n\n\n\n\nattribute\nmeaning\n\n\n\n\nfilename=\"utils/x.R\"\nrequired. Path inside the codespace; folders appear in the tree.\n\n\nreadonly=\"true\"\nThe reader can’t edit this file (🔒 in the tree and tab). It can still be run and imported.\n\n\nhidden=\"true\"\nWritten to the codespace’s files (importable, readable) but not shown in the tree.\n\n\nopen=\"true\"\nThis file’s tab is open when the page loads.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html#codespace-attributes",
+    "href": "guide/codespaces.html#codespace-attributes",
+    "title": "Codespaces",
+    "section": "Codespace attributes",
+    "text": "Codespace attributes\nSet these on the div.\n\n\n\nattribute\ndefault\nmeaning\n\n\n\n\n#id\nauto\nUnique per page. Used to keep reader edits and as the codespace’s folder name.\n\n\nreadonly\nfalse\ntrue locks every file. Run still works.\n\n\nrunnable\ntrue\nfalse makes it display-only: no Run button and no console.\n\n\nsession\nfresh\nfresh: each run starts from a clean environment. persistent: variables survive between runs of this codespace (shows a “Reset environment” button).\n\n\nheight\n28rem\nInitial height. Readers can drag the bottom edge.\n\n\nconsole\nopen\nopen, collapsed (only its title bar shows) or none.\n\n\ntree\nauto\nauto hides the explorer when there’s only one visible file. Also show, hide (no explorer; every file opens as a tab) and collapsed (starts closed).\n\n\neditor-only\nfalse\ntrue shows only the editor: no explorer, console or tab bar. The reader sees the open file and can edit it, but can’t run it.\n\n\nopen\nfirst file\nThe file to open first.\n\n\npersist\ntrue\nKeep reader edits and panel sizes across reloads. When you change the page’s files, saved edits are discarded.\n\n\nr-packages\n–\nExtra R packages, e.g. r-packages=\"dplyr, ggplot2\". box and jsonlite are always there.\n\n\npython-packages\n–\nExtra Python packages, e.g. python-packages=\"crossrefapi\". Packages Pyodide ships (requests, numpy, pandas, …) are found from import lines automatically.\n\n\nsrc\n–\nLoad files from a folder next to the page (Files and setup).\n\n\nwide\nfalse\nStart at the page width instead of the text column. Every codespace has a ⤢ button that switches between the two.\n\n\nnotes\npopover\nDefault style for notes.\n\n\n\nEvery panel can be resized by dragging its edge, or from the keyboard (focus the edge, then use the arrow keys). Double-click an edge, or press Enter on it, to collapse or restore that panel.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/codespaces.html#layouts",
+    "href": "guide/codespaces.html#layouts",
+    "title": "Codespaces",
+    "section": "Layouts",
+    "text": "Layouts\n\n\n\n\n\n\n\nyou want\nwrite\n\n\n\n\nthe full editor\n(defaults)\n\n\njust an editor at first, with explorer and console a click away\ntree=\"collapsed\" console=\"collapsed\"\n\n\nan editor with tabs and a Run button, nothing else\ntree=\"hide\" console=\"none\"\n\n\nonly the editor, no buttons at all\neditor-only=\"true\"\n\n\n\ntree=\"collapsed\" console=\"collapsed\":\n\n\n\n\n\n\nmain.py\n\nprint(\"the explorer and the console are a click away\")\n\n\n\nother.py\n\nprint(\"another file\")\n\n\n\n\neditor-only=\"true\":\n\n\n\n\n\n\nmain.py\n\ntotal = sum(range(10))\nprint(total)\n\n\n\n\nTabs can be closed only when a closed file can be opened again: the codespace has an explorer and more than one file.",
+    "crumbs": [
+      "Home",
+      "Codespaces"
+    ]
+  },
+  {
+    "objectID": "guide/columns.html",
+    "href": "guide/columns.html",
+    "title": "Side by side",
+    "section": "",
+    "text": "Put a codespace and some text in a .qcs-columns div. The codespace goes in one column and everything else in the other. With sticky=\"true\" the codespace stays in view while the text scrolls past it.",
+    "crumbs": [
+      "Home",
+      "Side by side"
+    ]
+  },
+  {
+    "objectID": "guide/columns.html#text-above-the-codespace",
+    "href": "guide/columns.html#text-above-the-codespace",
+    "title": "Side by side",
+    "section": "Text above the codespace",
+    "text": "Text above the codespace\nBy default only the codespace goes in its column. To put a heading or intro text above it, wrap them together in a .qcs-editor-column div. The intro scrolls away; the codespace sticks.\n:::: {.qcs-columns editor=\"right\"}\n\n::: {.qcs-editor-column}\n#### Try it yourself\n\nEdit the list and press **Run**.\n\n::: {.codespace #side-intro}\n...\n:::\n:::\n\nText here scrolls past the codespace...\n\n::::",
+    "crumbs": [
+      "Home",
+      "Side by side"
+    ]
+  },
+  {
+    "objectID": "guide/columns.html#widening-a-single-codespace",
+    "href": "guide/columns.html#widening-a-single-codespace",
+    "title": "Side by side",
+    "section": "Widening a single codespace",
+    "text": "Widening a single codespace\nOutside .qcs-columns, every codespace has the same ⤢ button: it widens the codespace from the text column to the page width. Start wide with wide=\"true\" on the div. While a widened codespace is on screen, the “On this page” table of contents fades out so the two don’t overlap.",
+    "crumbs": [
+      "Home",
+      "Side by side"
+    ]
+  },
+  {
+    "objectID": "guide/install.html",
+    "href": "guide/install.html",
+    "title": "Installing",
+    "section": "",
+    "text": "In your Quarto project’s folder, run:\nquarto add cnsodano/quarto-codespaces\nThis copies the extension into _extensions/quarto-codespaces/. Commit that folder with your project. It holds everything the extension needs: the filter and the built JavaScript and CSS. There’s nothing to build. Pin a version by adding a tag: quarto add cnsodano/quarto-codespaces@v0.1.1. Update later with quarto update cnsodano/quarto-codespaces.\nThe extension needs Quarto 1.4 or later.",
+    "crumbs": [
+      "Home",
+      "Installing"
+    ]
+  },
+  {
+    "objectID": "guide/install.html#add-the-extension",
+    "href": "guide/install.html#add-the-extension",
+    "title": "Installing",
+    "section": "",
+    "text": "In your Quarto project’s folder, run:\nquarto add cnsodano/quarto-codespaces\nThis copies the extension into _extensions/quarto-codespaces/. Commit that folder with your project. It holds everything the extension needs: the filter and the built JavaScript and CSS. There’s nothing to build. Pin a version by adding a tag: quarto add cnsodano/quarto-codespaces@v0.1.1. Update later with quarto update cnsodano/quarto-codespaces.\nThe extension needs Quarto 1.4 or later.",
+    "crumbs": [
+      "Home",
+      "Installing"
+    ]
+  },
+  {
+    "objectID": "guide/install.html#turn-it-on",
+    "href": "guide/install.html#turn-it-on",
+    "title": "Installing",
+    "section": "Turn it on",
+    "text": "Turn it on\nAdd the filter to _quarto.yml (for the whole site) or to one page’s YAML header:\nfilters:\n  - quarto-codespaces\nPages without a .codespace div are unaffected, and the extension’s JavaScript and CSS are only added to pages that have one.",
+    "crumbs": [
+      "Home",
+      "Installing"
+    ]
+  },
+  {
+    "objectID": "guide/install.html#your-first-codespace",
+    "href": "guide/install.html#your-first-codespace",
+    "title": "Installing",
+    "section": "Your first codespace",
+    "text": "Your first codespace\n::: {.codespace}\n\n```{.python filename=\"main.py\"}\nprint(\"Hello from the browser\")\n```\n\n:::\n\n\n\n\n\n\nmain.py\n\nprint(\"Hello from the browser\")\n\n\n\n\n\n\n\n\n\n\nImportant{.python}, not {python}\n\n\n\nUse the form with a dot: {.r}, {.python}. Without the dot, {r} / {python} is an executable knitr or Jupyter cell, which runs when the page is rendered. A block with no language at all ({filename=\"Makefile\"}) also trips Quarto, which reads filename as a language. Give such files a class, e.g. {.text filename=\"Makefile\"}.",
+    "crumbs": [
+      "Home",
+      "Installing"
+    ]
+  },
+  {
+    "objectID": "guide/install.html#formats-other-than-html",
+    "href": "guide/install.html#formats-other-than-html",
+    "title": "Installing",
+    "section": "Formats other than HTML",
+    "text": "Formats other than HTML\nIn PDF, Word and other formats, and for readers without JavaScript, each codespace is shown as its files in ordinary code blocks with the file name above them.",
+    "crumbs": [
+      "Home",
+      "Installing"
+    ]
+  },
+  {
+    "objectID": "guide/running.html",
+    "href": "guide/running.html",
+    "title": "Running code",
+    "section": "",
+    "text": "Run (or Ctrl/Cmd+Enter in the editor) runs the open file, using the current contents of every file. The working directory is the codespace’s top folder, as if you ran Rscript main.R or python main.py there.\nEach run first prints the command it’s equivalent to: $ Rscript main.R, $ python utils/err.py, or $ python -m utils.rel.\nwebR (about 20 MB) and Pyodide (about 10 MB) download on the first run of that language, and the browser caches them after that.\nR output appears when the run finishes; Python output appears as it’s printed. R plots are drawn in the console. Errors show the message and the file:line places in the reader’s files.",
+    "crumbs": [
+      "Home",
+      "Running code"
+    ]
+  },
+  {
+    "objectID": "guide/running.html#run-file-or-run-as-module-python",
+    "href": "guide/running.html#run-file-or-run-as-module-python",
+    "title": "Running code",
+    "section": "Run file or run as module (Python)",
+    "text": "Run file or run as module (Python)\nThe ▾ next to Run offers Run file (python path/to/file.py) and Run as module (python -m path.to.file). Picking one runs it and makes it that file’s default. As a module, relative imports (from . import x) work; as a file they fail, like real Python.\n\n\n\n\n\n\nmain.py\n\nfrom pkg import tools\nprint(tools.double(21))\n\n\n\npkg/__init__.py\n\n\n\n\n\npkg/tools.py\n\ndef double(x):\n    return 2 * x\n\n\n\npkg/rel.py\n\n# Fails as \"python pkg/rel.py\"; works as \"python -m pkg.rel\" (▾ next to Run).\nfrom . import tools\nprint(tools.double(2))",
+    "crumbs": [
+      "Home",
+      "Running code"
+    ]
+  },
+  {
+    "objectID": "guide/running.html#separate-codespaces",
+    "href": "guide/running.html#separate-codespaces",
+    "title": "Running code",
+    "section": "Separate codespaces",
+    "text": "Separate codespaces\nSeveral codespaces on one page share one R and one Python interpreter (to keep memory and downloads down). Runs wait for each other, and each codespace is kept apart:\n\n\n\n\n\n\n\n\n\nR (webR)\nPython (Pyodide)\n\n\n\n\nFiles\nits own folder /codespaces/&lt;id&gt;/, rewritten before each run\nsame\n\n\nVariables\na new environment for each run (or the codespace’s own saved one, with session=\"persistent\")\na new globals dict for each run (or the codespace’s own)\n\n\nImports\nbox’s module cache is cleared before each run\nmodules loaded from /codespaces/ are forgotten before and after each run\n\n\nLeaks\nafter each run, anything added to the global environment is removed, packages attached with library() are detached, and options() and the working directory are restored\nsys.path and the working directory are restored\n\n\n\nNot separated: changes made inside a loaded package or module, such as replacing a function in a standard-library module. Tutorial code shouldn’t do that.",
+    "crumbs": [
+      "Home",
+      "Running code"
+    ]
+  },
+  {
+    "objectID": "guide/running.html#limits",
+    "href": "guide/running.html#limits",
+    "title": "Running code",
+    "section": "Limits",
+    "text": "Limits\n\nThe page is static (GitHub Pages can’t send the headers webR needs for interrupting), so a running R loop can’t be stopped except by reloading the page, and readline() / browser() aren’t available.\nCode can call web APIs only if they allow browser requests (CORS). In R, use jsonlite::fromJSON(url); httr and curl don’t work in the browser. In Python, requests works.",
+    "crumbs": [
+      "Home",
+      "Running code"
+    ]
+  },
+  {
+    "objectID": "reference/columns.html",
+    "href": "reference/columns.html",
+    "title": "columns",
+    "section": "",
+    "text": "Side-by-side layout (a workspace in one column, prose in the other), and the widen button that switches a workspace between the text column and the page width.\n:::: {.qcs-columns editor=\"left|right\" sticky=\"true\" split=\"50%\" wide=\"true\"}\n::: {.codespace} ... :::\nprose ...\n::::\nThe filter wraps the parts in .qcs-col-editor / .qcs-col-prose and adds Quarto’s column-page class, so the page grid makes room when the layout is widened. Here we add the divider (drag or arrow keys), the widen button, and sticky sizing: with sticky=“true” the editor column stays in view and the workspace is sized to the viewport while the prose scrolls past it.\n\n\n\n\n\nsetupColumns(cols, ws): void\n\nSet up a .qcs-columns layout around workspace ws: the divider between the columns, the widen button, sticky sizing and stacking on narrow screens. cols is the layout’s element.\n\n\n\n\n\nParameter\nType\n\n\n\n\ncols\nany\n\n\nws\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\n\nsetupWiden(wrap, ws): void\n\nA standalone workspace: the filter wraps it in .qcs-wrap. The button switches it between the text column (default; wide=\"true\" starts wide) and the page width, and the choice is remembered.\nQuarto’s page grid only exists on sections that hold a column-* element. The wrapper deliberately has none (quarto.js collapses the table of contents next to any such element, even at text width), so the grid is set up here instead: the wrapper’s sections get page-columns page-full, which is what Quarto would add. On a page without Quarto’s grid (no .page-columns ancestor) there’s nothing to widen into, so there’s no button.\n\n\n\n\n\nParameter\nType\n\n\n\n\nwrap\nany\n\n\nws\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "columns"
+    ]
+  },
+  {
+    "objectID": "reference/columns.html#functions",
+    "href": "reference/columns.html#functions",
+    "title": "columns",
+    "section": "",
+    "text": "setupColumns(cols, ws): void\n\nSet up a .qcs-columns layout around workspace ws: the divider between the columns, the widen button, sticky sizing and stacking on narrow screens. cols is the layout’s element.\n\n\n\n\n\nParameter\nType\n\n\n\n\ncols\nany\n\n\nws\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\n\nsetupWiden(wrap, ws): void\n\nA standalone workspace: the filter wraps it in .qcs-wrap. The button switches it between the text column (default; wide=\"true\" starts wide) and the page width, and the choice is remembered.\nQuarto’s page grid only exists on sections that hold a column-* element. The wrapper deliberately has none (quarto.js collapses the table of contents next to any such element, even at text width), so the grid is set up here instead: the wrapper’s sections get page-columns page-full, which is what Quarto would add. On a page without Quarto’s grid (no .page-columns ancestor) there’s nothing to widen into, so there’s no button.\n\n\n\n\n\nParameter\nType\n\n\n\n\nwrap\nany\n\n\nws\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "columns"
+    ]
+  },
+  {
+    "objectID": "reference/dom.html",
+    "href": "reference/dom.html",
+    "title": "dom",
+    "section": "",
+    "text": "One small helper for building HTML elements, shared by every other file.\n\n\n\n\n\nel(tag, cls, props?, …children): any\n\nCreate an element in one call, instead of createElement + className + setAttribute + appendChild line by line.\n\ncls is the class string (“” or null for none).\nprops: keys containing “-” (aria-*, data-*) and role are set as HTML attributes; every other key is set as a property of the element (textContent, innerHTML, title, type, tabIndex, value, width, …).\nAny further arguments are appended as children (elements or text). Returns the new element.\n\n\n\n\n\n\nParameter\nType\n\n\n\n\ntag\nany\n\n\ncls\nany\n\n\nprops?\n{ }\n\n\n…children\nany[]\n\n\n\n\n\n\nany\n\n\n\nel(\"button\", \"qcs-x\", { type: \"button\", \"aria-label\": \"Close\" }, child1, child2)",
+    "crumbs": [
+      "Modules",
+      "dom"
+    ]
+  },
+  {
+    "objectID": "reference/dom.html#functions",
+    "href": "reference/dom.html#functions",
+    "title": "dom",
+    "section": "",
+    "text": "el(tag, cls, props?, …children): any\n\nCreate an element in one call, instead of createElement + className + setAttribute + appendChild line by line.\n\ncls is the class string (“” or null for none).\nprops: keys containing “-” (aria-*, data-*) and role are set as HTML attributes; every other key is set as a property of the element (textContent, innerHTML, title, type, tabIndex, value, width, …).\nAny further arguments are appended as children (elements or text). Returns the new element.\n\n\n\n\n\n\nParameter\nType\n\n\n\n\ntag\nany\n\n\ncls\nany\n\n\nprops?\n{ }\n\n\n…children\nany[]\n\n\n\n\n\n\nany\n\n\n\nel(\"button\", \"qcs-x\", { type: \"button\", \"aria-label\": \"Close\" }, child1, child2)",
+    "crumbs": [
+      "Modules",
+      "dom"
+    ]
+  },
+  {
+    "objectID": "reference/footnotes.html",
+    "href": "reference/footnotes.html",
+    "title": "footnotes",
+    "section": "",
+    "text": "“footnote” style notes: a numbered badge in the editor’s gutter, and the note’s text in a numbered list directly under the workspace (not at the end of the page). Hovering a badge previews the note in Quarto’s own tippy.js popover (the same look as the site’s footnotes) when the page has it. Clicking a badge jumps to the note, and the note’s “↩︎” button jumps back.\n\n\n\n\nOne workspace’s footnote list and its links to and from the gutter badges.\n\n\n\n\n\nnew Footnotes(ws, notes): Footnotes\n\nBuild the list of notes. The workspace puts this.el under itself.\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nws\nQuartoCodespace\nthe workspace\n\n\nnotes\nany[]\nits footnote-style notes\n\n\n\n\n\n\nFootnotes\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n el\nany\n\n\n flashTimer\nnumber | undefined\n\n\n items\nMap&lt;any, any&gt;\n\n\n ws\nQuartoCodespace\n\n\n\n\n\n\n\n\n\nactivate(n): void\n\nMark the note of the current walkthrough step (null clears it).\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nattachPreview(n, elm): void\n\nGive gutter badge elm a hover preview of note n: Quarto’s tippy.js popover if the page has it, otherwise a plain tooltip.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\nelm\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nback(note): void\n\nA note’s “↩︎” was clicked: open its file, scroll to its line and flash it (explorer notes: show the explorer and flash the note’s rows).\n\n\n\n\n\nParameter\nType\n\n\n\n\nnote\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\njump(n): void\n\nA gutter badge was clicked: scroll to the note and flash it.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "footnotes"
+    ]
+  },
+  {
+    "objectID": "reference/footnotes.html#classes",
+    "href": "reference/footnotes.html#classes",
+    "title": "footnotes",
+    "section": "",
+    "text": "One workspace’s footnote list and its links to and from the gutter badges.\n\n\n\n\n\nnew Footnotes(ws, notes): Footnotes\n\nBuild the list of notes. The workspace puts this.el under itself.\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nws\nQuartoCodespace\nthe workspace\n\n\nnotes\nany[]\nits footnote-style notes\n\n\n\n\n\n\nFootnotes\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n el\nany\n\n\n flashTimer\nnumber | undefined\n\n\n items\nMap&lt;any, any&gt;\n\n\n ws\nQuartoCodespace\n\n\n\n\n\n\n\n\n\nactivate(n): void\n\nMark the note of the current walkthrough step (null clears it).\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nattachPreview(n, elm): void\n\nGive gutter badge elm a hover preview of note n: Quarto’s tippy.js popover if the page has it, otherwise a plain tooltip.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\nelm\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nback(note): void\n\nA note’s “↩︎” was clicked: open its file, scroll to its line and flash it (explorer notes: show the explorer and flash the note’s rows).\n\n\n\n\n\nParameter\nType\n\n\n\n\nnote\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\njump(n): void\n\nA gutter badge was clicked: scroll to the note and flash it.\n\n\n\n\n\nParameter\nType\n\n\n\n\nn\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "footnotes"
+    ]
+  },
+  {
+    "objectID": "reference/index.html",
+    "href": "reference/index.html",
+    "title": "Reference",
+    "section": "",
+    "text": "columns\nconsole\ndom\neditor\nfootnotes\nicons\nnotes\nruntimes\nruntimes/python\nruntimes/queue\nruntimes/r\nsplitter\nstorage\ntour\ntree\ntree-notes\nworkspace",
+    "crumbs": [
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference/index.html#modules",
+    "href": "reference/index.html#modules",
+    "title": "Reference",
+    "section": "",
+    "text": "columns\nconsole\ndom\neditor\nfootnotes\nicons\nnotes\nruntimes\nruntimes/python\nruntimes/queue\nruntimes/r\nsplitter\nstorage\ntour\ntree\ntree-notes\nworkspace",
+    "crumbs": [
+      "Reference"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes.html",
+    "href": "reference/runtimes.html",
+    "title": "runtimes",
+    "section": "",
+    "text": "Which runtime runs which language. Each runtime is created the first time it’s needed, and shared by every workspace on the page.\n\n\n\n\n\ngetRuntime(lang): any\n\nThe runtime for lang (“python” | “r”), or null for other languages.\n\n\n\n\n\nParameter\nType\n\n\n\n\nlang\nany\n\n\n\n\n\n\nany\n\n\n\n\n\n\n\nRe-exports PYODIDE_VERSION\n\n\n\n\nRe-exports WEBR_VERSION",
+    "crumbs": [
+      "Modules",
+      "runtimes"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes.html#functions",
+    "href": "reference/runtimes.html#functions",
+    "title": "runtimes",
+    "section": "",
+    "text": "getRuntime(lang): any\n\nThe runtime for lang (“python” | “r”), or null for other languages.\n\n\n\n\n\nParameter\nType\n\n\n\n\nlang\nany\n\n\n\n\n\n\nany",
+    "crumbs": [
+      "Modules",
+      "runtimes"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes.html#references",
+    "href": "reference/runtimes.html#references",
+    "title": "runtimes",
+    "section": "",
+    "text": "Re-exports PYODIDE_VERSION\n\n\n\n\nRe-exports WEBR_VERSION",
+    "crumbs": [
+      "Modules",
+      "runtimes"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/queue.html",
+    "href": "reference/runtimes/queue.html",
+    "title": "runtimes/queue",
+    "section": "",
+    "text": "What the two runtimes (python.js, r.js) have in common.\n\n\n\n\nRuns jobs one at a time, in order. All workspaces on a page share one interpreter per language, so runs must never overlap: each one temporarily changes the working directory, the import path, etc.\n\n\n\n\n\nnew JobQueue(): JobQueue\n\n\n\nJobQueue\n\n\n\n\n\n\n\n\npush(job): Promise&lt;void&gt;\n\nRun job (an async function) after every job before it. Returns a promise of its result.\n\n\n\n\n\nParameter\nType\n\n\n\n\njob\nany\n\n\n\n\n\n\nPromise&lt;void&gt;\n\n\n\n\n\n\n\nThe base of PythonRuntime and RRuntime. A subclass provides: load(onStatus) download and start the interpreter (async) reset(id) forget workspace id’s saved session run(job, io) run a file (see the subclasses)\n\n\n\n\n\nnew Runtime(): Runtime\n\n\n\nRuntime\n\n\n\n\n\n\n\n\nProperty\nType\nDefault value\n\n\n\n\n installed\nSet&lt;any&gt;\n...\n\n\n queue\nJobQueue\n...\n\n\n ready\nnull\nnull\n\n\n\n\n\n\n\n\n\ninit(onStatus): null\n\nStart the interpreter, once; later calls get the same promise. If starting fails (e.g. the network), the next call tries again.\n\n\n\n\n\nParameter\nType\n\n\n\n\nonStatus\nany\n\n\n\n\n\n\nnull\n\n\n\n\n\nnotInstalled(pkgs): any\n\nThe packages in pkgs that aren’t installed yet.\n\n\n\n\n\nParameter\nType\n\n\n\n\npkgs\nany\n\n\n\n\n\n\nany\n\n\n\n\n\nresetSession(id): Promise&lt;void&gt;\n\nForget workspace id’s variables (session=“persistent”), after any queued runs.\n\n\n\n\n\nParameter\nType\n\n\n\n\nid\nany\n\n\n\n\n\n\nPromise&lt;void&gt;",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/queue"
+    ]
+  },
+  {
+    "objectID": "reference/runtimes/queue.html#classes",
+    "href": "reference/runtimes/queue.html#classes",
+    "title": "runtimes/queue",
+    "section": "",
+    "text": "Runs jobs one at a time, in order. All workspaces on a page share one interpreter per language, so runs must never overlap: each one temporarily changes the working directory, the import path, etc.\n\n\n\n\n\nnew JobQueue(): JobQueue\n\n\n\nJobQueue\n\n\n\n\n\n\n\n\npush(job): Promise&lt;void&gt;\n\nRun job (an async function) after every job before it. Returns a promise of its result.\n\n\n\n\n\nParameter\nType\n\n\n\n\njob\nany\n\n\n\n\n\n\nPromise&lt;void&gt;\n\n\n\n\n\n\n\nThe base of PythonRuntime and RRuntime. A subclass provides: load(onStatus) download and start the interpreter (async) reset(id) forget workspace id’s saved session run(job, io) run a file (see the subclasses)\n\n\n\n\n\nnew Runtime(): Runtime\n\n\n\nRuntime\n\n\n\n\n\n\n\n\nProperty\nType\nDefault value\n\n\n\n\n installed\nSet&lt;any&gt;\n...\n\n\n queue\nJobQueue\n...\n\n\n ready\nnull\nnull\n\n\n\n\n\n\n\n\n\ninit(onStatus): null\n\nStart the interpreter, once; later calls get the same promise. If starting fails (e.g. the network), the next call tries again.\n\n\n\n\n\nParameter\nType\n\n\n\n\nonStatus\nany\n\n\n\n\n\n\nnull\n\n\n\n\n\nnotInstalled(pkgs): any\n\nThe packages in pkgs that aren’t installed yet.\n\n\n\n\n\nParameter\nType\n\n\n\n\npkgs\nany\n\n\n\n\n\n\nany\n\n\n\n\n\nresetSession(id): Promise&lt;void&gt;\n\nForget workspace id’s variables (session=“persistent”), after any queued runs.\n\n\n\n\n\nParameter\nType\n\n\n\n\nid\nany\n\n\n\n\n\n\nPromise&lt;void&gt;",
+    "crumbs": [
+      "Runtimes",
+      "runtimes/queue"
+    ]
+  },
+  {
+    "objectID": "reference/splitter.html",
+    "href": "reference/splitter.html",
+    "title": "splitter",
+    "section": "",
+    "text": "A draggable handle between two panels (VS Code calls it a “sash”). It can be dragged with the mouse or pointer, moved with the arrow keys, and double-clicked (or Enter/Space) to collapse or restore its panel.\n\n\n\n\n\nmakeSplitter(handle, opts): object\n\nTurn the element handle into a splitter. Returns { toggle, refresh }.\n\n\n\n\n\nParameter\nType\n\n\n\n\nhandle\nany\n\n\nopts\nany\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\nrefresh()\n() =&gt; void\nUpdate the handle after the panel was resized by other code.\n\n\ntoggle()\n() =&gt; void\nCollapse the panel to 0, or restore it to its size before the collapse.\n\n\n\n\n\n\nmakeSplitter(handle, {\n  axis: \"x\" | \"y\",          // x = drag left/right, y = drag up/down\n  get: () =&gt; number,        // the current size (px) of the panel it resizes\n  set: (px) =&gt; void,        // apply a new size\n  min, max: number | () =&gt; number,\n  invert: boolean,          // true when dragging *towards* the panel grows it\n                            // (e.g. a console below the handle)\n  collapsible: boolean,     // double-click / Enter collapses to 0 and back\n  onEnd: () =&gt; void,        // called after a change ends (to save the layout)\n  label: string,            // read out by screen readers\n})",
+    "crumbs": [
+      "Modules",
+      "splitter"
+    ]
+  },
+  {
+    "objectID": "reference/splitter.html#functions",
+    "href": "reference/splitter.html#functions",
+    "title": "splitter",
+    "section": "",
+    "text": "makeSplitter(handle, opts): object\n\nTurn the element handle into a splitter. Returns { toggle, refresh }.\n\n\n\n\n\nParameter\nType\n\n\n\n\nhandle\nany\n\n\nopts\nany\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nName\nType\nDescription\n\n\n\n\nrefresh()\n() =&gt; void\nUpdate the handle after the panel was resized by other code.\n\n\ntoggle()\n() =&gt; void\nCollapse the panel to 0, or restore it to its size before the collapse.\n\n\n\n\n\n\nmakeSplitter(handle, {\n  axis: \"x\" | \"y\",          // x = drag left/right, y = drag up/down\n  get: () =&gt; number,        // the current size (px) of the panel it resizes\n  set: (px) =&gt; void,        // apply a new size\n  min, max: number | () =&gt; number,\n  invert: boolean,          // true when dragging *towards* the panel grows it\n                            // (e.g. a console below the handle)\n  collapsible: boolean,     // double-click / Enter collapses to 0 and back\n  onEnd: () =&gt; void,        // called after a change ends (to save the layout)\n  label: string,            // read out by screen readers\n})",
+    "crumbs": [
+      "Modules",
+      "splitter"
+    ]
+  },
+  {
+    "objectID": "reference/tour.html",
+    "href": "reference/tour.html",
+    "title": "tour",
+    "section": "",
+    "text": "The guided walkthrough: steps through a workspace’s notes in number order.\n“popover” steps use driver.js (https://driverjs.com): it dims the page except one element, and shows a popover next to it with Back / Next and the progress. That element is a box we position over the step’s lines inside the editor’s scroller (or the console pane, for run and console steps; the explorer, its rows, or the explorer and editor together for explorer steps). “inline” and “footnote” steps don’t dim the page: the lines are highlighted and the note is shown in place.\nStatus: new (locked, not started) -&gt; active (locked) -&gt; paused (skipped: unlocked, remembers the step) or done (unlocked). It’s saved with the layout.\n\n\n\n\nOne workspace’s walkthrough: its bar, its steps and the driver.js popover.\n\n\n\n\n\nnew Tour(ws, steps, saved?): Tour\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nws\nQuartoCodespace\nthe workspace\n\n\nsteps\nany[]\nits notes that aren’t pinned, sorted by number\n\n\nsaved?\n{ index?: number; status?: string; }\nwhat was saved last time\n\n\nsaved.index?\nnumber\n-\n\n\nsaved.status?\nstring\n-\n\n\n\n\n\n\nTour\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n bar\nany\n\n\n consoleNote\nany\n\n\n drv\nany\n\n\n index\nnumber\n\n\n seq\nnumber\n\n\n stage\nany\n\n\n stageRect\n(() =&gt; { height: number; left: number; top: number; width: any; } | null | undefined) | (() =&gt; { height: number; left: any; top: any; width: number; } | null) | null | undefined\n\n\n status\nstring\n\n\n steps\nany[]\n\n\n ws\nQuartoCodespace\n\n\n\n\n\n\n\n\n\n\n\nget locked(): boolean\n\nAre the files locked? (Before and during the walkthrough.)\n\n\n\nboolean\n\n\n\n\n\n\n\nget saved(): object\n\nWhat the workspace saves for the walkthrough.\n\n\n\nobject\n\n\n\nName\nType\n\n\n\n\nindex\nnumber\n\n\nstatus\nstring\n\n\n\n\n\n\n\n\n\n\n\ngo(i): Promise&lt;void&gt;\n\nShow step i: open its file, highlight its lines, show its note.\n\n\n\n\n\nParameter\nType\n\n\n\n\ni\nany\n\n\n\n\n\n\nPromise&lt;void&gt;\n\n\n\n\n\nnext(): void\n\nThe next step, or finish after the last one.\n\n\nvoid\n\n\n\n\n\nprev(): void\n\nThe previous step.\n\n\nvoid\n\n\n\n\n\nrender(): void\n\nRebuild the bar’s buttons for the current status and step.\n\n\nvoid\n\n\n\n\n\nstart(i?): void\n\nStart (or resume) at step i. Edited files are reset first, after asking.\n\n\n\n\n\nParameter\nType\nDefault value\n\n\n\n\ni?\nnumber\n0\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "tour"
+    ]
+  },
+  {
+    "objectID": "reference/tour.html#classes",
+    "href": "reference/tour.html#classes",
+    "title": "tour",
+    "section": "",
+    "text": "One workspace’s walkthrough: its bar, its steps and the driver.js popover.\n\n\n\n\n\nnew Tour(ws, steps, saved?): Tour\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\nws\nQuartoCodespace\nthe workspace\n\n\nsteps\nany[]\nits notes that aren’t pinned, sorted by number\n\n\nsaved?\n{ index?: number; status?: string; }\nwhat was saved last time\n\n\nsaved.index?\nnumber\n-\n\n\nsaved.status?\nstring\n-\n\n\n\n\n\n\nTour\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n bar\nany\n\n\n consoleNote\nany\n\n\n drv\nany\n\n\n index\nnumber\n\n\n seq\nnumber\n\n\n stage\nany\n\n\n stageRect\n(() =&gt; { height: number; left: number; top: number; width: any; } | null | undefined) | (() =&gt; { height: number; left: any; top: any; width: number; } | null) | null | undefined\n\n\n status\nstring\n\n\n steps\nany[]\n\n\n ws\nQuartoCodespace\n\n\n\n\n\n\n\n\n\n\n\nget locked(): boolean\n\nAre the files locked? (Before and during the walkthrough.)\n\n\n\nboolean\n\n\n\n\n\n\n\nget saved(): object\n\nWhat the workspace saves for the walkthrough.\n\n\n\nobject\n\n\n\nName\nType\n\n\n\n\nindex\nnumber\n\n\nstatus\nstring\n\n\n\n\n\n\n\n\n\n\n\ngo(i): Promise&lt;void&gt;\n\nShow step i: open its file, highlight its lines, show its note.\n\n\n\n\n\nParameter\nType\n\n\n\n\ni\nany\n\n\n\n\n\n\nPromise&lt;void&gt;\n\n\n\n\n\nnext(): void\n\nThe next step, or finish after the last one.\n\n\nvoid\n\n\n\n\n\nprev(): void\n\nThe previous step.\n\n\nvoid\n\n\n\n\n\nrender(): void\n\nRebuild the bar’s buttons for the current status and step.\n\n\nvoid\n\n\n\n\n\nstart(i?): void\n\nStart (or resume) at step i. Edited files are reset first, after asking.\n\n\n\n\n\nParameter\nType\nDefault value\n\n\n\n\ni?\nnumber\n0\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "tour"
+    ]
+  },
+  {
+    "objectID": "reference/tree.html",
+    "href": "reference/tree.html",
+    "title": "tree",
+    "section": "",
+    "text": "The file explorer on the left. It turns flat paths (“utils/helpers.py”) into a folder tree and draws it as a nested list that screen readers know as a tree (ARIA roles tree / treeitem / group). It can be used with the keyboard: arrows move, Right/Left open/close folders, Enter opens a file.\n\n\n\n\nOne workspace’s file explorer.\n\n\n\n\n\nnew FileTree(container, opts): FileTree\n\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\ncontainer\nHTMLElement\nwhere the tree goes\n\n\nopts\n{ onOpen: (path) =&gt; void; }\ncalled when the reader opens a file\n\n\nopts.onOpen\n(path) =&gt; void\n-\n\n\n\n\n\n\nFileTree\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n active\nany\n\n\n collapsed\nSet&lt;any&gt;\n\n\n onOpen\n(path) =&gt; void\n\n\n ul\nany\n\n\n\n\n\n\n\n\n\nrender(files): void\n\nDraw the tree for files (replacing what was there).\n\n\n\n\n\nParameter\nType\n\n\n\n\nfiles\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nreveal(path): void\n\nOpen the folders around the file at path, so its row is on screen.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nsetActive(path): void\n\nHighlight the file at path as the open one (null: none).\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nsetDirty(path, dirty): void\n\nShow (or hide) the “edited” dot on a file’s row.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\ndirty\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "tree"
+    ]
+  },
+  {
+    "objectID": "reference/tree.html#classes",
+    "href": "reference/tree.html#classes",
+    "title": "tree",
+    "section": "",
+    "text": "One workspace’s file explorer.\n\n\n\n\n\nnew FileTree(container, opts): FileTree\n\n\n\n\n\n\n\n\n\n\n\nParameter\nType\nDescription\n\n\n\n\ncontainer\nHTMLElement\nwhere the tree goes\n\n\nopts\n{ onOpen: (path) =&gt; void; }\ncalled when the reader opens a file\n\n\nopts.onOpen\n(path) =&gt; void\n-\n\n\n\n\n\n\nFileTree\n\n\n\n\n\n\n\n\nProperty\nType\n\n\n\n\n active\nany\n\n\n collapsed\nSet&lt;any&gt;\n\n\n onOpen\n(path) =&gt; void\n\n\n ul\nany\n\n\n\n\n\n\n\n\n\nrender(files): void\n\nDraw the tree for files (replacing what was there).\n\n\n\n\n\nParameter\nType\n\n\n\n\nfiles\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nreveal(path): void\n\nOpen the folders around the file at path, so its row is on screen.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nsetActive(path): void\n\nHighlight the file at path as the open one (null: none).\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\n\n\n\n\nvoid\n\n\n\n\n\nsetDirty(path, dirty): void\n\nShow (or hide) the “edited” dot on a file’s row.\n\n\n\n\n\nParameter\nType\n\n\n\n\npath\nany\n\n\ndirty\nany\n\n\n\n\n\n\nvoid",
+    "crumbs": [
+      "Modules",
+      "tree"
+    ]
+  }
+]

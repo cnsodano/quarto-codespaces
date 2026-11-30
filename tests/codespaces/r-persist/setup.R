@@ -1,0 +1,1 @@
+GREETING <- "from setup.R"

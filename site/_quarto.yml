@@ -1,0 +1,61 @@
+# The quarto-codespaces extension's own docs site: a guide with live, runnable
+# codespaces, and a reference generated from the JSDoc comments in ../lib/
+# (TypeDoc writes it to reference/). Build everything with `npm run docs`
+# from the repository root (scripts/build-docs.sh): it renders into _site/
+# and copies that to ../docs/, which GitHub Pages serves. The extension isn't
+# committed here: the build installs it into _extensions/ with `quarto add`,
+# the way a user would.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "reference/**/*.md"
+    # files read by src= codespaces and the demos included in pages, not pages
+    - "!codespaces/"
+    - "!demos/"
+
+website:
+  title: "quarto-codespaces"
+  site-url: https://cnsodano.github.io/quarto-codespaces/
+  repo-url: https://github.com/cnsodano/quarto-codespaces
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: guide/install.qmd
+        text: Guide
+    right:
+      - icon: github
+        href: https://github.com/cnsodano/quarto-codespaces
+        aria-label: GitHub repository
+  sidebar:
+    - title: "Guide"
+      contents:
+        - index.qmd
+        - guide/install.qmd
+        - guide/codespaces.qmd
+        - guide/files-and-setup.qmd
+        - guide/notes.qmd
+        - guide/columns.qmd
+        - guide/running.qmd
+    # For people working on the extension itself, not for authors.
+    - title: "JavaScript reference"
+      contents:
+        - reference/index.md
+        - section: "Modules"
+          contents: "reference/*.md"
+        - section: "Runtimes"
+          contents: "reference/runtimes/*.md"
+
+filters:
+  - quarto-codespaces
+  - show-source.lua   # this site only: shows each demo's markdown (see the file)
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true

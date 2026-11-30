@@ -1,0 +1,98 @@
+# CI: build the bundle and check the committed one matches the source, run
+# the filter and browser tests, and install the extension into a fresh
+# project with `quarto add`, the way a user does.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  QUARTO_VERSION: "1.11.9"
+  PLAYWRIGHT_VERSION: "1.63.0"
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: ${{ env.QUARTO_VERSION }}
+
+      - name: Build the bundle
+        run: npm ci && npm run build
+
+      # The built bundle is committed (`quarto add` copies it without building),
+      # so it must match the source.
+      - name: Committed bundle is up to date
+        run: git diff --exit-code -- _extensions/quarto-codespaces/resources
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@${{ env.PLAYWRIGHT_VERSION }}
+          npx playwright install --with-deps chromium
+
+      # The badge-centring test measures text in pixels, so it needs the same
+      # UI font as the environment the tests were written in (Inter as the
+      # default sans-serif). Ubuntu's default, DejaVu Sans, sits ~1px lower.
+      - name: Use Inter as the default UI font
+        run: |
+          sudo apt-get install -y fonts-inter
+          sudo tee /etc/fonts/conf.d/56-prefer-inter.conf > /dev/null <<'EOF'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <alias><family>system-ui</family><prefer><family>Inter</family></prefer></alias>
+            <alias><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>
+          </fontconfig>
+          EOF
+          fc-cache -f
+          fc-match system-ui
+
+      # pandoc: the one bundled with Quarto
+      - name: Render the test fixtures
+        run: |
+          echo "PANDOC=$(dirname "$(readlink -f "$(which quarto)")")/tools/x86_64/pandoc" >> "$GITHUB_ENV"
+          PANDOC="$(dirname "$(readlink -f "$(which quarto)")")/tools/x86_64/pandoc" tests/render.sh
+
+      # The R/Python tests download webR and Pyodide from their CDNs.
+      - name: Browser tests
+        env:
+          NODE_PATH: ${{ github.workspace }}/node_modules
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 &
+          sleep 1
+          node --test tests/e2e.test.cjs
+          CW_URL=http://localhost:8766/tests/out/fixture-quarto-wrap.html node --test tests/e2e.test.cjs
+          node --test tests/notes.test.cjs
+
+  install:
+    name: Installs into a fresh project
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: ${{ env.QUARTO_VERSION }}
+      # Install the way a user does. The repository root has a second
+      # _extensions/ folder (site/_extensions/, from the docs build), so stage
+      # a folder with only this extension.
+      - name: quarto add, then render example.qmd
+        run: |
+          stage="$(mktemp -d)"; mkdir -p "$stage/_extensions"
+          cp -R _extensions/quarto-codespaces "$stage/_extensions/"
+          proj="$(mktemp -d)"
+          cp example.qmd "$proj/"
+          cd "$proj"
+          quarto add "$stage" --no-prompt
+          quarto render example.qmd
+          grep -q '<quarto-codespace id="example"' example.html
+          grep -q 'quarto-codespaces.js' example.html
+          grep -q 'quarto-codespaces.css' example.html
+          echo "installed and rendered OK"

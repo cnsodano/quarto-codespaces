@@ -1,0 +1,116 @@
+/* The before/after carousel at the top of the home page (demos/compare.md).
+   Site-only, not part of the extension. */
+
+.qcs-compare {
+  position: relative;
+  margin: 1.5rem 0 3rem;
+  padding: 0 4.6rem; /* gutters for the round buttons */
+}
+/* The workspace script gives every ancestor of a workspace Quarto's
+   `page-columns page-full` classes (page-full = full screen width,
+   !important). Keep this layout at the page width and out of grid mode. */
+.page-columns .qcs-compare.page-full,
+.qcs-compare {
+  grid-column: page-start / page-end !important;
+}
+.qcs-compare,
+.qcs-compare .compare-window,
+.qcs-compare .compare-old,
+.qcs-compare .compare-new {
+  display: block !important;
+}
+
+/* The window clips the track; the track holds the slides side by side. */
+.qcs-compare .compare-window { overflow: hidden; }
+.qcs-compare .compare-track {
+  display: flex !important;
+  transition: transform 0.45s ease;
+}
+.qcs-compare[data-slide="1"] .compare-track { transform: translateX(-100%); }
+.qcs-compare .compare-slide {
+  flex: 0 0 100%;
+  display: grid !important;
+  /* Stacked: the old way on top, the workspace below.
+     !important: Quarto's .page-columns template (added by the workspace script) would win */
+  grid-template-columns: minmax(0, 1fr) !important;
+  padding: 0 0.25rem;
+}
+.qcs-compare .compare-slide > * { grid-column: auto !important; }
+.qcs-compare .compare-new { margin-top: 2.5rem !important; }
+
+.qcs-compare .compare-heading { margin-top: 0; }
+.qcs-compare .compare-heading + p { font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.75rem; }
+.qcs-compare .compare-new .qcs-wrap, .qcs-compare .compare-new quarto-codespace { margin-top: 0; }
+
+/* "Before": a fixed-height box that scrolls on its own, holding a tutorial
+   written as text and code blocks. overscroll-behavior
+   keeps the page from scrolling when the box reaches its top or bottom. */
+.qcs-compare .compare-scroll {
+  height: 26rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 6px;
+  background: var(--bs-tertiary-bg);
+}
+.qcs-compare .compare-scroll > :first-child { margin-top: 0; }
+.qcs-compare .compare-scroll > :last-child { margin-bottom: 0; }
+.qcs-compare .compare-scroll > .code-with-filename,
+.qcs-compare .compare-scroll > div.sourceCode { margin: 0.5rem 0 1rem; }
+.qcs-compare .compare-scroll .code-with-filename div.sourceCode { margin: 0; }
+.qcs-compare .compare-scroll:focus-visible { outline: 2px solid var(--bs-primary); }
+
+/* The round buttons floating on the edges, level with the "before" box:
+   R on the right (Python slide), Python on the left (R slide). */
+.qcs-compare .compare-switch {
+  position: absolute;
+  top: 17rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 4.2rem;
+  padding: 0.7rem 0.3rem 0.55rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 1.2rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.3s, visibility 0.3s;
+  animation: compare-float 2.6s ease-in-out infinite;
+}
+.qcs-compare .compare-switch:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26); }
+.qcs-compare .compare-switch:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+.qcs-compare .compare-switch svg { width: 2.4rem; height: 2.4rem; }
+.qcs-compare .compare-to-r { right: 0.1rem; }
+.qcs-compare .compare-to-r svg path { fill: #276dc3; }
+.qcs-compare .compare-to-py { left: 0.1rem; }
+.qcs-compare .compare-to-py svg path { fill: #3776ab; }
+.qcs-compare[data-slide="0"] .compare-to-py,
+.qcs-compare[data-slide="1"] .compare-to-r {
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes compare-float {
+  50% { transform: translateY(calc(-50% - 5px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qcs-compare .compare-track { transition: none; }
+  .qcs-compare .compare-switch { animation: none; }
+}
+
+/* Narrow screens: buttons at the top corners. */
+@media (max-width: 991.98px) {
+  .qcs-compare .compare-scroll { height: 18rem; }
+  .qcs-compare .compare-switch { top: 0; transform: none; animation: none; flex-direction: row; width: auto; padding: 0.35rem 0.7rem; }
+  .qcs-compare .compare-switch svg { width: 1.4rem; height: 1.4rem; }
+  .qcs-compare .compare-to-r { right: 0; }
+  .qcs-compare .compare-to-py { left: auto; right: 0; }
+  .qcs-compare { padding: 2.8rem 0 0; }
+}

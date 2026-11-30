@@ -1,0 +1,90 @@
+---
+title: "Side by side"
+---
+
+Put a codespace and some text in a `.qcs-columns` div. The codespace goes in one column and
+everything else in the other. With `sticky="true"` the codespace stays in view while the text
+scrolls past it.
+
+````markdown
+:::: {.qcs-columns editor="left" sticky="true"}
+
+::: {.codespace #side notes="inline"}
+...
+:::
+
+Text that scrolls past while the editor stays in view.
+
+::::
+````
+
+| attribute | default | meaning |
+|---|---|---|
+| `editor` | `left` | Which side the codespace goes on: `left` or `right`. |
+| `sticky` | `true` | The codespace stays in view (below the navbar) and fills the window's height while the text scrolls. |
+| `split` | `50%` | Initial width of the editor column. |
+| `wide` | `true` | Start at the page width. `wide="false"` starts in the text column, which is cramped for two columns. |
+
+:::: {.qcs-columns #cols-demo editor="left" sticky="true"}
+
+::: {.codespace #side notes="inline"}
+
+```{.python filename="main.py"}
+total = 0                                # <1>
+for i in range(5):
+    total += i                           # <2>
+print(total)
+```
+
+1. start at zero
+2. add each number
+
+:::
+
+### This column scrolls
+
+Readers can drag the divider between the columns. The ⤢ button in the codespace's tab bar
+switches between the page width and the text width, and both choices are remembered.
+
+When the text column is too narrow for two columns, the layout stays at the page width and
+the button says why. Below about 760px wide (tablets, phones) the columns stack, with the
+editor on top, and aren't sticky.
+
+Keep scrolling: the editor stays where it is while this text moves.
+
+```{=html}
+<div style="height: 900px"></div>
+```
+
+End of the text column.
+
+::::
+
+## Text above the codespace
+
+By default only the codespace goes in its column. To put a heading or intro text above it,
+wrap them together in a `.qcs-editor-column` div. The intro scrolls away; the codespace sticks.
+
+````markdown
+:::: {.qcs-columns editor="right"}
+
+::: {.qcs-editor-column}
+#### Try it yourself
+
+Edit the list and press **Run**.
+
+::: {.codespace #side-intro}
+...
+:::
+:::
+
+Text here scrolls past the codespace...
+
+::::
+````
+
+## Widening a single codespace
+
+Outside `.qcs-columns`, every codespace has the same ⤢ button: it widens the codespace from the
+text column to the page width. Start wide with `wide="true"` on the div. While a widened
+codespace is on screen, the "On this page" table of contents fades out so the two don't overlap.

@@ -1,0 +1,65 @@
+# Dev container with internet access limited to allowlisted domains.
+#
+# "dev" sits on an internal network with no route to the internet.
+# Its only way out is the "proxy" service, which allows the domains
+# listed in allowlist.txt and refuses everything else.
+name: sbx
+services:
+  dev:
+    # If not building. Replace image as necessary
+    # image: 
+    build:
+      context: .
+      dockerfile: Dockerfile
+    security_opt:
+      - no-new-privileges:true   # sudo and other privilege-raising programs stop working
+    cap_drop:
+      - ALL                      # no special kernel permissions, even for root
+    volumes: 
+      # Save workspace changes
+      - ..:/workspace:cached
+      - .:/workspace/.devcontainer:ro  # Prevent agents from updating startup settings
+      - claude-config:/home/vscode/.claude
+      - uv-cache:/home/vscode/.cache/uv
+    environment:
+      HTTP_PROXY: http://proxy:3128
+      HTTPS_PROXY: http://proxy:3128
+      http_proxy: http://proxy:3128
+      https_proxy: http://proxy:3128
+      NO_PROXY: localhost, 127.0.0.1
+      no_proxy: localhost, 127.0.0.1
+      #GIT_CONFIG_COUNT: "1"
+      #GIT_CONFIG_KEY_0: credential.helper
+      #GIT_CONFIG_VALUE_0: ""
+      #GH_TOKEN: ""
+      #GITHUB_TOKEN: ""
+      #SSH_AUTH_SOCK: ""
+      #GPG_AGENT_INFO: ""
+      #BROWSER: ""
+      #GIT_ASKPASS: ""
+      #VSCODE_GIT_ASKPASS_MAIN: ""
+      #VSCODE_GIT_IPC_HANDLE: ""
+      CLAUDE_CONFIG_DIR: /home/vscode/.claude
+    networks:
+      - internal
+    depends_on:
+      - proxy
+
+
+  proxy:
+    image: ubuntu/squid
+    volumes:
+      - ./squid.conf:/etc/squid/squid.conf:ro
+      - ./allowlist.txt:/etc/squid/allowlist.txt:ro
+    networks:
+      - internal
+      - egress
+
+networks:
+  internal:
+    internal: true  # no internet access for anythign only on this network
+  egress: {}
+
+volumes:
+  claude-config:
+  uv-cache:

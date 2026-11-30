@@ -1,0 +1,13 @@
+{
+  "//": "Only for TypeDoc (the reference pages): it reads the JSDoc in plain JS. Nothing is compiled.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true
+  },
+  "include": ["lib/**/*.js"]
+}

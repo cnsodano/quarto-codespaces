@@ -1,0 +1,37 @@
+{
+  "name": "quarto-codespaces",
+  "private": true,
+  "version": "0.1.1",
+  "description": "A VS Code-style multi-file editor for Quarto pages, with an in-browser R and Python runner and guided walkthroughs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cnsodano/quarto-codespaces.git"
+  },
+  "homepage": "https://cnsodano.github.io/quarto-codespaces/",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "docs:reference": "typedoc",
+    "docs": "bash scripts/build-docs.sh"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-python": "^6.1.7",
+    "@codemirror/language": "^6.10.8",
+    "@codemirror/legacy-modes": "^6.4.2",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.4",
+    "@lezer/highlight": "^1.2.1",
+    "codemirror": "^6.0.1",
+    "driver.js": "^1.14.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "6.0.3"
+  }
+}

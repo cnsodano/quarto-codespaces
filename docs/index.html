@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Quarto Codespaces – quarto-codespaces</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./guide/install.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8b348f4b4b74a528bf910da1e8c5139e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/quarto-codespaces-0.1.0/quarto-codespaces.js"></script>
+<link href="site_libs/quarto-contrib/quarto-codespaces-0.1.0/quarto-codespaces.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="compare.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">quarto-codespaces</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./guide/install.html"> 
+<span class="menu-text">Guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/cnsodano/quarto-codespaces"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Quarto Codespaces</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Quarto Codespaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/codespaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Codespaces</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/files-and-setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Files and setup code</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes and walkthroughs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/columns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Side by side</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/running.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Running code</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#before-and-after" id="toc-before-and-after" class="nav-link active" data-scroll-target="#before-and-after">Before and after</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Quarto Codespaces</h1>
+<p class="subtitle lead">Teach and demo Python and R with a VS Code-style editor on your Quarto pages. Readers get to edit and run real code in their browser, and you only have to write markdown to make it happen.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><code>quarto-codespaces</code> is a Quarto extension for <strong>teaching and demoing Python and R</strong>. It turns a few lines of markdown into a fully functional code editor that looks like VS Code, right in your page:</p>
+<div class="qcs-wrap" data-wide="false">
+<quarto-codespace id="codespace-1">
+<script type="application/json" class="qcs-config">{"console":"open","editorOnly":false,"files":[{"content":"print(\"Pretty cool, huh?\")","hidden":false,"path":"codespace_demo.py","readonly":false}],"height":"15rem","id":"codespace-1","notes":[{"kind":"lines","lines":[1],"n":1,"path":"codespace_demo.py","pinned":true,"style":"popover"}],"packages":{"python":{},"r":{}},"persist":true,"readonly":false,"runnable":true,"session":"fresh","setup":{},"tree":"auto"}</script>
+<div class="qcs-fallback">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>codespace_demo.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="codespace_demo.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Pretty cool, huh?"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="qcs-notes">
+<div class="qcs-note" data-qcs-note="1">
+<span class="qcs-note-num">1.</span> Oh, and you can annotate every line
+</div>
+</div>
+</div>
+</quarto-codespace>
+</div>
+<ul>
+<li><p><strong>Show code as it really is written</strong>, not as an archipelago of plaintext blocks. You get a file explorer with subdirectories, a console, a ‘Run’ button, and a feature-rich editor with syntax highlighting and file tabs.</p></li>
+<li><p><strong>Real Python and R, run by the reader.</strong> Readers edit any file and run it. The code runs in their browser (<a href="https://pyodide.org/">Pyodide</a> for Python, <a href="https://docs.r-wasm.org/webr/">webR</a> for R), so files can import each other and output and errors look like they do on a computer, with nothing for readers to install and no server for you to run. Demonstrate proper code hygiene by splitting functions into modules that reference each other.</p></li>
+<li><p><strong>Guided walkthroughs of a whole codebase.</strong> Instead of one code block at a time, take readers through a complete project step by step: each step opens the right file, highlights the lines and explains them, and can run the code. Supports 4 different code annotation styles.</p></li>
+<li><p><strong>You only write markdown.</strong> A div with code blocks in it. No JavaScript, no frontend framework, no build step.</p></li>
+</ul>
+<p>What’s better than showing you…by showing you? Here’s a quarto-codespaces to demonstrate how to make your own quarto-codespaces:</p>
+<div class="qcs-wrap" data-wide="false">
+<quarto-codespace id="codespace-2">
+<script type="application/json" class="qcs-config">{"console":"collapsed","editorOnly":false,"files":[{"content":"\n::: {.codespace}\n\n```{.python filename=\"main.py\"}\nfrom helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))\n```\n\n```{.python filename=\"helpers.py\"}\ndef greet(name):\n    return f\"Hello, {name}!\"\n```\n\n:::\n","hidden":false,"path":"codespace.qmd","readonly":false},{"content":"from helpers import greet\n\nfor name in [\"Ada\", \"Grace\"]:\n    print(greet(name))","hidden":false,"path":"main.py","readonly":false},{"content":"def greet(name):\n    return f\"Hello, {name}!\"","hidden":false,"path":"helpers.py","readonly":false}],"height":"28rem","id":"codespace-2","notes":[{"kind":"lines","lines":[2],"n":1,"path":"codespace.qmd","pinned":false,"style":"popover","title":"Defining a codespace"},{"kind":"lines","lines":[4,5,6,7,8,9],"n":2,"path":"codespace.qmd","pinned":false,"style":"popover"},{"kind":"lines","lines":[5,6,7,8],"n":3,"path":"codespace.qmd","pinned":false,"style":"popover"},{"kind":"lines","lines":[11,12,13,14],"n":4,"path":"codespace.qmd","pinned":false,"style":"popover"},{"kind":"lines","lines":[16],"n":5,"path":"codespace.qmd","pinned":false,"style":"popover"},{"files":{},"kind":"explorer","n":6,"pinned":false,"style":"popover","title":"The file explorer pane"},{"files":["main.py"],"kind":"explorer","n":7,"pinned":false,"style":"popover"},{"kind":"lines","lines":[1,2,3,4],"n":8,"path":"main.py","pinned":false,"style":"popover","title":"main.py"},{"file":"main.py","kind":"run","n":9,"pinned":false,"style":"popover"},{"kind":"lines","lines":[1],"n":10,"path":"main.py","pinned":false,"style":"popover"},{"kind":"lines","lines":[1,2],"n":11,"path":"helpers.py","pinned":false,"style":"popover","title":"helpers.py"},{"kind":"lines","lines":[3],"n":12,"path":"main.py","pinned":false,"style":"popover","title":"main.py"}],"packages":{"python":{},"r":{}},"persist":true,"readonly":false,"runnable":true,"session":"fresh","setup":{},"tree":"show"}</script>
+<div class="qcs-fallback">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>codespace.qmd</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="codespace.qmd"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>::: {.codespace}</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="in">```{.python filename="main.py"}</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> helpers <span class="im">import</span> greet</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"Ada"</span>, <span class="st">"Grace"</span>]:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(greet(name))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{.python filename="helpers.py"}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greet(name):</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"Hello, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">!"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>main.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="main.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> helpers <span class="im">import</span> greet</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"Ada"</span>, <span class="st">"Grace"</span>]:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(greet(name))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>helpers.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="helpers.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> greet(name):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"Hello, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">!"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="qcs-notes">
+<div class="qcs-note" data-qcs-note="1">
+<span class="qcs-note-num">1.</span> Use simple quarto syntax to create codespace components
+</div>
+<div class="qcs-note" data-qcs-note="2">
+<span class="qcs-note-num">2.</span> Turn standard static code blocks into full-fledged, editable files by adding a filename
+</div>
+<div class="qcs-note" data-qcs-note="3">
+<span class="qcs-note-num">3.</span> Write Python or R code and the output will have syntax highlighting to distinguish functions, variables, and operators
+</div>
+<div class="qcs-note" data-qcs-note="4">
+<span class="qcs-note-num">4.</span> Every new code block within the <code>:::{.codespace}</code> will become a new file in your codespace’s virtual directory. Create subfolders by passing relative paths, e.g.&nbsp;<code>utils/helpers.py</code>
+</div>
+<div class="qcs-note" data-qcs-note="5">
+<span class="qcs-note-num">5.</span> Don’t forget to close off your codespace block!
+</div>
+<div class="qcs-note" data-qcs-note="6">
+<span class="qcs-note-num">6.</span> Files you specify in markdown will appear here; users can click on them to read the file.
+</div>
+<div class="qcs-note" data-qcs-note="7">
+<span class="qcs-note-num">7.</span> Let’s look at <code>main.py</code>.
+</div>
+<div class="qcs-note" data-qcs-note="8">
+<span class="qcs-note-num">8.</span> This is what the output for the first python file we specified would look like!
+</div>
+<div class="qcs-note" data-qcs-note="9">
+<span class="qcs-note-num">9.</span> The code is fully executable, too!
+</div>
+<div class="qcs-note" data-qcs-note="10">
+<span class="qcs-note-num">10.</span> Imports across files work as they would in any IDE
+</div>
+<div class="qcs-note" data-qcs-note="11">
+<span class="qcs-note-num">11.</span> <code>greet</code> is defined in <code>helpers.py</code> but imported to <code>main.py</code>
+</div>
+<div class="qcs-note" data-qcs-note="12">
+<span class="qcs-note-num">12.</span> Try changing the name and running the code to see the output yourself:
+</div>
+</div>
+</div>
+</quarto-codespace>
+</div>
+<section id="before-and-after" class="level3">
+<h3 class="anchored" data-anchor-id="before-and-after">Before and after</h3>
+<p>The same short lesson twice: on top, the way tutorials are usually written, with text and one code block after another (the box scrolls on its own); a fine appraoch, but personally I find it a bit unengaging. Below it is the same tutorial as an interactive codespace with a walkthrough that guides users through the codebase. Press <strong>Start walkthrough</strong> to follow it. <strong>The round button switches to the same lesson in R, if you’re not a python person</strong></p>
+<!-- The before/after comparison at the top of the home page (index.qmd
+includes it). Site-only: compare.css and the script at the end turn it
+into a two-slide carousel, Python then R. Each slide stacks a
+tutorial written with plain code blocks (a box that scrolls on its own) above the
+same lesson as a codespace walkthrough. -->
+</section>
+<div class="qcs-compare column-page">
+<div class="compare-window">
+<div class="compare-track">
+<div class="compare-slide" data-lang="Python">
+<section id="without-quarto-codespaces-a-tutorial-with-code-blocks" class="level1 compare-heading compare-old">
+<h1 class="compare-heading">Without Quarto Codespaces: a tutorial with code blocks</h1>
+<p>The same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.</p>
+<div class="compare-scroll" tabindex="0" aria-label="The Python example as a tutorial with plain code blocks">
+<p>In this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>grades/</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>├── main.py</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>├── config.py</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>├── analysis/</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>│   ├── __init__.py</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>│   ├── load.py</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>│   └── summary.py</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>└── data/</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    └── scores.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>analysis/__init__.py</code> is an empty file. It’s there so Python treats the <strong>analysis</strong> folder as a package, which is what lets <code>main.py</code> import from it.</p>
+<p><strong>The main script.</strong> Everything starts in <code>main.py</code>. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>main.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="main.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> analysis.load <span class="im">import</span> read_scores</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> analysis.summary <span class="im">import</span> average</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> PASS_MARK</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> read_scores(<span class="st">"data/scores.csv"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"average:"</span>, <span class="bu">round</span>(average(scores.values()), <span class="dv">1</span>))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> [name <span class="cf">for</span> name, s <span class="kw">in</span> scores.items() <span class="cf">if</span> s <span class="op">&gt;=</span> PASS_MARK]</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"passed:"</span>, <span class="st">", "</span>.join(passed))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The first three lines are the imports. <code>main.py</code> takes two functions from the <strong>analysis</strong> package and one setting from <code>config.py</code>, like any Python project. Then it reads the scores in <code>data/scores.csv</code> into a dict that maps each name to a score, and prints the average.</p>
+<p><strong>Reading the data.</strong> <code>read_scores</code> lives in <code>analysis/load.py</code>. It uses Python’s built-in <code>csv</code> module, and each row of the file becomes one entry in the dict:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/load.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="analysis/load.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_scores(path):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(path, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> f:</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {row[<span class="st">"name"</span>]: <span class="bu">int</span>(row[<span class="st">"score"</span>]) <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This is the file it reads:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>data/scores.csv</strong></pre>
+</div>
+<pre class="csv" data-filename="data/scores.csv"><code>name,score
+Ada,91
+Grace,78
+Alan,42</code></pre>
+</div>
+<p><strong>The average.</strong> <code>analysis/summary.py</code> has one function, the mean of any list of numbers:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/summary.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="analysis/summary.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> average(values):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> <span class="bu">list</span>(values)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(values) <span class="op">/</span> <span class="bu">len</span>(values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>The pass mark.</strong> It’s kept in <code>config.py</code>, so there’s one place to change it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>config.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="config.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>PASS_MARK <span class="op">=</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Who passed.</strong> Back in <code>main.py</code> (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> [name <span class="cf">for</span> name, s <span class="kw">in</span> scores.items() <span class="cf">if</span> s <span class="op">&gt;=</span> PASS_MARK]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"passed:"</span>, <span class="st">", "</span>.join(passed))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Running it.</strong> To try this yourself, create the folders and files above on your computer, copying each block into the right file (don’t forget the empty <code>__init__.py</code>). Then open a terminal in the <code>grades</code> folder and run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> main.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>average: 70.3</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>passed: Ada, Grace</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now change <code>PASS_MARK</code> in <code>config.py</code> and run it again to see the list change.</p>
+</div>
+</section>
+<section id="with-quarto-codespaces-a-guided-tour-of-the-project" class="level1 compare-heading compare-new">
+<h1 class="compare-heading">With Quarto Codespaces: a guided tour of the project</h1>
+<p>The same lesson as a walkthrough of the files themselves. Press <strong>Start walkthrough</strong>.</p>
+<p>In this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.</p>
+<div class="qcs-wrap" data-wide="false">
+<quarto-codespace id="compare-py">
+<script type="application/json" class="qcs-config">{"console":"open","editorOnly":false,"files":[{"content":"from analysis.load import read_scores\nfrom analysis.summary import average\nfrom config import PASS_MARK\n\nscores = read_scores(\"data/scores.csv\")\nprint(\"average:\", round(average(scores.values()), 1))\n\npassed = [name for name, s in scores.items() if s >= PASS_MARK]\nprint(\"passed:\", \", \".join(passed))","hidden":false,"path":"main.py","readonly":false},{"content":"PASS_MARK = 50","hidden":false,"path":"config.py","readonly":false},{"content":"","hidden":false,"path":"analysis/__init__.py","readonly":false},{"content":"import csv\n\ndef read_scores(path):\n    with open(path, newline=\"\") as f:\n        return {row[\"name\"]: int(row[\"score\"]) for row in csv.DictReader(f)}","hidden":false,"path":"analysis/load.py","readonly":false},{"content":"def average(values):\n    values = list(values)\n    return sum(values) / len(values)","hidden":false,"path":"analysis/summary.py","readonly":false},{"content":"name,score\nAda,91\nGrace,78\nAlan,42\n","hidden":false,"path":"data/scores.csv","readonly":false}],"height":"32rem","id":"compare-py","notes":[{"files":{},"kind":"explorer","n":1,"pinned":false,"style":"popover","title":"The project"},{"files":["analysis/__init__.py"],"kind":"explorer","n":2,"pinned":false,"style":"popover","title":"An empty file"},{"files":["main.py"],"kind":"explorer","n":3,"open":"main.py","pinned":false,"style":"popover","title":"The main script"},{"kind":"lines","lines":[1,2,3],"n":4,"path":"main.py","pinned":false,"style":"popover","title":"The imports"},{"kind":"lines","lines":[5,6],"n":5,"path":"main.py","pinned":false,"style":"popover","title":"Read, then average"},{"kind":"lines","lines":[1,3,4,5],"n":6,"path":"analysis/load.py","pinned":false,"style":"popover","title":"Reading the data"},{"files":["data/scores.csv"],"kind":"explorer","n":7,"open":"data/scores.csv","pinned":false,"style":"popover","title":"The data"},{"kind":"lines","lines":[1,2,3],"n":8,"path":"analysis/summary.py","pinned":false,"style":"popover","title":"The average"},{"kind":"lines","lines":[1],"n":9,"path":"config.py","pinned":false,"style":"popover","title":"The pass mark"},{"kind":"lines","lines":[8,9],"n":10,"path":"main.py","pinned":false,"style":"popover","title":"Who passed"},{"file":"main.py","kind":"run","n":11,"pinned":false,"style":"popover","title":"Run it"},{"files":["config.py"],"kind":"explorer","n":12,"open":"config.py","pinned":false,"style":"popover","title":"Your turn"}],"open":"main.py","packages":{"python":{},"r":{}},"persist":true,"readonly":false,"runnable":true,"session":"fresh","setup":{},"tree":"auto"}</script>
+<div class="qcs-fallback">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>main.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="main.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> analysis.load <span class="im">import</span> read_scores</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> analysis.summary <span class="im">import</span> average</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> config <span class="im">import</span> PASS_MARK</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> read_scores(<span class="st">"data/scores.csv"</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"average:"</span>, <span class="bu">round</span>(average(scores.values()), <span class="dv">1</span>))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>passed <span class="op">=</span> [name <span class="cf">for</span> name, s <span class="kw">in</span> scores.items() <span class="cf">if</span> s <span class="op">&gt;=</span> PASS_MARK]</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"passed:"</span>, <span class="st">", "</span>.join(passed))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>config.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="config.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>PASS_MARK <span class="op">=</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/__init__.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="analysis/__init__.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/load.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="analysis/load.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_scores(path):</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(path, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> f:</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {row[<span class="st">"name"</span>]: <span class="bu">int</span>(row[<span class="st">"score"</span>]) <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/summary.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="analysis/summary.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> average(values):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> <span class="bu">list</span>(values)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>(values) <span class="op">/</span> <span class="bu">len</span>(values)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>data/scores.csv</strong></pre>
+</div>
+<pre class="csv" data-filename="data/scores.csv"><code>name,score
+Ada,91
+Grace,78
+Alan,42
+</code></pre>
+</div>
+<div class="qcs-notes">
+<div class="qcs-note" data-qcs-note="1">
+<p><span class="qcs-note-num">1.</span> This is the whole project. It’s small, but it’s split into files the way a real project would be:</p>
+<ul>
+<li><strong>main.py</strong> runs everything,</li>
+<li><strong>config.py</strong> holds one setting,</li>
+<li><strong>analysis/</strong> has the code that does the work,</li>
+<li><strong>data/</strong> has the scores.</li>
+</ul>
+<p>You can click any file to open it, now or later.</p>
+</div>
+<div class="qcs-note" data-qcs-note="2">
+<p><span class="qcs-note-num">2.</span> <code>analysis/__init__.py</code> is empty. It’s there so Python treats the <strong>analysis</strong> folder as a package, which is what lets <code>main.py</code> import from it.</p>
+</div>
+<div class="qcs-note" data-qcs-note="3">
+<p><span class="qcs-note-num">3.</span> Everything starts in <code>main.py</code>. Read it once from top to bottom; the next steps go through the pieces it uses.</p>
+</div>
+<div class="qcs-note" data-qcs-note="4">
+<p><span class="qcs-note-num">4.</span> The first three lines are the imports. <code>main.py</code> takes two functions from the <strong>analysis</strong> package and one setting from <code>config.py</code>, like any Python project. Each import names a folder, a file in it, and a name in that file:</p>
+<pre><code>from analysis.load import read_scores
+     ^        ^           ^
+     folder   load.py     the function in it</code></pre>
+</div>
+<div class="qcs-note" data-qcs-note="5">
+<p><span class="qcs-note-num">5.</span> Then it reads the scores in <code>data/scores.csv</code> into a dict that maps each name to a score, and prints the average rounded to one decimal place.</p>
+</div>
+<div class="qcs-note" data-qcs-note="6">
+<p><span class="qcs-note-num">6.</span> <code>read_scores</code> lives in <code>analysis/load.py</code>. It uses Python’s built-in <code>csv</code> module: <code>csv.DictReader</code> gives one dict per row, keyed by the column names, and each row becomes one entry in the result. For our file that’s:</p>
+<pre><code>{"Ada": 91, "Grace": 78, "Alan": 42}</code></pre>
+<p><code>int(...)</code> matters: everything read from a CSV is text, and you can’t average text.</p>
+</div>
+<div class="qcs-note" data-qcs-note="7">
+<p><span class="qcs-note-num">7.</span> This is the file it reads. The first row holds the column names, <code>name</code> and <code>score</code>, which is why <code>read_scores</code> looks up <code>row["name"]</code> and <code>row["score"]</code>.</p>
+</div>
+<div class="qcs-note" data-qcs-note="8">
+<p><span class="qcs-note-num">8.</span> <code>analysis/summary.py</code> has one function, the mean of any list of numbers. <code>scores.values()</code> isn’t a list (it’s a <em>view</em> of the dict’s values), so <code>list(values)</code> turns it into one before <code>len()</code> counts it.</p>
+</div>
+<div class="qcs-note" data-qcs-note="9">
+<p><span class="qcs-note-num">9.</span> The pass mark is kept in <code>config.py</code>, so there’s one place to change it.</p>
+</div>
+<div class="qcs-note" data-qcs-note="10">
+<p><span class="qcs-note-num">10.</span> Back in <code>main.py</code>, the last two lines keep the names of everyone at or above the pass mark. The list comprehension does the same as this loop:</p>
+<pre><code>passed = []
+for name, s in scores.items():
+    if s &gt;= PASS_MARK:
+        passed.append(name)</code></pre>
+</div>
+<div class="qcs-note" data-qcs-note="11">
+<p><span class="qcs-note-num">11.</span> Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.</p>
+</div>
+<div class="qcs-note" data-qcs-note="12">
+<p><span class="qcs-note-num">12.</span> Press <strong>Finish</strong> to unlock the code. Then change <code>PASS_MARK</code> to <code>80</code> and press <strong>Run</strong>: only Ada passes.</p>
+</div>
+</div>
+</div>
+</quarto-codespace>
+</div>
+<p>There’s nothing to install and no files to create: the whole project runs in the page.</p>
+</section>
+</div>
+<div class="compare-slide" data-lang="R">
+<section id="before-a-tutorial-with-code-blocks" class="level5 compare-heading compare-old">
+<h5 class="compare-heading anchored" data-anchor-id="before-a-tutorial-with-code-blocks">Before: a tutorial with code blocks</h5>
+<p>The same lesson written the usual way: text, then a file, then more text. Scroll this box to read it all.</p>
+<div class="compare-scroll" tabindex="0" aria-label="The R example as a tutorial with plain code blocks">
+<p>In this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. It’s small, but it’s split into files the way a real project would be. Here’s how the folder is laid out:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>grades/</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>├── main.R</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>├── config.R</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>├── analysis/</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>│   ├── load.R</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>│   └── summary.R</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>└── data/</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    └── scores.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The files import each other with the <a href="https://klmr.me/box/">box</a> package, so install it first if you don’t have it: <code>install.packages("box")</code>.</p>
+<p><strong>The main script.</strong> Everything starts in <code>main.R</code>. Read it once from top to bottom; we’ll go through the pieces it uses in a moment.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>main.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-filename="main.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>box<span class="sc">::</span><span class="fu">use</span>(.<span class="sc">/</span>analysis<span class="sc">/</span>load[read_scores], .<span class="sc">/</span>analysis<span class="sc">/</span>summary[average])</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>box<span class="sc">::</span><span class="fu">use</span>(.<span class="sc">/</span>config[PASS_MARK])</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">read_scores</span>(<span class="st">"data/scores.csv"</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"average:"</span>, <span class="fu">round</span>(<span class="fu">average</span>(scores<span class="sc">$</span>score), <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>passed <span class="ot">&lt;-</span> scores<span class="sc">$</span>name[scores<span class="sc">$</span>score <span class="sc">&gt;=</span> PASS_MARK]</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"passed:"</span>, <span class="fu">paste</span>(passed, <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The two <code>box::use()</code> lines are the imports. <code>main.R</code> takes two functions from the files in the <strong>analysis</strong> folder and one setting from <code>config.R</code>, like a real R project. Then it reads the scores in <code>data/scores.csv</code> into a data frame and prints the average.</p>
+<p><strong>Reading the data.</strong> <code>read_scores</code> lives in <code>analysis/load.R</code>. It uses base R’s <code>read.csv()</code>, and each row of the file is one person. The <code>#' @export</code> line tells box which names other files may import:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/load.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-filename="analysis/load.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>read_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(path) {</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">read.csv</span>(path)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This is the file it reads:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>data/scores.csv</strong></pre>
+</div>
+<pre class="csv" data-filename="data/scores.csv"><code>name,score
+Ada,91
+Grace,78
+Alan,42</code></pre>
+</div>
+<p><strong>The average.</strong> <code>analysis/summary.R</code> has one function, the mean of any vector of numbers:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/summary.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-filename="analysis/summary.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>average <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sum</span>(x) <span class="sc">/</span> <span class="fu">length</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>The pass mark.</strong> It’s kept in <code>config.R</code>, so there’s one place to change it:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>config.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28" data-filename="config.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>PASS_MARK <span class="ot">&lt;-</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Who passed.</strong> Back in <code>main.R</code> (scroll up if you need to see it again), the last two lines keep the names of everyone at or above the pass mark:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>passed <span class="ot">&lt;-</span> scores<span class="sc">$</span>name[scores<span class="sc">$</span>score <span class="sc">&gt;=</span> PASS_MARK]</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"passed:"</span>, <span class="fu">paste</span>(passed, <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Running it.</strong> To try this yourself, create the folders and files above on your computer, copying each block into the right file. Then open a terminal in the <code>grades</code> folder and run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> main.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>average: 70.3</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>passed: Ada, Grace</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now change <code>PASS_MARK</code> in <code>config.R</code> and run it again to see the list change.</p>
+</div>
+</section>
+<section id="with-quarto-codespaces-a-guided-tour-of-the-project-1" class="level5 compare-heading compare-new">
+<h5 class="compare-heading anchored" data-anchor-id="with-quarto-codespaces-a-guided-tour-of-the-project-1">With quarto-codespaces: a guided tour of the project</h5>
+<p>The same lesson as a walkthrough of the files themselves. Press <strong>Start walkthrough</strong>.</p>
+<p>In this lesson we’ll build a tiny grade report: read a list of exam scores from a CSV file, print the class average, and list everyone who passed. The whole project is below. The walkthrough goes through it one file at a time, in the order the code runs, and ends by running it.</p>
+<div class="qcs-wrap" data-wide="false">
+<quarto-codespace id="compare-r">
+<script type="application/json" class="qcs-config">{"console":"open","editorOnly":false,"files":[{"content":"box::use(./analysis/load[read_scores], ./analysis/summary[average])\nbox::use(./config[PASS_MARK])\n\nscores <- read_scores(\"data/scores.csv\")\ncat(\"average:\", round(average(scores$score), 1), \"\\n\")\n\npassed <- scores$name[scores$score >= PASS_MARK]\ncat(\"passed:\", paste(passed, collapse = \", \"), \"\\n\")","hidden":false,"path":"main.R","readonly":false},{"content":"#' @export\nPASS_MARK <- 50","hidden":false,"path":"config.R","readonly":false},{"content":"#' @export\nread_scores <- function(path) {\n  utils::read.csv(path)\n}","hidden":false,"path":"analysis/load.R","readonly":false},{"content":"#' @export\naverage <- function(x) sum(x) / length(x)","hidden":false,"path":"analysis/summary.R","readonly":false},{"content":"name,score\nAda,91\nGrace,78\nAlan,42\n","hidden":false,"path":"data/scores.csv","readonly":false}],"height":"32rem","id":"compare-r","notes":[{"files":{},"kind":"explorer","n":1,"pinned":false,"style":"popover","title":"The project"},{"files":["main.R"],"kind":"explorer","n":2,"open":"main.R","pinned":false,"style":"popover","title":"The main script"},{"kind":"lines","lines":[1,2],"n":3,"path":"main.R","pinned":false,"style":"popover","title":"The imports"},{"kind":"lines","lines":[4,5],"n":4,"path":"main.R","pinned":false,"style":"popover","title":"Read, then average"},{"kind":"lines","lines":[1,2,3,4],"n":5,"path":"analysis/load.R","pinned":false,"style":"popover","title":"Reading the data"},{"files":["data/scores.csv"],"kind":"explorer","n":6,"open":"data/scores.csv","pinned":false,"style":"popover","title":"The data"},{"kind":"lines","lines":[2],"n":7,"path":"analysis/summary.R","pinned":false,"style":"popover","title":"The average"},{"kind":"lines","lines":[2],"n":8,"path":"config.R","pinned":false,"style":"popover","title":"The pass mark"},{"kind":"lines","lines":[7,8],"n":9,"path":"main.R","pinned":false,"style":"popover","title":"Who passed"},{"file":"main.R","kind":"run","n":10,"pinned":false,"style":"popover","title":"Run it"},{"files":["config.R"],"kind":"explorer","n":11,"open":"config.R","pinned":false,"style":"popover","title":"Your turn"}],"open":"main.R","packages":{"python":{},"r":{}},"persist":true,"readonly":false,"runnable":true,"session":"fresh","setup":{},"tree":"auto"}</script>
+<div class="qcs-fallback">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>main.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-filename="main.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>box<span class="sc">::</span><span class="fu">use</span>(.<span class="sc">/</span>analysis<span class="sc">/</span>load[read_scores], .<span class="sc">/</span>analysis<span class="sc">/</span>summary[average])</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>box<span class="sc">::</span><span class="fu">use</span>(.<span class="sc">/</span>config[PASS_MARK])</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">read_scores</span>(<span class="st">"data/scores.csv"</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"average:"</span>, <span class="fu">round</span>(<span class="fu">average</span>(scores<span class="sc">$</span>score), <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>passed <span class="ot">&lt;-</span> scores<span class="sc">$</span>name[scores<span class="sc">$</span>score <span class="sc">&gt;=</span> PASS_MARK]</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"passed:"</span>, <span class="fu">paste</span>(passed, <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>config.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-filename="config.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>PASS_MARK <span class="ot">&lt;-</span> <span class="dv">50</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/load.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34" data-filename="analysis/load.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>read_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(path) {</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">read.csv</span>(path)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis/summary.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35" data-filename="analysis/summary.R"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co">#' @export</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>average <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">sum</span>(x) <span class="sc">/</span> <span class="fu">length</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>data/scores.csv</strong></pre>
+</div>
+<pre class="csv" data-filename="data/scores.csv"><code>name,score
+Ada,91
+Grace,78
+Alan,42
+</code></pre>
+</div>
+<div class="qcs-notes">
+<div class="qcs-note" data-qcs-note="1">
+<p><span class="qcs-note-num">1.</span> This is the whole project. It’s small, but it’s split into files the way a real project would be:</p>
+<ul>
+<li><strong>main.R</strong> runs everything,</li>
+<li><strong>config.R</strong> holds one setting,</li>
+<li><strong>analysis/</strong> has the code that does the work,</li>
+<li><strong>data/</strong> has the scores.</li>
+</ul>
+<p>The files import each other with the <a href="https://klmr.me/box/">box</a> package, which is already installed here. You can click any file to open it, now or later.</p>
+</div>
+<div class="qcs-note" data-qcs-note="2">
+<p><span class="qcs-note-num">2.</span> Everything starts in <code>main.R</code>. Read it once from top to bottom; the next steps go through the pieces it uses.</p>
+</div>
+<div class="qcs-note" data-qcs-note="3">
+<p><span class="qcs-note-num">3.</span> The two <code>box::use()</code> lines are the imports. <code>main.R</code> takes two functions from the files in the <strong>analysis</strong> folder and one setting from <code>config.R</code>, like a real R project. Each import is a path to a file (without <code>.R</code>), then the names to take from it in brackets:</p>
+<pre><code>box::use(./analysis/load[read_scores])
+         ^               ^
+         the file        the function in it
+         analysis/load.R</code></pre>
+</div>
+<div class="qcs-note" data-qcs-note="4">
+<p><span class="qcs-note-num">4.</span> Then it reads the scores in <code>data/scores.csv</code> into a data frame and prints the average of the <code>score</code> column, rounded to one decimal place.</p>
+</div>
+<div class="qcs-note" data-qcs-note="5">
+<p><span class="qcs-note-num">5.</span> <code>read_scores</code> lives in <code>analysis/load.R</code>. It uses base R’s <code>read.csv()</code>, and each row of the file is one person:</p>
+<pre><code>   name score
+1   Ada    91
+2 Grace    78
+3  Alan    42</code></pre>
+<p>The <code>#' @export</code> line tells box which names other files may import.</p>
+</div>
+<div class="qcs-note" data-qcs-note="6">
+<p><span class="qcs-note-num">6.</span> This is the file it reads. The first row holds the column names, which become the data frame’s columns: <code>scores$name</code> and <code>scores$score</code>.</p>
+</div>
+<div class="qcs-note" data-qcs-note="7">
+<p><span class="qcs-note-num">7.</span> <code>analysis/summary.R</code> has one function, the mean of any vector of numbers. It’s the same as R’s own <code>mean()</code>, written out so you can see what it does.</p>
+</div>
+<div class="qcs-note" data-qcs-note="8">
+<p><span class="qcs-note-num">8.</span> The pass mark is kept in <code>config.R</code>, so there’s one place to change it.</p>
+</div>
+<div class="qcs-note" data-qcs-note="9">
+<p><span class="qcs-note-num">9.</span> Back in <code>main.R</code>, the last two lines keep the names of everyone at or above the pass mark. The comparison gives one <code>TRUE</code> or <code>FALSE</code> per person, and the brackets keep the names where it’s <code>TRUE</code>:</p>
+<pre><code>scores$score &gt;= PASS_MARK   # TRUE  TRUE  FALSE
+scores$name[...]            # "Ada" "Grace"</code></pre>
+</div>
+<div class="qcs-note" data-qcs-note="10">
+<p><span class="qcs-note-num">10.</span> Here’s the output. The average is (91 + 78 + 42) / 3 = 70.3, and Alan’s 42 is under the pass mark of 50.</p>
+</div>
+<div class="qcs-note" data-qcs-note="11">
+<p><span class="qcs-note-num">11.</span> Press <strong>Finish</strong> to unlock the code. Then change <code>PASS_MARK</code> to <code>80</code> and press <strong>Run</strong>: only Ada passes.</p>
+</div>
+</div>
+</div>
+</quarto-codespace>
+</div>
+<p>There’s nothing to install and no files to create: the whole project runs in the page.</p>
+</section>
+</div>
+</div>
+</div>
+<button type="button" class="compare-switch compare-to-r" aria-label="Show the same example in R" title="Show the same example in R"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 640 640"><path fill="#a4d1f0" d="M610.5 290.6C610.5 183.1 480.4 96 320 96C159.6 96 29.5 183.1 29.5 290.6C29.5 386.4 132.8 466 268.9 482.1L268.9 544L368 544L368 482.5C392.3 479.8 415.6 475.1 437.4 468.6L477.5 544L589.5 544L522.1 430.3C576.6 394.9 610.5 345.4 610.5 290.6zM143.7 305.1C143.7 231.6 242.6 172.1 364.5 172.1C486.4 172.1 576.4 212.8 576.4 305.1C576.4 355.2 549.9 390.1 506.1 411.5C503.7 409.9 501.4 408.6 499.7 407.8C489.5 402.6 471.9 397.3 471.9 397.3C471.9 397.3 558.5 390.9 558.5 304.6C558.5 218.3 467.9 216.7 467.9 216.7L268.9 216.7L268.9 425C194.8 403.5 143.7 357.9 143.7 305.1zM368.8 343.4L368.8 287.8C426.6 287.8 456.6 281 456.6 315.1C456.6 351.6 418.4 343.4 368.8 343.4zM367.9 415.9L394.5 415.9C405.3 415.9 413.4 427.6 418.5 435.1C402.4 437 385.5 437.9 367.9 438L367.9 415.9z"></path></svg><span>See it in R</span></button>
+<button type="button" class="compare-switch compare-to-py" aria-label="Back to the Python example" title="Back to the Python example"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 640 640"><path fill="rgb(152, 195, 121)" d="M535.8 264.5C528.1 233.6 513.5 210.3 482.4 210.3L442.3 210.3L442.3 257.7C442.3 294.5 411.1 325.5 375.5 325.5L268.7 325.5C239.5 325.5 215.3 350.5 215.3 379.8L215.3 481.6C215.3 510.6 240.5 527.6 268.7 535.9C302.5 545.8 335 547.6 375.5 535.9C402.4 528.1 428.9 512.4 428.9 481.6L428.9 440.9L322.2 440.9L322.2 427.3L482.4 427.3C513.5 427.3 525 405.6 535.8 373.1C547 339.6 546.5 307.4 535.8 264.5zM382.2 508.7C374.6 509.2 367.3 505.5 363.3 499C359.4 492.4 359.4 484.3 363.3 477.7C367.3 471.2 374.6 467.5 382.2 468C389.8 467.5 397.1 471.2 401.1 477.7C405 484.3 405 492.4 401.1 499C397.1 505.5 389.8 509.2 382.2 508.7zM263.8 312.1L370.6 312.1C400.3 312.1 424 287.6 424 257.8L424 155.9C424 126.9 399.6 105.2 370.6 100.3C334.8 94.4 295.9 94.7 263.8 100.4C218.6 108.4 210.4 125.1 210.4 156L210.4 196.7L317.3 196.7L317.3 210.3L170.3 210.3C139.2 210.3 112 229 103.5 264.5C93.7 305.2 93.3 330.6 103.5 373.1C111.1 404.7 129.2 427.3 160.3 427.3L197 427.3L197 378.5C197 343.2 227.5 312.1 263.8 312.1zM257.2 128.7C268.5 128.7 277.6 137.8 277.6 149.1C277.6 160.4 268.5 169.5 257.2 169.5C245.9 169.5 236.8 160.4 236.8 149.1C236.8 137.8 245.9 128.7 257.2 128.7z"></path></svg><span>Back to Python</span></button>
+<script>
+// Two-slide carousel: the buttons slide the track; the slide that's off
+// screen is `inert` (not focusable or clickable) but still laid out, so its
+// codespace keeps its size.
+document.querySelectorAll(".qcs-compare").forEach((box) => {
+  const slides = box.querySelectorAll(".compare-slide");
+  const show = (i) => {
+    box.dataset.slide = String(i);
+    slides.forEach((s, k) => (s.inert = k !== i));
+  };
+  box.querySelector(".compare-to-r").addEventListener("click", () => show(1));
+  box.querySelector(".compare-to-py").addEventListener("click", () => show(0));
+  show(0);
+});
+</script>
+</div>
+<p>If you want to get started using codespaces in your quarto websites, or if you want to learn about the many different ways you can customize layouts and walkthroughs, check out the <a href="./guide/install.html">guide</a>. It lists every option in one place.</p>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cnsodano\.github\.io\/quarto-codespaces\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./guide/install.html" class="pagination-link" aria-label="Installing">
+        <span class="nav-page-text">Installing</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

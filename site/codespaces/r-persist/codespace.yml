@@ -1,0 +1,4 @@
+session: persistent
+open: main.R
+readonly: [README.md, inputs/example.json]
+setup: [setup.R]
